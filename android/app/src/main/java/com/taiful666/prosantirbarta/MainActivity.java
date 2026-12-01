@@ -3,6 +3,9 @@ package com.taiful666.prosantirbarta;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -60,6 +63,7 @@ public class MainActivity extends Activity {
     private final Map<String, String> savingMime = new HashMap<>();
     private volatile Uri lastSaved;
     private volatile String lastMime;
+    private volatile Uri lastVideo;
     private int idSeq = 0;
 
     @Override
@@ -258,11 +262,12 @@ public class MainActivity extends Activity {
             getContentResolver().update(u, v, null, null);
             lastSaved = u;
             lastMime = mime;
+            if (mime != null && mime.startsWith("video/")) lastVideo = u;
         }
         File f = savingFile.remove(id);
         if (f != null) {
             lastMime = mime;
-            MediaScannerConnection.scanFile(this, new String[]{f.getAbsolutePath()}, new String[]{mime}, (path, uri) -> lastSaved = uri);
+            MediaScannerConnection.scanFile(this, new String[]{f.getAbsolutePath()}, new String[]{mime}, (path, uri) -> { lastSaved = uri; if (mime != null && mime.startsWith("video/")) lastVideo = uri; });
         }
         return true;
     }
@@ -315,6 +320,34 @@ public class MainActivity extends Activity {
                 Intent i = new Intent(Intent.ACTION_SEND);
                 i.setType(lastMime == null ? "video/mp4" : lastMime);
                 i.putExtra(Intent.EXTRA_STREAM, u);
+                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                try { startActivity(Intent.createChooser(i, "শেয়ার করুন")); } catch (Exception ignored) { }
+            });
+        }
+
+        // the post caption goes to the clipboard (Facebook ignores text sent with a video, so it is pasted by hand)
+        @JavascriptInterface
+        public boolean copyText(String text) {
+            try {
+                ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                if (cm == null) return false;
+                cm.setPrimaryClip(ClipData.newPlainText("ক্যাপশন", text == null ? "" : text));
+                return true;
+            } catch (Exception e) { return false; }
+        }
+
+        // share the last saved video together with its caption (also copied, ready to paste)
+        @JavascriptInterface
+        public void shareVideo(String text) {
+            final Uri u = lastVideo != null ? lastVideo : lastSaved;
+            if (u == null) return;
+            copyText(text);
+            runOnUiThread(() -> {
+                Toast.makeText(MainActivity.this, "ক্যাপশন কপি হয়েছে, পোস্টে পেস্ট করুন", Toast.LENGTH_LONG).show();
+                Intent i = new Intent(Intent.ACTION_SEND);
+                i.setType("video/mp4");
+                i.putExtra(Intent.EXTRA_STREAM, u);
+                if (text != null && !text.isEmpty()) i.putExtra(Intent.EXTRA_TEXT, text);
                 i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                 try { startActivity(Intent.createChooser(i, "শেয়ার করুন")); } catch (Exception ignored) { }
             });

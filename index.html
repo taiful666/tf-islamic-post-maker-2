@@ -420,7 +420,42 @@ body.easy .brand .bname{display:inline}
 .ez-chips button{height:36px;border-radius:18px;border:1.5px solid var(--line2);background:var(--field);color:#c3c6d0;font:600 12.5px "Hind Siliguri","Noto Sans Bengali",sans-serif;cursor:pointer;padding:0 4px}
 .ez-chips button.on{border-color:var(--accent);background:rgba(139,92,246,.18);color:#fff}
 .ez-voice{margin:10px 2px 0 !important}
-#ezVoiceRow[hidden],.ez-more[hidden]{display:none !important}
+#ezLesRow[hidden],#ezDone[hidden],.ez-ta[hidden]{display:none !important}
+.ez-steps{grid-template-columns:repeat(4,1fr) !important}
+.ez-steps button{font-size:12px !important;gap:4px !important;padding:0 2px}
+.ez-h{margin:14px 2px 7px;font:700 12.5px "Hind Siliguri","Noto Sans Bengali",sans-serif;color:#b9bdc9;display:flex;justify-content:space-between;align-items:center}
+.ez-h:first-child{margin-top:4px}
+.ez-h small{font-weight:500;color:var(--dim)}
+.ez-h b{color:#fff;font-weight:600}
+.ez-in{width:100%;height:42px;border-radius:10px;border:1px solid var(--line2);background:var(--field);padding:0 12px;font:15px "Hind Siliguri","Noto Sans Bengali",sans-serif;margin-bottom:8px}
+.ez-ta{width:100%;border-radius:10px;border:1px solid var(--line2);background:var(--field);padding:8px 10px;font:14px/1.5 "Hind Siliguri","Noto Sans Bengali",sans-serif;resize:vertical;margin-bottom:6px}
+.ez-wide{width:100%;margin-bottom:4px}
+.ez-two{margin-bottom:8px}
+.ez-num{display:flex;align-items:center;gap:8px;height:42px;border-radius:10px;border:1px solid var(--line2);background:var(--field);padding:0 10px;font:600 13px "Hind Siliguri","Noto Sans Bengali",sans-serif;color:var(--muted)}
+.ez-num input{flex:1;min-width:0;height:38px;border:0;background:transparent;font:700 17px Inter,"Hind Siliguri",sans-serif;color:#fff;text-align:right;padding:0;outline:none}
+.ez-topics{display:flex;gap:6px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none}
+.ez-topics::-webkit-scrollbar{display:none}
+.ez-topics button{flex:none;height:32px;padding:0 13px;border-radius:16px;border:1px solid var(--line2);background:var(--panel2);color:#d6d8e0;font:600 12.5px "Hind Siliguri","Noto Sans Bengali",sans-serif;cursor:pointer}
+.ez-topics button.on{border-color:var(--accent);background:rgba(139,92,246,.2);color:#fff}
+.ez-res{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.ez-res:empty{display:none}
+.ez-r{display:block;width:100%;text-align:left;border:1px solid var(--line2);background:var(--panel2);border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--text);font:14px/1.45 "Hind Siliguri","Noto Sans Bengali",sans-serif}
+.ez-r b{display:block;font-size:12.5px;color:#c4b5fd;margin-bottom:2px}
+.ez-r span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#cfd2db}
+.ez-r mark{background:rgba(251,191,36,.3);color:#fff;border-radius:3px}
+.ez-r.ai{text-align:center;color:#ddd2ff;font-weight:600}
+.ez-fonts{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.ez-fonts::-webkit-scrollbar{display:none}
+.ez-fonts button{flex:none;min-width:84px;height:54px;border-radius:10px;border:1.5px solid var(--line2);background:var(--field);color:#e8eaef;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0 10px}
+.ez-fonts button b{font-size:19px;line-height:1.2;font-weight:inherit}
+.ez-fonts button small{font:500 10.5px "Hind Siliguri",sans-serif;color:var(--muted)}
+.ez-fonts button.on{border-color:var(--accent);background:rgba(139,92,246,.16)}
+.ez-colors{display:flex;gap:10px;flex-wrap:wrap}
+.ez-colors button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line2);cursor:pointer;padding:0;position:relative}
+.ez-colors button i{position:absolute;right:-2px;bottom:-2px;width:14px;height:14px;border-radius:50%;border:2px solid var(--panel)}
+.ez-colors button.on{border-color:#fff;box-shadow:0 0 0 3px rgba(139,92,246,.55)}
+.ez-range{width:100%;margin:4px 0 6px}
+#ezResult .btn{display:none !important}
 .ez-note{margin:10px 2px 0;font-size:12.5px;color:var(--muted)}
 .ez-prog{padding:8px 2px}
 .ez-prog b{font-size:15px}
@@ -533,26 +568,55 @@ body.easy.ez-paused .ez-play{display:flex}
   </nav>
 
   <aside class="panel">
-    <!-- EASY: three steps — background → ayah → video -->
+    <!-- EASY: four steps — background → ayah → style → video -->
     <section class="pane lib-bn" id="pane-easy">
-      <div class="ez-steps" id="ezSteps"><button data-ez="1"><i>১</i>ব্যাকগ্রাউন্ড</button><button data-ez="2"><i>২</i>আয়াত</button><button data-ez="3"><i>৩</i>ভিডিও</button></div>
-      <div class="ez-body">
+      <div class="ez-steps" id="ezSteps"><button data-ez="1"><i>১</i>পটভূমি</button><button data-ez="2"><i>২</i>আয়াত</button><button data-ez="3"><i>৩</i>সাজানো</button><button data-ez="4"><i>৪</i>ভিডিও</button></div>
+      <div class="ez-body" id="ezBody">
         <div class="ez-pg" id="ez1">
           <div class="ez-bgs" id="ezBgs"></div>
           <input type="file" id="ezBgInput" accept="image/*,video/*" hidden>
         </div>
         <div class="ez-pg" id="ez2">
+          <input type="search" id="ezQ" class="ez-in" placeholder="খুঁজুন: ২:২৫৫ · ২:১৫৩-১৫৭ · বা বিষয়" autocomplete="off" enterkeyhint="search">
+          <div class="ez-topics" id="ezTopics"></div>
+          <div class="ez-res" id="ezRes"></div>
           <select id="ezSurah" class="ez-sel"></select>
-          <div class="ez-two"><select id="ezA" class="ez-sel"></select><select id="ezB" class="ez-sel"></select></div>
+          <div class="ez-two"><label class="ez-num"><span>আয়াত</span><input type="number" id="ezA" inputmode="numeric" min="1"></label><label class="ez-num"><span>পর্যন্ত</span><input type="number" id="ezB" inputmode="numeric" min="1"></label></div>
           <div class="ez-tx" id="ezTx"></div>
-          <div class="ez-chips" id="ezAnim"><button data-v="scroll">নিচ থেকে উপরে</button><button data-v="rise">শব্দে শব্দে</button><button data-v="lyric">লিরিক্স</button></div>
-          <label class="sw ez-voice" id="ezVoiceRow" hidden>ভয়েস<input type="checkbox" id="ezVoice"></label>
           <p class="ez-note" id="ezLen"></p>
         </div>
         <div class="ez-pg" id="ez3">
+          <div class="ez-h">আয়াতের শিক্ষা</div>
+          <button class="btn sm ez-wide" id="ezAiBtn">✨ AI দিয়ে আয়াতের শিক্ষা যোগ করো</button>
+          <label class="sw" id="ezLesRow" hidden>শিক্ষা ভিডিওতে দেখাও<input type="checkbox" id="ezLesOn"></label>
+          <textarea id="ezLes" class="ez-ta" rows="3" hidden placeholder="প্রতি লাইনে একটা শিক্ষা"></textarea>
+          <label class="sw">শানে নুযূল যোগ করো<input type="checkbox" id="ezNuz"></label>
+          <textarea id="ezNuzTx" class="ez-ta" rows="3" hidden></textarea>
+          <p class="ez-note" id="ezAiNote"></p>
+          <div class="ez-h">থাম্বনেইল · ভিডিওর প্রথম ছবি</div>
+          <input type="text" id="ezHook" class="ez-in" placeholder="থাম্বনেইলের বড় লেখা">
+          <div class="ez-two"><button class="btn sm" id="ezThumbSee">থাম্বনেইল দেখুন</button><button class="btn sm" id="ezThumbSave">থাম্বনেইল সেভ</button></div>
+          <div class="ez-h">লেখা যেভাবে আসবে</div>
+          <div class="ez-chips" id="ezAnim"><button data-v="scroll">নিচ থেকে উপরে</button><button data-v="rise">শব্দে শব্দে</button><button data-v="lyric">লিরিক্স</button></div>
+          <div class="ez-h">ফন্ট</div>
+          <div class="ez-fonts" id="ezFonts"></div>
+          <div class="ez-h">লেখার রং</div>
+          <div class="ez-colors" id="ezColors"></div>
+          <div class="ez-h">পেছনের অন্ধকার <b id="ezDarkV"></b></div>
+          <input type="range" id="ezDark" class="ez-range" min="0" max="1" step="0.05">
+          <label class="sw">শেষে লাইক · কমেন্ট · শেয়ার · ফলো কার্ড<input type="checkbox" id="ezCta"></label>
+          <label class="sw">ভয়েস (ভিডিও বানানোর সময় তৈরি হবে)<input type="checkbox" id="ezVoice"></label>
+          <p class="ez-note" id="ezVoiceNote"></p>
+        </div>
+        <div class="ez-pg" id="ez4">
           <div class="ez-prog"><b id="ezPT">ভিডিও তৈরি হচ্ছে…</b><div class="prog"><i id="ezBar"></i></div><span id="ezPS"></span></div>
+          <div id="ezDone" hidden>
+            <div class="ez-h">পোস্টের ক্যাপশন <small>· নিজে থেকে কপি হয়ে আছে</small></div>
+            <textarea id="ezCap" class="ez-ta" rows="7"></textarea>
+            <div class="ez-two"><button class="btn sm primary" id="ezShare">শেয়ার করুন</button><button class="btn sm" id="ezCopy">ক্যাপশন কপি</button></div>
+            <div class="ez-two"><button class="btn sm" id="ezThumb2">থাম্বনেইল সেভ</button><button class="btn sm" id="ezReplay">▶ আবার দেখুন</button></div>
+          </div>
           <div id="ezResult"></div>
-          <div class="ez-more" id="ezMore" hidden><button class="btn sm" id="ezReplay">▶ আবার দেখুন</button><button class="btn sm" id="ezPng">ছবি সেভ</button></div>
         </div>
       </div>
       <div class="ez-foot"><button class="btn" id="ezBack">←</button><button class="btn primary" id="ezNext">পরের ধাপ →</button></div>
@@ -892,6 +956,8 @@ body.easy.ez-paused .ez-play{display:flex}
   <div class="field"><label>পড়ার গতি</label><input type="range" id="ctSpeed" min="0.6" max="1.5" step="0.05"><span class="val" id="ctSpeedV"></span></div>
   <div class="g2"><button class="btn sm" id="ctLoadVoices">ভয়েস লিস্ট আনো</button><button class="btn sm" id="ctTest">▶ শুনি</button></div>
   <p class="hint" id="ctStatus" style="min-height:18px"></p>
+  <div class="sec-h" style="margin-top:6px"><span class="sec-t">AI · Gemini (আয়াতের শিক্ষা, শানে নুযূল, খোঁজা)</span></div>
+  <div class="field wide"><label>API key</label><input type="password" id="setGmKey" placeholder="AIza…" autocomplete="off"></div>
   <p class="hint" id="appVer2" style="margin:4px 0 8px;opacity:.7"></p>
   <div class="g2"><button class="btn" id="setClose">বাতিল</button><button class="btn primary" id="setSave">সেভ</button></div>
 </div></div>
@@ -2666,8 +2732,9 @@ function nativeSave(blob, name) {
 }
 function downloadBlob(blob, name) { if (nativeSave(blob, name)) return ''; const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); return url; }
 function deliverBlob(blob, ext, info) {
-  S.lastExport = { size: blob.size, t: Date.now() };
+  S.lastExport = { size: blob.size, t: Date.now(), blob, name: 'prosantir-barta.' + ext };
   const c = S.card, name = (c && c.on && c.s ? `prosantir-barta_${c.s}-${c.a}${c.b > c.a ? '-' + c.b : ''}_` : 'prosantir-barta_') + `${stamp()}.${ext}`, url = URL.createObjectURL(blob);
+  S.lastExport.name = name;
   if (!nativeSave(blob, name)) { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
   $('exResult').innerHTML = `<p class="hint">✓ সেভ হয়েছে: <a class="dl" href="${url}" download="${name}">${name}</a> · ${(blob.size / 1048576).toFixed(1)} MB · ${info}</p>`;
   try { const f = new File([blob], name, { type: blob.type }); if (navigator.canShare && navigator.canShare({ files: [f] })) {
@@ -2946,7 +3013,7 @@ function applyProject(d) {
   if (!d || typeof d !== 'object') throw new Error('Not a CineMotion project');
   if (d.style) S.style = Object.assign({ preset: 'reel', maxLines: 2, opacity: 1 }, PRESETS.reel, d.style);
   S.autoLen = d.autoLen !== false; S.loopPlay = d.loopPlay !== false;
-  S.card = Object.assign(defCard(), d.card || {}); CARD.key = '';
+  S.card = Object.assign(defCard(), d.card || {}); if (S.card.ayahs.length) cardCompose(S.card); CARD.key = '';
   S.cues = Array.isArray(d.cues) ? d.cues.filter(c => c && typeof c.text === 'string').map(c => ({ text: c.text, start: +c.start, end: +c.end })) : [];
   $('lyrics').value = typeof d.lyrics === 'string' ? d.lyrics : S.cues.map(c => c.text).join('\n');
   if (d.fx) { S.fx.look = LOOKS[d.fx.look] != null ? d.fx.look : 'none'; if (d.fx.vignette != null) S.fx.vignette = +d.fx.vignette; }
@@ -3223,46 +3290,78 @@ document.querySelectorAll('[data-tab="library"]').forEach(b => b.addEventListene
 
 /* ================= Ayah reel / post card (Library → রিল / পোস্ট) ================= */
 const defCard = () => ({ on: false, s: 0, a: 0, b: 0, ayahs: [], arabic: [], title: '', anim: 'scroll', panel: 0.6, speed: 1, hold: 3.5, logo: true, showRef: true, showArabic: false,
-  footer: 'প্রশান্তির বার্তা', voice: false, readRef: true, spans: null, refSpan: null, voiceKey: '', total: 0 });
+  footer: 'প্রশান্তির বার্তা', voice: false, readRef: true, spans: null, refSpan: null, voiceKey: '', total: 0,
+  verses: [], kinds: [], lessons: [], nuzul: '', nuzulSrc: '', useLessons: false, useNuzul: false, hook: '', aiKey: '', cover: true, cta: true, ctaSt: 0,
+  font: 'Hind Siliguri', fontPicked: false, color: 'white' });
+/* fonts and text colours for the reel; all fonts are inside fonts/offline-fonts.css, so they work without internet */
+const REEL_FONTS = [['Hind Siliguri', 700, 'সাধারণ'], ['Galada', 400, 'ক্যালিগ্রাফি'], ['Atma', 700, 'হাতের লেখা'], ['Tiro Bangla', 400, 'ক্লাসিক'],
+  ['Noto Serif Bengali', 700, 'মার্জিত'], ['Baloo Da 2', 700, 'গোলাকার'], ['Mina', 700, 'আধুনিক']];
+const REEL_COLORS = { white: ['#ffffff', '#f8dc92', 'সাদা'], gold: ['#ffe6a6', '#ffffff', 'সোনালি'], green: ['#e2fbe9', '#86e0a8', 'সবুজ'],
+  sky: ['#e6f3ff', '#8fd0ff', 'আকাশি'], rose: ['#ffe6ef', '#ff9ec4', 'গোলাপি'], amber: ['#fff0da', '#ffb45e', 'কমলা'] };
+const reelFont = f => REEL_FONTS.find(x => x[0] === f) || REEL_FONTS[0];
+const cardFont = fs => { const f = reelFont(S.card.font); return `${f[1]} ${fs}px ${fontStack(f[0])}`; };
+const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
+const CV = { dur: 1.8 }, CTA_DUR = 4.2;   // the cover (first frame / thumbnail) and the closing "like · comment · share · follow" card
+/* what the reel shows, in order: occasion of revelation (optional) → the ayahs → lessons (optional) */
+function cardCompose(c) {
+  if (!c.verses || !c.verses.length) c.verses = (c.kinds && c.kinds.length === c.ayahs.length) ? c.ayahs.filter((_, i) => c.kinds[i] === 'ayah') : c.ayahs.slice();
+  const items = [], kinds = [];
+  if (c.useNuzul && (c.nuzul || '').trim()) { items.push(c.nuzul.trim()); kinds.push('nuzul'); }
+  c.verses.forEach(v => { items.push(v); kinds.push('ayah'); });
+  if (c.useLessons) c.lessons.filter(l => l.trim()).forEach((l, i) => { items.push(bnNum(i + 1) + '। ' + l.trim()); kinds.push('lesson'); });
+  c.ayahs = items; c.kinds = kinds;
+}
+const cardKinds = c => (c.kinds && c.kinds.length === c.ayahs.length) ? c.kinds : c.ayahs.map(() => 'ayah');
+const cardT0 = c => c.cover ? CV.dur + 0.5 : 1.1;
+function cardFinish(c, tEnd) { c.ctaSt = +(tEnd + (c.hold || 3)).toFixed(2); c.total = +(c.ctaSt + (c.cta ? CTA_DUR : 0)).toFixed(2); }
+const SEC_LABEL = { nuzul: 'শানে নুযূল', ayah: 'পবিত্র কুরআনের বাণী', lesson: 'আয়াতের শিক্ষা' };
+function cardSection(c, t) {
+  const k = cardKinds(c); if (!k.some(x => x !== 'ayah') || !c.spans) return null;
+  let i = 0; for (let j = 0; j < k.length; j++) if (t >= c.spans[j].st - 0.5) i = j;
+  let b = i; while (b > 0 && k[b - 1] === k[i]) b--;
+  return { txt: SEC_LABEL[k[i]], a: b === 0 ? 1 : clamp((t - (c.spans[b].st - 0.5)) / 0.5) };
+}
 S.card = defCard();
-const CARD = { key: '', L: null, logo: null, force: false };
+const CARD = { key: '', L: null, logo: null, force: false, thumb: false };
 loadData('brand/logo.js', 'logo').then(uri => { const im = new Image(); im.onload = () => { CARD.logo = im; }; im.src = uri; }).catch(e => console.warn(e));
 const cardRefText = c => `সূরা ${c.sname} ${bnNum(c.s)}:${bnNum(c.a)}${c.b > c.a ? '–' + bnNum(c.b) : ''}`;
 const gLen = t => graphemes(t.replace(/\s+/g, '')).length;
 /* timing: one span per ayah; without voice the pace comes from the text length */
 function cardTiming(c) {
   if (c.spans && c.spans.length === c.ayahs.length && c.total) return;
-  const T0 = 1.1, pace = 0.072 / (c.speed || 1); let t = T0; c.spans = [];
-  for (const a of c.ayahs) { const d = Math.max(1.2, gLen(a) * pace); c.spans.push({ st: t, en: t + d }); t += d + 0.45; }
-  c.refSpan = c.showRef ? { st: t - 0.2, en: t + 0.8 } : null;
-  c.total = +(t + (c.hold || 3)).toFixed(2);
+  const T0 = cardT0(c), pace = 0.072 / (c.speed || 1), k = cardKinds(c); let t = T0; c.spans = [];
+  c.ayahs.forEach((a, i) => { if (i && k[i] !== k[i - 1]) t += 0.5; const d = Math.max(1.2, gLen(a) * pace); c.spans.push({ st: t, en: t + d }); t += d + 0.45; });
+  const la = k.lastIndexOf('ayah'), le = la >= 0 ? c.spans[la].en + 0.45 : t;
+  c.refSpan = c.showRef ? { st: le - 0.2, en: le + 0.8 } : null;
+  cardFinish(c, t);
 }
 function cardGeom(W, H) {
   const u = W / 1080, c = S.card, r = H / W, x0 = W * (r < 0.9 ? 0.15 : 0.075), x1 = W - x0, cx = W / 2;
   const top = H * (r > 1.5 ? 0.07 : 0.045), logoR = c.logo ? (r > 1.5 ? 92 : r > 1.1 ? 74 : 60) * u : 0, logoY = top + logoR;
-  const hasT = !!(c.title || '').trim(), titleY = c.logo ? logoY + logoR + (r > 1.5 ? 72 : 54) * u : top + 40 * u;
+  const hasT = !!(c.title || '').trim() || cardKinds(c).some(k => k !== 'ayah'), titleY = c.logo ? logoY + logoR + (r > 1.5 ? 72 : 54) * u : top + 40 * u;
   const divY = hasT ? titleY + (r > 1.5 ? 60 : 46) * u : (c.logo ? logoY + logoR + 28 * u : top);
   const footY = H - H * (r > 1.5 ? 0.045 : 0.035), refY = footY - (r > 1.5 ? 80 : 60) * u;
   return { u, r, x0, x1, cx, logoR, logoY, hasT, titleY, divY, refY, footY, boxTop: divY + 46 * u, boxBot: refY - 52 * u, maxW: x1 - x0 };
 }
 function cardLayout(W, H, mode) {
-  const c = S.card, key = [W, H, mode, c.logo, c.showRef, c.showArabic, c.title, c.ayahs.join('¦')].join('|');
+  const c = S.card, key = [W, H, mode, c.logo, c.showRef, c.showArabic, c.title, c.font, cardKinds(c).join(''), c.ayahs.join('¦'), CARD.force].join('|');
   if (CARD.key === key && CARD.L) return CARD.L;
   const G = cardGeom(W, H), u = G.u;
+  const kd = cardKinds(c), fA = kd.indexOf('ayah'), lA = kd.lastIndexOf('ayah');
   const toks = []; c.ayahs.forEach((a, ai) => { const ws = a.trim().split(/\s+/); let cc = 0; const tot = gLen(a);
-    ws.forEach((w, wi) => { let t = w; if (ai === 0 && wi === 0) t = '“' + t; if (ai === c.ayahs.length - 1 && wi === ws.length - 1) t = t + '”'; toks.push({ w: t, ai, f: tot ? cc / tot : 0 }); cc += gLen(w); }); });
-  const F = fs => `700 ${fs}px ${fontStack('Hind Siliguri')}`;
+    ws.forEach((w, wi) => { let t = w; if (ai === fA && wi === 0) t = '“' + t; if (ai === lA && wi === ws.length - 1) t = t + '”'; toks.push({ w: t, ai, k: kd[ai], f: tot ? cc / tot : 0 }); cc += gLen(w); }); });
+  const F = cardFont;
   let arLines = [], arH = 0;
   if (mode === 'rise' && c.showArabic && c.arabic.length) { ctx.save(); ctx.font = `${40 * u}px "Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif`; ctx.direction = 'rtl';
     arLines = wrapWords(c.arabic.join(' ۝ ').split(/\s+/), G.maxW).slice(0, 3); arH = arLines.length * 40 * u * 1.75 + 20 * u; ctx.restore(); }
   const boxH = G.boxBot - G.boxTop - arH; let fs, lines, pages, lh;
   if (mode === 'lyric') return (CARD.L = lyricLayout(G, toks, F), CARD.key = key, CARD.L);
-  if (mode === 'scroll') { fs = (G.r > 1.5 ? 60 : G.r > 1.1 ? 54 : 50) * u; ctx.font = F(fs); lines = wrapToks(toks, G.maxW); lh = fs * 1.7; pages = [lines]; }
+  if (mode === 'scroll') { fs = (G.r > 1.5 ? 60 : G.r > 1.1 ? 54 : 50) * u; ctx.font = F(fs); lines = wrapBlocks(toks, G.maxW); lh = fs * 1.7; pages = [lines]; }
   else { const minF = CARD.force ? 26 : 40; let k;
-    for (k = 70; k >= minF; k -= 2) { ctx.font = F(k * u); lines = wrapToks(toks, G.maxW); if (lines.length * k * u * 1.62 <= boxH) break; }
-    if (k < minF) { k = CARD.force ? minF : 46; ctx.font = F(k * u); lines = wrapToks(toks, G.maxW); }
+    for (k = 70; k >= minF; k -= 2) { ctx.font = F(k * u); lines = wrapBlocks(toks, G.maxW); if (lines.length * k * u * 1.62 <= boxH) break; }
+    if (k < minF) { k = CARD.force ? minF : 46; ctx.font = F(k * u); lines = wrapBlocks(toks, G.maxW); }
     fs = k * u; lh = fs * 1.62; const per = CARD.force ? lines.length : Math.max(1, Math.floor(boxH / lh)); pages = [];
-    for (let i = 0; i < lines.length; i += per) pages.push(lines.slice(i, i + per)); }
+    let pg = []; lines.forEach(ln => { if (pg.length && (pg.length >= per || (!CARD.force && pg[0].blk !== ln.blk))) { pages.push(pg); pg = []; } pg.push(ln); }); if (pg.length) pages.push(pg); }
   ctx.font = F(fs); const sp = ctx.measureText(' ').width;
   for (const pg of pages) { const top = G.boxTop + arH + (mode === 'scroll' ? 0 : Math.max(0, (boxH - pg.length * lh) / 2));
     pg.forEach((ln, li) => { const wd = ln.map(k => ctx.measureText(toks[k].w).width), lw = wd.reduce((a, b) => a + b, 0) + sp * (ln.length - 1); let x = G.cx - lw / 2;
@@ -3288,6 +3387,11 @@ function lyricLayout(G, toks, F) {
       return { ks: ln, wd, xs: ln.map((_, j) => { const xx = x; x += wd[j] + sp; return xx; }), y: top + li * lh }; }) }; });
   return { G, toks, phrases, fs, lh, mode: 'lyric', arLines: [], arH: 0, pages: [], lines: [] };
 }
+/* wrap each part (occasion / ayahs / lessons) on its own lines, so a line never mixes two parts */
+function wrapBlocks(toks, maxW) { const out = []; let i = 0;
+  while (i < toks.length) { let j = i; while (j < toks.length && toks[j].k === toks[i].k) j++;
+    wrapToks(toks.slice(i, j), maxW).forEach(ln => { const l = ln.map(x => x + i); l.blk = i; out.push(l); }); i = j; }
+  return out; }
 function wrapToks(toks, maxW) { const out = []; let line = [], w = 0; const sp = ctx.measureText(' ').width;
   toks.forEach((t, i) => { const tw = ctx.measureText(t.w).width; if (line.length && w + sp + tw > maxW) { out.push(line); line = [i]; w = tw; } else { w += (line.length ? sp : 0) + tw; line.push(i); } });
   if (line.length) out.push(line); return out; }
@@ -3315,32 +3419,35 @@ function drawCard(t) {
   const c = S.card; if (!c || !c.on || !c.ayahs || !c.ayahs.length) return;
   cardTiming(c);
   const W = out.width, H = out.height, all = CARD.force, mode = all ? 'rise' : (['rise', 'lyric'].includes(c.anim) ? c.anim : 'scroll');
-  const light = toneLight(t, cardGeom(W, H), H), L = cardLayout(W, H, mode), G = L.G, u = G.u;
+  const light = toneLight(t, cardGeom(W, H), H), L = cardLayout(W, H, mode), G = L.G, u = G.u, col = REEL_COLORS[c.color] || REEL_COLORS.white;
   const P = light ? { ink: '#0d2a1b', dim: 'rgba(13,42,27,.58)', gold: '#6b4410', sh: 'rgba(255,255,255,.9)', scrim: '255,255,255', ol: 'rgba(255,255,255,.55)' }
-                  : { ink: '#ffffff', dim: 'rgba(255,255,255,.62)', gold: '#f8dc92', sh: 'rgba(0,0,0,.9)', scrim: '0,0,0', ol: 'rgba(0,0,0,.5)' };
-  const inA = all ? 1 : easeOut(clamp(t / 0.9));
+                  : { ink: col[0], dim: hexA(col[0], 0.62), gold: col[1], sh: 'rgba(0,0,0,.9)', scrim: '0,0,0', ol: 'rgba(0,0,0,.5)' };
+  // with a cover in front, everything starts a little later
+  const ti = c.cover && !all ? t - (CV.dur - 0.3) : t;
+  const scA = all ? 1 : easeOut(clamp(ti / 0.9)), outA = (!all && c.cta && c.ctaSt) ? 1 - clamp((t - c.ctaSt) / 0.45) : 1, inA = scA * outA;
   ctx.save();
   { const g = ctx.createLinearGradient(0, 0, 0, H), k = clamp(c.panel); g.addColorStop(0, `rgba(${P.scrim},${0.42 * k})`); g.addColorStop(0.3, `rgba(${P.scrim},${0.5 * k})`); g.addColorStop(0.7, `rgba(${P.scrim},${0.5 * k})`); g.addColorStop(1, `rgba(${P.scrim},${0.62 * k})`);
-    ctx.globalAlpha = inA; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    // a soft band of shade right behind the ayah, stronger when the background there is bright or busy
-    const nd = TONE.need * (0.45 + 0.55 * k); if (nd > 0.02) { const a0 = G.boxTop - 90 * u, a1 = G.boxBot + 40 * u, bg = ctx.createLinearGradient(0, a0, 0, a1);
+    ctx.globalAlpha = scA; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // a soft band of shade right behind the ayah, stronger when the background there is bright or busy (none when the darkness is set to 0)
+    const nd = TONE.need * Math.min(1, k * 1.6); if (nd > 0.02) { const a0 = G.boxTop - 90 * u, a1 = G.boxBot + 40 * u, bg = ctx.createLinearGradient(0, a0, 0, a1);
       bg.addColorStop(0, `rgba(${P.scrim},0)`); bg.addColorStop(0.18, `rgba(${P.scrim},${(0.5 * nd).toFixed(3)})`); bg.addColorStop(0.82, `rgba(${P.scrim},${(0.5 * nd).toFixed(3)})`); bg.addColorStop(1, `rgba(${P.scrim},0)`);
       ctx.fillStyle = bg; ctx.fillRect(0, a0, W, a1 - a0); } }
   const sh = (on, b) => { if (on) { ctx.shadowColor = P.sh; ctx.shadowBlur = (b || 16) * u; ctx.shadowOffsetY = (light ? 0 : 3) * u; } else { ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; } };
   ctx.lineJoin = 'round'; ctx.miterLimit = 2;
   const word = (w, x, y) => { ctx.save(); ctx.shadowColor = 'transparent'; ctx.strokeStyle = P.ol; ctx.lineWidth = Math.max(2, L.fs * 0.07); ctx.strokeText(w, x, y); ctx.restore(); ctx.fillText(w, x, y); };
-  if (c.logo && CARD.logo) { const a = all ? 1 : easeOut(clamp((t - 0.1) / 0.8)), s = 0.85 + 0.15 * easeOutBack(a), r = G.logoR * s;
+  if (c.logo && CARD.logo) { const a = all ? 1 : easeOut(clamp((ti - 0.1) / 0.8)), s = 0.85 + 0.15 * easeOutBack(a), r = G.logoR * s;
     ctx.globalAlpha = a; ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 22 * u; ctx.drawImage(CARD.logo, G.cx - r, G.logoY - r, r * 2, r * 2); ctx.restore(); }
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  if (G.hasT) { const a = all ? 1 : easeOut(clamp((t - 0.3) / 0.8)); ctx.globalAlpha = a; sh(true, 18);
-    let fsT = (G.r > 1.5 ? 68 : 58) * u; ctx.font = `${fsT}px ${fontStack('Galada')}`; while (ctx.measureText(c.title).width > G.maxW && fsT > 30 * u) { fsT -= 2 * u; ctx.font = `${fsT}px ${fontStack('Galada')}`; }
-    ctx.fillStyle = P.gold; ctx.fillText(c.title, G.cx, G.titleY + (1 - a) * 16 * u); sh(false);
-    const b = all ? 1 : easeOut(clamp((t - 0.55) / 0.8)), hw = 130 * u * b; ctx.globalAlpha = b * 0.9; ctx.strokeStyle = P.gold; ctx.lineWidth = 2.2 * u;
+  if (G.hasT) { const sec = (c.title || '').trim() ? null : cardSection(c, t), ttl = sec ? sec.txt : c.title;
+    const a = (all ? 1 : easeOut(clamp((ti - 0.3) / 0.8))) * (sec ? sec.a : 1) * outA; ctx.globalAlpha = a; sh(true, 18);
+    let fsT = (G.r > 1.5 ? 68 : 58) * u; ctx.font = `${fsT}px ${fontStack('Galada')}`; while (ctx.measureText(ttl).width > G.maxW && fsT > 30 * u) { fsT -= 2 * u; ctx.font = `${fsT}px ${fontStack('Galada')}`; }
+    ctx.fillStyle = P.gold; ctx.fillText(ttl, G.cx, G.titleY + (1 - a) * 16 * u); sh(false);
+    const b = (all ? 1 : easeOut(clamp((ti - 0.55) / 0.8))) * outA, hw = 130 * u * b; ctx.globalAlpha = b * 0.9; ctx.strokeStyle = P.gold; ctx.lineWidth = 2.2 * u;
     ctx.beginPath(); ctx.moveTo(G.cx - 16 * u - hw, G.divY); ctx.lineTo(G.cx - 16 * u, G.divY); ctx.moveTo(G.cx + 16 * u, G.divY); ctx.lineTo(G.cx + 16 * u + hw, G.divY); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(G.cx, G.divY - 8 * u); ctx.lineTo(G.cx + 8 * u, G.divY); ctx.lineTo(G.cx, G.divY + 8 * u); ctx.lineTo(G.cx - 8 * u, G.divY); ctx.closePath(); ctx.fillStyle = P.gold; ctx.fill(); }
   const tokT = k => { const tk = L.toks[k], sp = c.spans[tk.ai]; return sp.st + (sp.en - sp.st) * tk.f; };
   const lastEnd = c.spans[c.spans.length - 1].en;
-  ctx.font = `700 ${L.fs}px ${fontStack('Hind Siliguri')}`; ctx.textAlign = 'left';
+  ctx.font = cardFont(L.fs); ctx.textAlign = 'left';
   if (mode === 'lyric') {
     // lyrics video: one phrase at a time; each word pops in as it is read, the word being read glows gold, then the phrase floats up and away
     const ph = L.phrases, pst = ph.map(p => tokT(p.toks[0]) - 0.45); let pi = 0; for (let i = 0; i < ph.length; i++) if (t >= pst[i]) pi = i;
@@ -3364,14 +3471,14 @@ function drawCard(t) {
       ctx.beginPath(); ctx.moveTo(G.cx - hw, y); ctx.lineTo(G.cx + hw, y); ctx.stroke(); }
     ctx.textAlign = 'left';
   } else if (mode === 'rise') {
-    if (L.arLines.length) { const a = all ? 1 : easeOut(clamp((t - 0.8) / 1)); ctx.save(); ctx.globalAlpha = a; sh(true); ctx.fillStyle = P.gold; ctx.textAlign = 'center'; ctx.direction = 'rtl'; ctx.font = `${40 * u}px "Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif`;
-      L.arLines.forEach((ln, i) => ctx.fillText(ln, G.cx, G.boxTop + 40 * u * 1.75 * (i + 0.5))); ctx.restore(); ctx.font = `700 ${L.fs}px ${fontStack('Hind Siliguri')}`; ctx.textAlign = 'left'; }
+    if (L.arLines.length) { const a = (all ? 1 : easeOut(clamp((ti - 0.8) / 1))) * inA; ctx.save(); ctx.globalAlpha = a; sh(true); ctx.fillStyle = P.gold; ctx.textAlign = 'center'; ctx.direction = 'rtl'; ctx.font = `${40 * u}px "Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif`;
+      L.arLines.forEach((ln, i) => ctx.fillText(ln, G.cx, G.boxTop + 40 * u * 1.75 * (i + 0.5))); ctx.restore(); ctx.font = cardFont(L.fs); ctx.textAlign = 'left'; }
     const pageStart = L.pages.map(pg => tokT(pg[0][0])); let pi = 0;
     if (all) pi = L.pages.length - 1; else for (let i = 0; i < L.pages.length; i++) if (t >= pageStart[i] - 0.15) pi = i;
     const nextSt = pi + 1 < L.pages.length ? pageStart[pi + 1] - 0.15 : 1e9, pgA = all ? 1 : clamp((nextSt - t) / 0.45);
     ctx.fillStyle = P.ink;
     for (const ln of L.pages[pi]) ln.forEach((k, j) => { const a = all ? 1 : clamp((t - tokT(k)) / 0.5); if (a <= 0) return; const e = easeOut(a);
-      ctx.globalAlpha = e * pgA; sh(true); word(L.toks[k].w, ln.xs[j], ln.y + (1 - e) * L.fs * 0.32); });
+      ctx.globalAlpha = e * pgA * inA; sh(true); word(L.toks[k].w, ln.xs[j], ln.y + (1 - e) * L.fs * 0.32); });
   } else {
     // continuous roll: the line being read sits on the reading line; read text drifts up and fades out at the top
     const lines = L.lines, n = lines.length, lt = lines.map(ln => tokT(ln[0])), avg = n > 1 ? Math.max(0.8, (lt[n - 1] - lt[0]) / (n - 1)) : 2.5;
@@ -3385,11 +3492,74 @@ function drawCard(t) {
         if (a > 0 && a < 1) { ctx.globalAlpha = ea * a; ctx.fillStyle = P.ink; ctx.fillText(L.toks[k].w, ln.xs[j], y); } }); });
   }
   sh(false); ctx.textAlign = 'center';
-  if (c.showRef) { const rs = c.refSpan ? c.refSpan.st : lastEnd + 0.2, a = all ? 1 : easeOut(clamp((t - rs) / 0.7));
+  if (c.showRef) { const rs = c.refSpan ? c.refSpan.st : lastEnd + 0.2, a = (all ? 1 : easeOut(clamp((t - rs) / 0.7))) * outA;
     if (a > 0) { ctx.globalAlpha = a; sh(true); ctx.fillStyle = P.gold; ctx.font = `700 ${42 * u}px ${fontStack('Hind Siliguri')}`; ctx.fillText(cardRefText(c), G.cx, G.refY + (1 - a) * 12 * u); sh(false); } }
   if (mode === 'rise' && L.pages.length > 1 && !all) { const pageStart = L.pages.map(pg => tokT(pg[0][0])); let pi = 0; for (let i = 0; i < L.pages.length; i++) if (t >= pageStart[i] - 0.15) pi = i;
     for (let i = 0; i < L.pages.length; i++) { ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.fillStyle = i === pi ? P.gold : P.dim; ctx.arc(G.cx + (i - (L.pages.length - 1) / 2) * 18 * u, G.refY - 40 * u, 4.5 * u, 0, 7); ctx.fill(); } }
-  if ((c.footer || '').trim()) { ctx.globalAlpha = inA * 0.95; sh(true); ctx.textAlign = 'right'; ctx.fillStyle = P.ink; ctx.font = `700 ${36 * u}px ${fontStack('Hind Siliguri')}`; ctx.fillText(c.footer, G.x1, G.footY); sh(false); }
+  if ((c.footer || '').trim()) { ctx.globalAlpha = scA * 0.95; sh(true); ctx.textAlign = 'right'; ctx.fillStyle = P.ink; ctx.font = `700 ${36 * u}px ${fontStack('Hind Siliguri')}`; ctx.fillText(c.footer, G.x1, G.footY); sh(false); }
+  ctx.restore();
+  if (!all && c.cta && c.ctaSt && t > c.ctaSt) drawCta(t - c.ctaSt, c, W, H, u, col);
+  if ((c.cover && !all && t < CV.dur) || CARD.thumb) drawCover(CARD.thumb ? 0 : t, c, W, H, u, col);
+}
+/* ---- the cover: the first frame of the video, and the thumbnail image ---- */
+function coverHook(c) { if ((c.hook || '').trim()) return c.hook.trim(); const ws = (c.verses[0] || c.ayahs[0] || '').split(/\s+/); return ws.slice(0, 7).join(' ').replace(/[,;।]+$/, '') + (ws.length > 7 ? '…' : ''); }
+function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function drawCover(t, c, W, H, u, col) {
+  const A = t < CV.dur - 0.45 ? 1 : clamp((CV.dur - t) / 0.45); if (A <= 0) return;
+  const cx = W / 2, maxW = W * 0.84, k = Math.max(0.45, clamp(c.panel));
+  ctx.save(); ctx.globalAlpha = A; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgba(0,0,0,${0.55 * k})`); g.addColorStop(0.45, `rgba(0,0,0,${0.42 * k})`); g.addColorStop(1, `rgba(0,0,0,${0.78 * k})`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  if (CARD.logo) { const r = 112 * u, y = H * 0.15; ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 26 * u; ctx.drawImage(CARD.logo, cx - r, y - r, r * 2, r * 2); ctx.restore(); }
+  // small label with gold lines
+  const ly = H * 0.265; ctx.font = `600 ${40 * u}px ${fontStack('Hind Siliguri')}`; ctx.fillStyle = col[1]; const lt = 'আজকের আয়াত', lw = ctx.measureText(lt).width;
+  ctx.fillText(lt, cx, ly); ctx.strokeStyle = col[1]; ctx.lineWidth = 2.4 * u; ctx.globalAlpha = A * 0.85;
+  ctx.beginPath(); ctx.moveTo(cx - lw / 2 - 24 * u, ly); ctx.lineTo(cx - lw / 2 - 110 * u, ly); ctx.moveTo(cx + lw / 2 + 24 * u, ly); ctx.lineTo(cx + lw / 2 + 110 * u, ly); ctx.stroke(); ctx.globalAlpha = A;
+  // the hook, big, in the chosen font
+  const hook = coverHook(c), ws = hook.split(/\s+/); let fs = 104, lines;
+  for (; fs >= 56; fs -= 4) { ctx.font = cardFont(fs * u); lines = wrapWords(ws, maxW); if (lines.length <= 3) break; }
+  const lh = fs * u * 1.36, y0 = H * 0.43 - (lines.length - 1) * lh / 2;
+  ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = 24 * u; ctx.shadowOffsetY = 4 * u;
+  lines.forEach((ln, i) => { ctx.fillStyle = i === lines.length - 1 && lines.length > 1 ? col[1] : col[0]; ctx.fillText(ln, cx, y0 + i * lh); });
+  ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  // ornament
+  const oy = y0 + (lines.length - 1) * lh + lh * 0.78; ctx.strokeStyle = col[1]; ctx.lineWidth = 2.2 * u; ctx.beginPath(); ctx.moveTo(cx - 140 * u, oy); ctx.lineTo(cx - 18 * u, oy); ctx.moveTo(cx + 18 * u, oy); ctx.lineTo(cx + 140 * u, oy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx, oy - 9 * u); ctx.lineTo(cx + 9 * u, oy); ctx.lineTo(cx, oy + 9 * u); ctx.lineTo(cx - 9 * u, oy); ctx.closePath(); ctx.fillStyle = col[1]; ctx.fill();
+  // reference in a pill
+  const rt = `সূরা ${c.sname} · আয়াত ${bnNum(c.a)}${c.b > c.a ? '–' + bnNum(c.b) : ''}`; ctx.font = `700 ${42 * u}px ${fontStack('Hind Siliguri')}`;
+  const rw = ctx.measureText(rt).width + 70 * u, rh = 84 * u, ry = H * 0.66; rrect(cx - rw / 2, ry - rh / 2, rw, rh, rh / 2);
+  ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fill(); ctx.strokeStyle = col[1]; ctx.lineWidth = 2.5 * u; ctx.stroke(); ctx.fillStyle = col[1]; ctx.fillText(rt, cx, ry + 2 * u);
+  // watch cue + channel
+  ctx.font = `600 ${38 * u}px ${fontStack('Hind Siliguri')}`; ctx.fillStyle = '#ffffff'; ctx.globalAlpha = A * 0.92; ctx.fillText('▶  পুরো ভিডিওটি দেখুন', cx, H * 0.78);
+  if ((c.footer || '').trim()) { ctx.font = `${48 * u}px ${fontStack('Galada')}`; ctx.fillStyle = col[1]; ctx.globalAlpha = A; ctx.fillText(c.footer, cx, H * 0.9); }
+  ctx.restore();
+}
+/* ---- the closing card: like · comment · share · follow ---- */
+function ctaIcon(kind, x, y, r) {
+  ctx.save(); ctx.translate(x, y); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fff'; ctx.lineWidth = r * 0.16; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (kind === 'heart') { const s = r * 0.5; ctx.beginPath(); ctx.moveTo(0, s * 0.9); ctx.bezierCurveTo(-s * 1.6, -s * 0.1, -s * 0.8, -s * 1.25, 0, -s * 0.45); ctx.bezierCurveTo(s * 0.8, -s * 1.25, s * 1.6, -s * 0.1, 0, s * 0.9); ctx.fill(); }
+  else if (kind === 'chat') { const s = r * 0.5; rrect(-s, -s * 0.8, s * 2, s * 1.4, s * 0.35); ctx.fill(); ctx.beginPath(); ctx.moveTo(-s * 0.45, s * 0.5); ctx.lineTo(-s * 0.7, s * 1.05); ctx.lineTo(s * 0.05, s * 0.55); ctx.fill(); }
+  else if (kind === 'share') { const s = r * 0.42; ctx.beginPath(); ctx.moveTo(-s * 0.9, s * 0.2); ctx.lineTo(s * 0.9, -s * 0.8); ctx.moveTo(-s * 0.9, s * 0.2); ctx.lineTo(s * 0.9, s * 1.0); ctx.stroke();
+    for (const [px, py] of [[-s * 0.9, s * 0.2], [s * 0.9, -s * 0.8], [s * 0.9, s * 1.0]]) { ctx.beginPath(); ctx.arc(px, py, s * 0.38, 0, 7); ctx.fill(); } }
+  else { const s = r * 0.42; ctx.lineWidth = r * 0.2; ctx.beginPath(); ctx.moveTo(-s, 0); ctx.lineTo(s, 0); ctx.moveTo(0, -s); ctx.lineTo(0, s); ctx.stroke(); }
+  ctx.restore();
+}
+function drawCta(dt, c, W, H, u, col) {
+  const A = easeOut(clamp(dt / 0.5)), cx = W / 2; ctx.save(); ctx.textBaseline = 'middle';
+  ctx.globalAlpha = 0.42 * A; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  ctx.globalAlpha = A; ctx.textAlign = 'center'; ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 18 * u;
+  ctx.font = `${70 * u}px ${fontStack('Galada')}`; ctx.fillStyle = col[1]; ctx.fillText('ভালো লাগলে…', cx, H * 0.3); ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
+  const rows = [['heart', 'লাইক দিন', '#ff4f74'], ['chat', 'কমেন্টে লিখুন “আমিন”', '#3fa9f5'], ['share', 'শেয়ার করে সবাইকে জানান', '#2fbf71'], ['plus', `ফলো করুন · ${(c.footer || 'প্রশান্তির বার্তা').trim()}`, '#e0a526']];
+  const rw = W * 0.8, rh = 112 * u, gap = 30 * u, y0 = H * 0.39;
+  rows.forEach(([ic, tx, cl], i) => {
+    const a = clamp((dt - 0.3 - i * 0.22) / 0.45); if (a <= 0) return; const e = easeOutBack(a), y = y0 + i * (rh + gap), x = cx - rw / 2 + (1 - e) * 60 * u;
+    ctx.globalAlpha = A * clamp(a * 1.4); rrect(x, y, rw, rh, rh / 2); ctx.fillStyle = 'rgba(10,12,16,.62)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 2 * u; ctx.stroke();
+    const pr = rh * 0.36, px = x + rh * 0.55, pulse = i === 0 ? 1 + 0.07 * Math.sin(dt * 7) : 1;
+    ctx.beginPath(); ctx.arc(px, y + rh / 2, pr * pulse, 0, 7); ctx.fillStyle = cl; ctx.fill(); ctaIcon(ic, px, y + rh / 2, pr * pulse);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff'; let fs = 44; ctx.font = `700 ${fs * u}px ${fontStack('Hind Siliguri')}`;
+    while (ctx.measureText(tx).width > rw - rh * 1.25 && fs > 28) { fs -= 2; ctx.font = `700 ${fs * u}px ${fontStack('Hind Siliguri')}`; }
+    ctx.fillText(tx, px + pr + 28 * u, y + rh / 2 + 2 * u); ctx.textAlign = 'center'; });
+  const ja = clamp((dt - 1.4) / 0.6); if (ja > 0) { ctx.globalAlpha = A * ja; ctx.font = `${56 * u}px ${fontStack('Galada')}`; ctx.fillStyle = col[1]; ctx.fillText('জাযাকাল্লাহু খাইরান', cx, y0 + 4 * (rh + gap) + 50 * u); }
   ctx.restore();
 }
 /* ---- Cartesia AI voice: settings are kept on this device (Settings) ---- */
@@ -3432,29 +3602,35 @@ function openSettings() {
   const c = ctCfg(); $('ctKey').value = c.key; $('ctModel').value = c.model; $('ctSpeed').value = c.speed; $('ctSpeedV').textContent = (+c.speed).toFixed(2) + '×';
   const sel = $('ctVoiceSel'); if (c.voice && !sel.querySelector(`option[value="${CSS.escape(c.voice)}"]`)) { sel.innerHTML = ''; const o = document.createElement('option'); o.value = c.voice; o.textContent = c.voiceName || c.voice; sel.appendChild(o); }
   if (c.voice) sel.value = c.voice; $('ctStatus').textContent = c.key && c.voice ? '✓ সেভ করা আছে' : '';
+  $('setGmKey').value = gmKeyNow();
   $('setModal').classList.add('show'); if (c.key && sel.options.length <= 1) ctLoadVoices();
 }
 $('setClose').onclick = () => $('setModal').classList.remove('show');
-$('setSave').onclick = () => { const f = setFormCfg(); ctSaveCfg(f); $('setModal').classList.remove('show'); toast(f.key && f.voice ? 'সেটিংস সেভ হয়েছে' : 'সেভ হয়েছে — ভয়েস বেছে নিলে ভয়েস চালু হবে'); };
+$('setSave').onclick = () => { const f = setFormCfg(); ctSaveCfg(f);
+  const gk = $('setGmKey').value.trim(); $('gmKey').value = gk; $('gmRemember').checked = !!gk; try { if (gk) localStorage.setItem('tfcmm_gmkey', gk); else localStorage.removeItem('tfcmm_gmkey'); } catch (e) {} $('setModal').classList.remove('show'); toast(f.key && f.voice ? 'সেটিংস সেভ হয়েছে' : 'সেভ হয়েছে — ভয়েস বেছে নিলে ভয়েস চালু হবে'); };
 $('ctSpeed').addEventListener('input', () => { $('ctSpeedV').textContent = (+$('ctSpeed').value).toFixed(2) + '×'; });
 $('ctKey').addEventListener('change', () => { if ($('ctKey').value.trim()) ctLoadVoices(); });
 $('ctLoadVoices').onclick = ctLoadVoices; $('ctTest').onclick = ctTest; $('btnSettings').onclick = openSettings;
 /* make the whole voice track: one request per ayah (+ reference), placed back to back */
 async function cardMakeVoice(c) {
   const cfg = ctCfg(); if (!cfg.key || !cfg.voice) { openSettings(); throw new Error('সেটিংসে API key আর ভয়েস দিন'); }
-  const parts = c.ayahs.map(a => a); if (c.readRef && c.showRef) parts.push(`সূরা ${c.sname}, আয়াত ${bnNum(c.a)}${c.b > c.a ? ' থেকে ' + bnNum(c.b) : ''}।`);
-  const key = JSON.stringify([parts, cfg.voice, cfg.model, cfg.speed]);
+  // what is read: the occasion, the ayahs, the reference (right after the ayahs), the lessons; each part is announced once
+  const kd = cardKinds(c), lA = kd.lastIndexOf('ayah'), parts = [], idx = [];
+  c.ayahs.forEach((a, i) => { let tx = a; if (i === 0 || kd[i] !== kd[i - 1]) { if (kd[i] === 'nuzul') tx = 'শানে নুযূল। ' + tx; else if (kd[i] === 'lesson') tx = 'এই আয়াতের শিক্ষা। ' + tx; }
+    parts.push(tx); idx.push(i);
+    if (i === lA && c.readRef && c.showRef) { parts.push(`সূরা ${c.sname}, আয়াত ${bnNum(c.a)}${c.b > c.a ? ' থেকে ' + bnNum(c.b) : ''}।`); idx.push(-1); } });
+  const key = JSON.stringify([parts, cfg.voice, cfg.model, cfg.speed, c.cover, c.cta, c.hold]);
   const old = S.audio.tracks[0].clips.find(cl => cl.cardVoice);
   if (old && c.voiceKey === key && (ASSETS.get(old.asset) || {}).buffer && c.spans && c.spans.length === c.ayahs.length) return;
   const bufs = [];
-  for (let i = 0; i < parts.length; i++) { $('cardStatus').textContent = `ভয়েস তৈরি হচ্ছে… ${bnNum(i + 1)}/${bnNum(parts.length)}`; bufs.push(await ctTTS(parts[i], cfg)); }
+  for (let i = 0; i < parts.length; i++) { $('cardStatus').textContent = $('ezPS').textContent = `ভয়েস তৈরি হচ্ছে… ${bnNum(i + 1)}/${bnNum(parts.length)}`; bufs.push(await ctTTS(parts[i], cfg)); }
   const sr = bufs[0].sampleRate, gap = Math.round(sr * 0.45);
   const trim = b => { const d = b.getChannelData(0); let s0 = 0, s1 = d.length - 1; while (s0 < s1 && Math.abs(d[s0]) < 0.004) s0++; while (s1 > s0 && Math.abs(d[s1]) < 0.004) s1--; return d.subarray(Math.max(0, s0 - sr * 0.03 | 0), Math.min(d.length, s1 + sr * 0.12 | 0)); };
   const pcs = bufs.map(trim), total = pcs.reduce((a, p) => a + p.length + gap, 0), pcm = new Float32Array(total);
-  const T0 = 1.1; let pos = 0; c.spans = []; c.refSpan = null;
-  pcs.forEach((p, i) => { pcm.set(p, pos); const sp = { st: T0 + pos / sr, en: T0 + (pos + p.length) / sr }; if (i < c.ayahs.length) c.spans.push(sp); else c.refSpan = sp; pos += p.length + gap; });
-  if (!c.refSpan && c.showRef) c.refSpan = { st: c.spans[c.spans.length - 1].en + 0.3, en: c.spans[c.spans.length - 1].en + 1.2 };
-  c.total = +(T0 + pos / sr + (c.hold || 3)).toFixed(2);
+  const T0 = cardT0(c); let pos = 0; c.spans = []; c.refSpan = null;
+  pcs.forEach((p, i) => { pcm.set(p, pos); const sp = { st: T0 + pos / sr, en: T0 + (pos + p.length) / sr }; if (idx[i] >= 0) c.spans.push(sp); else c.refSpan = sp; pos += p.length + gap; });
+  if (!c.refSpan && c.showRef) { const e = c.spans[Math.max(0, lA)].en; c.refSpan = { st: e + 0.3, en: e + 1.2 }; }
+  cardFinish(c, T0 + pos / sr);
   const blob = wavBlob(pcm, sr), a = registerAsset(blob, `ভয়েস · ${cardRefText(c)}.wav`, 'audio/wav'); a.buffer = await decodeBlob(blob); analyzeBuffer(a);
   pushHist(); S.audio.tracks[0].clips = S.audio.tracks[0].clips.filter(cl => !cl.cardVoice);
   S.audio.tracks[0].clips.push({ id: uid(), asset: a.id, start: T0, offset: 0, dur: +a.buffer.duration.toFixed(3), fi: 0, fo: 0, gain: 1, cardVoice: true });
@@ -3482,8 +3658,9 @@ async function cardBuild() {
 function cardFromSelection() {
   if (LIB.a < 0 || !LIB.data) return; const s = LIB.data.surahs[LIB.s - 1], ay = getAyahs(LIB.s, LIB.a, LIB.b), c = S.card;
   const same = c.s === LIB.s && c.a === LIB.a && c.b === LIB.b;
-  Object.assign(c, { s: LIB.s, a: LIB.a, b: LIB.b, sname: s.bn.normalize('NFC'), ayahs: ay.map(x => x.bn.normalize('NFC').replace(/\s+/g, ' ').trim()), arabic: ay.map(x => x.ar) });
-  if (!same) { c.spans = null; c.voiceKey = ''; c.title = ''; }
+  Object.assign(c, { s: LIB.s, a: LIB.a, b: LIB.b, sname: s.bn.normalize('NFC'), verses: ay.map(x => x.bn.normalize('NFC').replace(/\s+/g, ' ').trim()), arabic: ay.map(x => x.ar) });
+  if (!same) { c.spans = null; c.voiceKey = ''; c.title = ''; c.lessons = []; c.nuzul = ''; c.hook = ''; c.aiKey = ''; }
+  cardCompose(c);
   libSetLast(LIB.s, LIB.b); CARD.key = '';
   document.querySelectorAll('.libseg [data-lib]').forEach(x => x.classList.toggle('on', x.dataset.lib === 'card'));
   $('libQuran').style.display = 'none'; $('libHadith').style.display = 'none'; $('libCardPane').style.display = ''; cardSyncUI();
@@ -3491,7 +3668,7 @@ function cardFromSelection() {
 }
 function cardSyncUI() {
   const c = S.card, has = c.ayahs.length > 0; $('cardEmpty').style.display = has ? 'none' : ''; $('cardBody').style.display = has ? '' : 'none'; if (!has) return;
-  $('cardRef').innerHTML = `<b>${esc(cardRefText(c))}</b><span>${esc(c.ayahs[0])}</span>`;
+  $('cardRef').innerHTML = `<b>${esc(cardRefText(c))}</b><span>${esc((c.verses && c.verses[0]) || c.ayahs[0])}</span>`;
   $('cardTitle').value = c.title; $('cardAnim').value = ['rise', 'lyric'].includes(c.anim) ? c.anim : 'scroll'; $('cardPanel').value = c.panel; $('cardSpeed').value = c.speed; $('cardHold').value = c.hold;
   $('cardLogo').checked = c.logo; $('cardShowRef').checked = c.showRef; $('cardArabic').checked = c.showArabic; $('cardFooter').value = c.footer;
   $('cardVoice').checked = c.voice; $('ctReadRef').checked = c.readRef; $('readRefRow').style.display = c.voice ? '' : 'none';
@@ -3711,10 +3888,17 @@ async function addDefaultMusic() {
   musLoadUser().then(() => { bimSetup(); setTimeout(() => musLoad(musSel()).then(() => { bimSetup(); musRenderList(); }).catch(e => console.warn(e)), 1500); });
 })();
 
-/* ================= easy mode: three steps — background → ayah → video =================
-   Every step already has a choice made, so pressing "next" twice gives a finished video:
-   step 1 picks a built-in background, step 2 takes the next ayah after the last video, step 3 renders a 720p MP4 with the built-in music. */
-const EZ = { on: document.body.classList.contains('easy'), step: 1, filled: false, next: false };
+/* ================= easy mode: four steps — background → ayah → style → video =================
+   Every step already has a choice made, so pressing "next" a few times gives a finished video:
+   step 1 picks a built-in background, step 2 takes the next ayah after the last video, step 3 keeps the last look,
+   step 4 makes the voice (only if switched on), renders a 720p MP4 with music, and copies the post caption. */
+const EZ = { on: document.body.classList.contains('easy'), step: 1, filled: false, next: false, aiP: null };
+function ezPrefs() { try { return Object.assign({ lessons: false, nuzul: false, voice: false }, JSON.parse(localStorage.getItem('tfcm_ez') || '{}')); } catch (e) { return { lessons: false, nuzul: false, voice: false }; } }
+function ezSetPref(k, v) { const p = ezPrefs(); p[k] = v; try { localStorage.setItem('tfcm_ez', JSON.stringify(p)); } catch (e) {} }
+function gmKeyNow() { const v = ($('gmKey').value || '').trim(); if (v) return v; try { return localStorage.getItem('tfcmm_gmkey') || ''; } catch (e) { return ''; } }
+const voiceReady = () => { const f = ctCfg(); return !!(f.key && f.voice); };
+
+/* ---- step 1: background ---- */
 function ezRenderBgs() {
   const g = $('ezBgs'); if (!g) return; g.innerHTML = '';
   const add = document.createElement('button'); add.type = 'button'; add.className = 'ez-add'; add.innerHTML = `${ICON_PLUS}<span>নিজের ভিডিও<br>বা ছবি</span>`;
@@ -3734,75 +3918,249 @@ $('ezBgInput').addEventListener('change', async e => {
   const recs = await addUserBgs(files); if (!recs || !recs.length) return;
   pause(); await useBg(recs[0]); if (S.vis) { setTime(0); play(); }
 });
+
+/* ---- step 2: ayah — type numbers, search a word or a topic, or ask the AI ---- */
+const EZ_TOPICS = [['ধৈর্য', ['ধৈর্য', 'সবর']], ['দোয়া', ['দোয়া', 'দোআ', 'প্রার্থনা']], ['ক্ষমা', ['ক্ষমা']], ['তওবা', ['তওবা']], ['রিযিক', ['রিযিক', 'রুযী', 'জীবিকা']],
+  ['ভরসা', ['ভরসা']], ['রহমত', ['রহমত']], ['শুকরিয়া', ['কৃতজ্ঞ', 'শোকর']], ['নামায', ['নামায']], ['মা-বাবা', ['পিতা-মাতা', 'পিতামাতা']], ['জান্নাত', ['জান্নাত']],
+  ['মৃত্যু', ['মৃত্যু']], ['পরকাল', ['পরকাল', 'আখেরাত', 'কেয়ামত', 'কিয়ামত']], ['আল্লাহর স্মরণ', ['স্মরণ']], ['এতীম', ['এতীম', 'ইয়াতীম']]];
 function ezSetSel(s, a, b) {
-  const su = LIB.data.surahs[s - 1]; a = clamp(a, 1, su.count); b = clamp(b || a, a, Math.min(su.count, a + 4));
-  $('ezSurah').value = s;
-  $('ezA').innerHTML = Array.from({ length: su.count }, (_, i) => `<option value="${i + 1}">আয়াত ${bnNum(i + 1)}</option>`).join(''); $('ezA').value = a;
-  let o = `<option value="${a}">শুধু এই আয়াত</option>`; for (let x = a + 1; x <= Math.min(su.count, a + 4); x++) o += `<option value="${x}">${bnNum(x)} পর্যন্ত</option>`;
-  $('ezB').innerHTML = o; $('ezB').value = b;
+  const su = LIB.data.surahs[s - 1]; a = clamp(a, 1, su.count); b = clamp(b || a, a, Math.min(su.count, a + 9));
+  $('ezSurah').value = s; $('ezA').max = $('ezB').max = su.count; $('ezA').value = a; $('ezB').value = b;
 }
+function ezRow(s, a, b, q) {
+  const r = document.createElement('button'); r.type = 'button'; r.className = 'ez-r';
+  const tx = getAyahs(s, a, b).map(x => x.bn).join(' ');
+  r.innerHTML = `<b>${esc(refText(s, a, b))}</b><span>${q ? hl(tx, q) : esc(tx)}</span>`;
+  r.onclick = () => { ezSetSel(s, a, b); $('ezQ').value = ''; $('ezRes').innerHTML = ''; document.querySelectorAll('#ezTopics button').forEach(x => x.classList.remove('on')); $('ezBody').scrollTop = 0; ezApply(); };
+  return r;
+}
+function ezSearch(raw) {
+  const R = $('ezRes'); R.innerHTML = ''; if (!LIB.data) return; const q = (raw || '').trim().normalize('NFD'); if (!q) return;
+  const d = LIB.data, m = enNum(q).match(/^(\d{1,3})\s*[:.\- ]\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?$/);
+  if (m) { const s = +m[1], a = +m[2]; if (s >= 1 && s <= 114 && a >= 1 && a <= d.surahs[s - 1].count) { const b = m[3] ? clamp(+m[3], a, Math.min(d.surahs[s - 1].count, a + 9)) : a; R.appendChild(ezRow(s, a, b)); }
+    else R.innerHTML = '<p class="ez-note">এই নম্বরে আয়াত নেই</p>'; return; }
+  if (/^\d{1,3}$/.test(enNum(q))) { const s = +enNum(q); if (s >= 1 && s <= 114) R.appendChild(ezRow(s, 1, 1)); return; }
+  const tp = EZ_TOPICS.find(x => x[0].normalize('NFD') === q), kws = (tp ? tp[1] : [q]).map(k => k.normalize('NFD'));
+  for (const su of d.surahs.filter(x => !tp && (x.bn.includes(q) || x.meaning.includes(q))).slice(0, 4)) R.appendChild(ezRow(su.n, 1, 1));
+  let n = 0;
+  for (let si = 0; si < 114 && n < 30; si++) d.ayat[si].forEach((v, i) => { if (n < 30) { const k = kws.find(k => v[1].includes(k)); if (k) { R.appendChild(ezRow(si + 1, i + 1, i + 1, k)); n++; } } });
+  if (!R.children.length) R.innerHTML = '<p class="ez-note">কিছু পাওয়া যায়নি</p>';
+  if (q.length >= 2) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ez-r ai'; b.textContent = `✨ AI দিয়ে “${raw.trim()}” বিষয়ে আয়াত খুঁজুন`; b.onclick = () => ezAiSearch(raw.trim(), b); R.appendChild(b); }
+}
+(function ezTopics() {
+  const box = $('ezTopics');
+  for (const [lab] of EZ_TOPICS) { const b = document.createElement('button'); b.type = 'button'; b.textContent = lab;
+    b.onclick = () => { const on = !b.classList.contains('on'); box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b && on)); $('ezQ').value = on ? lab : ''; libLoad().then(() => ezSearch(on ? lab : '')); };
+    box.appendChild(b); }
+})();
+let ezQT = null; $('ezQ').addEventListener('input', () => { clearTimeout(ezQT); ezQT = setTimeout(() => libLoad().then(() => ezSearch($('ezQ').value)), 250); });
+$('ezQ').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const f = $('ezRes').querySelector('.ez-r:not(.ai)'); if (f && /^[\d০-৯]/.test($('ezQ').value.trim())) f.click(); $('ezQ').blur(); } });
 function ezShowInfo() {
-  const c = S.card; $('ezTx').textContent = c.ayahs.join(' ');
-  document.querySelectorAll('#ezAnim button').forEach(x => x.classList.toggle('on', x.dataset.v === (['rise', 'lyric'].includes(c.anim) ? c.anim : 'scroll')));
-  const f = ctCfg(); $('ezVoiceRow').hidden = !(f.key && f.voice); $('ezVoice').checked = !!c.voice;
+  const c = S.card; $('ezTx').textContent = (c.verses || []).join(' ');
   const T = Math.round(c.total || S.len);
-  $('ezLen').textContent = `ভিডিও হবে ${bnNum(T)} সেকেন্ড · মিউজিকসহ` + (T > 75 ? ' · লম্বা ভিডিও, বানাতে একটু বেশি সময় লাগবে' : '');
+  $('ezLen').textContent = `ভিডিও হবে ${bnNum(T)} সেকেন্ড · মিউজিকসহ` + (T > 90 ? ' · লম্বা ভিডিও, বানাতে একটু বেশি সময় লাগবে' : '');
 }
 async function ezApply() {
-  const s = +$('ezSurah').value, a = +$('ezA').value, b = Math.max(a, +$('ezB').value || a), su = LIB.data.surahs[s - 1], ay = getAyahs(s, a, b), c = S.card;
-  const same = c.s === s && c.a === a && c.b === b;
-  Object.assign(c, { s, a, b, sname: su.bn.normalize('NFC'), ayahs: ay.map(x => x.bn.normalize('NFC').replace(/\s+/g, ' ').trim()), arabic: ay.map(x => x.ar) });
-  if (!same) { c.spans = null; c.voiceKey = ''; c.title = ''; }
-  CARD.key = ''; cardSyncUI(); $('ezTx').textContent = c.ayahs.join(' '); $('ezLen').textContent = 'তৈরি হচ্ছে…';
-  pause(); await cardBuild(); ezShowInfo();
+  if (!LIB.data) return; const s = +$('ezSurah').value, su = LIB.data.surahs[s - 1];
+  const a = clamp(Math.round(+enNum($('ezA').value) || 1), 1, su.count), b = clamp(Math.round(+enNum($('ezB').value) || a), a, Math.min(su.count, a + 9));
+  $('ezA').value = a; $('ezB').value = b;
+  const ay = getAyahs(s, a, b), c = S.card, same = c.s === s && c.a === a && c.b === b && c.verses && c.verses.length;
+  Object.assign(c, { s, a, b, sname: su.bn.normalize('NFC'), verses: ay.map(x => x.bn.normalize('NFC').replace(/\s+/g, ' ').trim()), arabic: ay.map(x => x.ar) });
+  if (!same) { const P = ezPrefs(); Object.assign(c, { lessons: [], nuzul: '', nuzulSrc: '', hook: '', aiKey: '', title: '', useLessons: P.lessons, useNuzul: P.nuzul }); }
+  await ezRebuild();
+}
+/* rebuild the reel without voice (the voice is made only when the video is made) */
+async function ezRebuild() {
+  const c = S.card; if (!c.verses || !c.verses.length) return;
+  cardCompose(c); c.spans = null; c.voiceKey = ''; c.voice = false; c.cover = true; CARD.key = ''; cardSyncUI();
+  $('ezLen').textContent = 'তৈরি হচ্ছে…'; pause(); await cardBuild(); ezShowInfo(); ezStyleUI();
 }
 async function ezFillAyah(next) {
   $('ezTx').textContent = 'লোড হচ্ছে…';
   try { await libLoad(); } catch (e) { $('ezTx').textContent = 'কুরআন লোড হয়নি'; return; }
   if (!EZ.filled) { $('ezSurah').innerHTML = LIB.data.surahs.map(x => `<option value="${x.n}">${bnNum(x.n)}. সূরা ${esc(x.bn)}</option>`).join(''); EZ.filled = true; }
   const c = S.card; let r;
-  if (!next && c.ayahs.length && c.s) r = { s: c.s, a: c.a, b: c.b }; else { const n = libNextRef(); r = { s: n.s, a: n.a, b: n.a }; }
+  if (!next && c.verses && c.verses.length && c.s) r = { s: c.s, a: c.a, b: c.b }; else { const n = libNextRef(); r = { s: n.s, a: n.a, b: n.a }; }
   ezSetSel(r.s, r.a, r.b);
-  if (next || !c.on || !c.ayahs.length) await ezApply(); else { ezShowInfo(); setTime(0); play(); }
+  if (next || !c.on || !c.verses || !c.verses.length) await ezApply(); else { ezShowInfo(); setTime(0); play(); }
 }
 $('ezSurah').addEventListener('change', () => { ezSetSel(+$('ezSurah').value, 1, 1); ezApply(); });
-$('ezA').addEventListener('change', () => { ezSetSel(+$('ezSurah').value, +$('ezA').value, +$('ezA').value); ezApply(); });
-$('ezB').addEventListener('change', ezApply);
-document.querySelectorAll('#ezAnim button').forEach(b => b.onclick = () => { S.card.anim = b.dataset.v; $('cardAnim').value = b.dataset.v; CARD.key = ''; ezShowInfo(); saveSoon(); setTime(0); play(); });
-$('ezVoice').addEventListener('change', () => { $('cardVoice').checked = $('ezVoice').checked; S.card.voice = $('ezVoice').checked; ezApply(); });
+let ezNT = null; const ezNum = () => { clearTimeout(ezNT); ezNT = setTimeout(ezApply, 700); };
+$('ezA').addEventListener('input', () => { const a = +enNum($('ezA').value), b = +enNum($('ezB').value); if (a > 0 && (b < a || b > a + 9)) $('ezB').value = a; });   // a new start: the end follows it
+for (const id of ['ezA', 'ezB']) { $(id).addEventListener('input', ezNum); $(id).addEventListener('change', () => { clearTimeout(ezNT); ezApply(); }); }
+
+/* ---- AI (Gemini): lessons, occasion of revelation, thumbnail line, topic search ---- */
+async function gmJSON(prompt) {
+  const key = gmKeyNow(); if (!key) { openSettings(); throw new Error('সেটিংসে Gemini API key দিন'); }
+  const model = ($('gmModel').value.trim() || 'gemini-3-flash-preview').replace(/^models\//, '');
+  let r; try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3, response_mime_type: 'application/json' } }) }); }
+  catch (e) { throw new Error('Gemini-তে পৌঁছানো যায়নি, ইন্টারনেট দেখুন'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(r.status === 400 || r.status === 403 ? 'Gemini key ঠিক নেই' : r.status === 429 ? 'একটু পরে আবার চেষ্টা করুন' : 'Gemini ত্রুটি ' + r.status);
+  const txt = ((j.candidates || [])[0]?.content?.parts || []).map(p => p.text || '').join('').replace(/^```(json)?|```$/gm, '').trim();
+  try { return JSON.parse(txt); } catch (e) { const m = txt.match(/\{[\s\S]*\}/); if (!m) throw new Error('AI-এর উত্তর পড়া যায়নি'); return JSON.parse(m[0]); }
+}
+function ezAiFetch() {
+  const c = S.card, key = `${c.s}:${c.a}-${c.b}`; if (c.aiKey === key) return Promise.resolve();
+  if (EZ.aiP && EZ.aiP.key === key) return EZ.aiP;
+  const ay = getAyahs(c.s, c.a, c.b);
+  const prompt = `You help a Bangladeshi Islamic short-video channel named "প্রশান্তির বার্তা". Quran passage: Surah ${LIB.data.surahs[c.s - 1].en} (${c.s}:${c.a}${c.b > c.a ? '-' + c.b : ''}).
+Arabic: ${ay.map(x => x.ar).join(' ')}
+Bangla translation (Muhiuddin Khan): ${ay.map(x => x.bn).join(' ')}
+Return ONLY JSON: {"hook": "...", "lessons": ["...", "...", "..."], "nuzul": "...", "nuzul_source": "..."}
+- hook: one short, touching line in standard Bangla (at most 8 words) for the video thumbnail, telling viewers what this passage is about. Faithful to the passage; no exaggeration, no clickbait, no emoji, no quotation marks.
+- lessons: exactly 3 practical lessons from this passage in simple standard Bangla, each one sentence of at most 16 words, faithful to mainstream Sunni tafsir (such as Ibn Kathir). No numbering, no emoji.
+- nuzul: the occasion of revelation (শানে নুযূল) in 2-3 simple Bangla sentences, at most 55 words, ONLY if an authentic, well-known report exists in hadith collections or classical tafsir; put a short source name in Bangla in nuzul_source (for example "সহিহ বুখারি" or "তাফসীরে ইবনে কাসীর"). If there is no well-known specific occasion for this passage, return "" for both. Never invent or guess.`;
+  const p = gmJSON(prompt).then(o => {
+    if (S.card.s !== c.s || S.card.a !== c.a || S.card.b !== c.b) return;
+    c.lessons = (Array.isArray(o.lessons) ? o.lessons : []).map(x => String(x).replace(/^[\d০-৯]+[.।)]\s*/, '').trim()).filter(Boolean).slice(0, 4);
+    c.nuzul = String(o.nuzul || '').trim(); c.nuzulSrc = String(o.nuzul_source || '').trim(); if (!(c.hook || '').trim()) c.hook = String(o.hook || '').replace(/["“”]/g, '').trim();
+    c.aiKey = key;
+  }).finally(() => { if (EZ.aiP === p) EZ.aiP = null; });
+  p.key = key; EZ.aiP = p; return p;
+}
+async function ezAi(force) {
+  const c = S.card; if (!c.verses || !c.verses.length) return;
+  if (!gmKeyNow()) { $('ezAiNote').textContent = 'সেটিংসে Gemini API key দিন (⋮ মেনু → সেটিংস)'; if (force) openSettings(); return; }
+  $('ezAiNote').textContent = 'AI লিখছে…'; $('ezAiBtn').disabled = true;
+  try { await ezAiFetch(); $('ezAiNote').textContent = c.useNuzul && !c.nuzul ? 'এই আয়াতের নির্দিষ্ট কোনো শানে নুযূল প্রসিদ্ধ নয়' : 'AI-এর লেখা একবার পড়ে দেখে নিন'; }
+  catch (e) { $('ezAiNote').textContent = e.message; }
+  finally { $('ezAiBtn').disabled = false; }
+  await ezRebuild();
+}
+async function ezAiSearch(q, btn) {
+  btn.disabled = true; btn.textContent = 'AI খুঁজছে…';
+  try { const o = await gmJSON(`Find up to 8 Quran passages that are most relevant to this topic for a Bangla Islamic reel: "${q}". Return ONLY JSON: {"refs": [{"s": surah number, "a": first ayah, "b": last ayah}]}. Keep each passage at most 3 ayahs. Only real, correct references.`);
+    const R = $('ezRes'); R.innerHTML = ''; let n = 0;
+    for (const r of (o.refs || [])) { const s = +r.s, a = +r.a, su = LIB.data.surahs[s - 1]; if (!su || !(a >= 1 && a <= su.count)) continue; const b = clamp(+r.b || a, a, Math.min(su.count, a + 2)); R.appendChild(ezRow(s, a, b)); n++; }
+    if (!n) R.innerHTML = '<p class="ez-note">AI কিছু খুঁজে পায়নি</p>'; }
+  catch (e) { btn.disabled = false; btn.textContent = e.message; }
+}
+
+/* ---- step 3: style, lessons, occasion, thumbnail ---- */
+function ezStyleUI() {
+  const c = S.card;
+  document.querySelectorAll('#ezAnim button').forEach(x => x.classList.toggle('on', x.dataset.v === (['rise', 'lyric'].includes(c.anim) ? c.anim : 'scroll')));
+  document.querySelectorAll('#ezFonts button').forEach(x => x.classList.toggle('on', x.dataset.f === reelFont(c.font)[0]));
+  document.querySelectorAll('#ezColors button').forEach(x => x.classList.toggle('on', x.dataset.c === (REEL_COLORS[c.color] ? c.color : 'white')));
+  $('ezDark').value = c.panel; $('ezDarkV').textContent = bnNum(Math.round(c.panel * 100)) + '%';
+  const has = c.lessons && c.lessons.length; $('ezLesRow').hidden = !has; $('ezLesOn').checked = !!c.useLessons; $('ezLes').hidden = !(has && c.useLessons);
+  if (document.activeElement !== $('ezLes')) $('ezLes').value = (c.lessons || []).join('\n');
+  $('ezAiBtn').textContent = has ? '↻ AI দিয়ে নতুন করে লেখো' : '✨ AI দিয়ে আয়াতের শিক্ষা যোগ করো';
+  $('ezNuz').checked = !!c.useNuzul; $('ezNuzTx').hidden = !(c.useNuzul && c.nuzul);
+  if (document.activeElement !== $('ezNuzTx')) $('ezNuzTx').value = c.nuzul || '';
+  if (document.activeElement !== $('ezHook')) $('ezHook').value = c.hook || ''; $('ezHook').placeholder = coverHook(Object.assign({}, c, { hook: '' }));
+  $('ezCta').checked = c.cta !== false;
+  const P = ezPrefs(); $('ezVoice').checked = P.voice; $('ezVoiceNote').textContent = P.voice && !voiceReady() ? 'ভয়েসের জন্য সেটিংসে Cartesia key আর ভয়েস দিন' : '';
+}
+(function ezStyleInit() {
+  const F = $('ezFonts'); for (const [f, w, lab] of REEL_FONTS) { const b = document.createElement('button'); b.type = 'button'; b.dataset.f = f;
+    b.innerHTML = `<b style="font-family:${fontStack(f).replace(/"/g, "'")};font-weight:${w}">আল্লাহ</b><small>${lab}</small>`;
+    b.onclick = () => { S.card.font = f; S.card.fontPicked = true; CARD.key = ''; ezStyleUI(); saveSoon(); if (!S.playing) { setTime(Math.min(S.t, S.len)); play(); } }; F.appendChild(b); }
+  const C = $('ezColors'); for (const [k, [ink, hl2, lab]] of Object.entries(REEL_COLORS)) { const b = document.createElement('button'); b.type = 'button'; b.dataset.c = k; b.title = lab;
+    b.style.background = ink; b.innerHTML = `<i style="background:${hl2}"></i>`; b.onclick = () => { S.card.color = k; ezStyleUI(); saveSoon(); }; C.appendChild(b); }
+})();
+document.querySelectorAll('#ezAnim button').forEach(b => b.onclick = () => { const c = S.card; c.anim = b.dataset.v; $('cardAnim').value = b.dataset.v;
+  if (!c.fontPicked) c.font = b.dataset.v === 'lyric' ? 'Galada' : 'Hind Siliguri'; CARD.key = ''; ezStyleUI(); saveSoon(); setTime(0); play(); });
+$('ezDark').addEventListener('input', () => { const v = +$('ezDark').value; S.card.panel = v; $('cardPanel').value = v; S.fx.vignette = +(0.5 * v).toFixed(2); $('ezDarkV').textContent = bnNum(Math.round(v * 100)) + '%'; saveSoon(); });
+$('ezDark').addEventListener('change', syncAll);
+$('ezCta').addEventListener('change', () => { S.card.cta = $('ezCta').checked; ezRebuild(); });
+$('ezVoice').addEventListener('change', () => { ezSetPref('voice', $('ezVoice').checked); if ($('ezVoice').checked && !voiceReady()) openSettings(); ezStyleUI(); });
+$('ezAiBtn').onclick = () => { S.card.useLessons = true; ezSetPref('lessons', true); S.card.aiKey = ''; S.card.hook = ''; ezAi(true); };
+$('ezLesOn').addEventListener('change', () => { S.card.useLessons = $('ezLesOn').checked; ezSetPref('lessons', S.card.useLessons); ezRebuild(); });
+$('ezLes').addEventListener('change', () => { S.card.lessons = $('ezLes').value.split('\n').map(x => x.trim()).filter(Boolean); ezRebuild(); });
+$('ezNuz').addEventListener('change', async () => { const c = S.card; c.useNuzul = $('ezNuz').checked; ezSetPref('nuzul', c.useNuzul);
+  if (c.useNuzul && c.aiKey !== `${c.s}:${c.a}-${c.b}`) await ezAi(true); else { $('ezAiNote').textContent = c.useNuzul && !c.nuzul ? 'এই আয়াতের নির্দিষ্ট কোনো শানে নুযূল প্রসিদ্ধ নয়' : ''; await ezRebuild(); } });
+$('ezNuzTx').addEventListener('change', () => { S.card.nuzul = $('ezNuzTx').value.trim(); ezRebuild(); });
+$('ezHook').addEventListener('input', () => { S.card.hook = $('ezHook').value; saveSoon(); if (!S.playing) setTime(0); });
+$('ezThumbSee').onclick = () => { pause(); setTime(0); $('ezBody').scrollTop = 0; };
+$('ezThumbSave').onclick = $('ezThumb2').onclick = () => saveThumb();
+/* the thumbnail: the cover drawn on the first frame, 1080×1920 */
+async function saveThumb() {
+  const c = S.card; if (!c.verses || !c.verses.length || S.exporting) return toast('আগে আয়াত বাছাই করুন');
+  pause(); const res0 = $('res').value; S.exOpts = exportOpts(); S.exporting = true; $('res').value = '1080'; setOutputSize(); CARD.key = '';
+  let blob = null;
+  try { if (S.vis === 'video') { V.exact = true; await vExactFrame(0); } CARD.thumb = true; render(0); blob = await new Promise(r => out.toBlob(r, 'image/jpeg', 0.92)); }
+  finally { CARD.thumb = false; V.exact = false; V.lastU = -1; S.exporting = false; $('res').value = res0; setOutputSize(); CARD.key = ''; }
+  if (blob) { downloadBlob(blob, `prosantir-barta_thumbnail_${c.s}-${c.a}.jpg`); toast('থাম্বনেইল সেভ হয়েছে'); }
+}
+
+/* ---- step 4: the video, the caption and sharing ---- */
+function ezCaption() {
+  const c = S.card, L = [];
+  L.push('🌙 ' + coverHook(c)); L.push('');
+  L.push('“' + c.verses.join(' ') + '”'); L.push('— ' + cardRefText(c));
+  if (c.useNuzul && c.nuzul) { L.push(''); L.push('📜 শানে নুযূল: ' + c.nuzul + (c.nuzulSrc ? ` (${c.nuzulSrc})` : '')); }
+  if (c.useLessons && c.lessons.length) { L.push(''); L.push('🌿 এই আয়াতের শিক্ষা:'); c.lessons.forEach((l, i) => L.push(`${bnNum(i + 1)}. ${l}`)); }
+  L.push(''); L.push('💬 এই আয়াত থেকে আপনি কী শিখলেন? কমেন্টে লিখুন, আর হৃদয় ছুঁয়ে গেলে লিখুন “আমিন”।');
+  L.push('❤️ লাইক দিন, 🔁 শেয়ার করে প্রিয়জনদের কাছে পৌঁছে দিন। হতে পারে আপনার একটি শেয়ারে কারো হৃদয়ে প্রশান্তি আসবে।');
+  L.push(`➕ এমন আরও বার্তা পেতে ফলো করুন “${(c.footer || 'প্রশান্তির বার্তা').trim()}”।`);
+  L.push(''); L.push(['#কুরআন', '#আল_কুরআন', '#কুরআনের_বাণী', '#সূরা_' + c.sname.replace(/[\s\-–]+/g, '_'), '#' + (c.footer || 'প্রশান্তির বার্তা').trim().replace(/\s+/g, '_'), '#ইসলামিক_ভিডিও', '#Quran', '#QuranReels', '#Islam', '#reels'].join(' '));
+  return L.join('\n');
+}
+async function ezCopyCap(quiet) {
+  const t = $('ezCap').value; let ok = false;
+  try { if (window.TFAndroid && TFAndroid.copyText) ok = TFAndroid.copyText(t); } catch (e) {}
+  if (!ok) ok = await copyText(t);
+  if (!quiet || ok) toast(ok ? 'ক্যাপশন কপি হয়েছে · পোস্টে পেস্ট করুন' : 'কপি করা যায়নি, লেখাটা চেপে ধরে কপি করুন', 3000);
+  return ok;
+}
+$('ezCopy').onclick = () => ezCopyCap();
+$('ezShare').onclick = async () => {
+  const t = $('ezCap').value;
+  if (window.TFAndroid && TFAndroid.shareVideo) { try { TFAndroid.shareVideo(t); return; } catch (e) {} }
+  await ezCopyCap(true);
+  const L = S.lastExport; if (L && L.blob && navigator.canShare) { const f = new File([L.blob], L.name, { type: L.blob.type });
+    if (navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: t }).catch(() => {}); return; } }
+  toast('ক্যাপশন কপি হয়েছে · ভিডিওটা Downloads থেকে পোস্ট করুন', 3500);
+};
+function ezFail(msg) { $('ezPT').textContent = msg; $('ezPS').textContent = ''; }
 async function ezExport() {
-  $('ezPT').textContent = 'ভিডিও তৈরি হচ্ছে…'; $('ezPS').textContent = ''; $('ezBar').style.width = '0'; $('ezMore').hidden = true; $('exResult').innerHTML = '';
-  $('ezNext').style.display = 'none'; $('ezBack').textContent = 'বাতিল'; $('ezBack').style.visibility = '';
+  $('ezPT').textContent = 'ভিডিও তৈরি হচ্ছে…'; $('ezPS').textContent = ''; $('ezBar').style.width = '0'; $('ezDone').hidden = true; $('exResult').innerHTML = '';
+  $('ezNext').style.display = 'none'; $('ezBack').textContent = 'বাতিল'; $('ezBack').style.visibility = ''; EZ.busy = true;
   try {
     if (!S.vis) await useBg(BUILTIN_BGS[0]);
-    if (!S.card.on || !S.card.ayahs.length) await ezFillAyah();
+    if (!S.card.on || !S.card.verses || !S.card.verses.length) await ezFillAyah();
+    const c = S.card, P = ezPrefs();
+    if ((c.useLessons || c.useNuzul) && c.aiKey !== `${c.s}:${c.a}-${c.b}` && gmKeyNow()) { $('ezPT').textContent = 'AI লেখা আসছে…'; try { await ezAiFetch(); } catch (e) { console.warn(e); } await ezRebuild(); }
+    if (P.voice) {
+      if (!voiceReady()) { openSettings(); return ezFail('ভয়েসের জন্য সেটিংসে Cartesia key আর ভয়েস দিন, অথবা ৩ নম্বর ধাপে ভয়েস বন্ধ করুন'); }
+      $('ezPT').textContent = 'ভয়েস তৈরি হচ্ছে…'; c.voice = true; cardSyncUI(); await cardBuild(); pause();
+      if (!S.audio.tracks[0].clips.some(cl => cl.cardVoice)) return ezFail('ভয়েস তৈরি হয়নি: ' + ($('cardStatus').textContent || 'আবার চেষ্টা করুন'));
+      $('ezPT').textContent = 'ভিডিও তৈরি হচ্ছে…';
+    } else if (S.audio.tracks[0].clips.some(cl => cl.cardVoice) || c.voice) { c.voice = false; cardSyncUI(); await cardBuild(); pause(); }
     // quick and smooth on a phone: 720p, 30 fps, every frame rendered exactly
     $('res').value = '720'; $('fps').value = '30'; $('exMode').value = 'fast'; $('exLoopOnly').checked = false; $('exCaps').checked = true; $('exAudio').checked = true; $('exFade').checked = true; setOutputSize();
     S.lastExport = null; S.cancelExport = false;
     await startFastExport();
     while (S.exporting) await new Promise(r => setTimeout(r, 300));   // the real-time fallback finishes on its own
-    if (S.lastExport && !S.cancelExport) { $('ezPT').textContent = '✓ ভিডিও তৈরি হয়েছে'; $('ezPS').textContent = window.TFAndroid ? 'গ্যালারিতে সেভ হয়েছে' : 'ফোনে সেভ হয়েছে (Downloads)'; $('ezBar').style.width = '100%';
-      libSetLast(S.card.s, S.card.b); $('ezMore').hidden = false; }
-    else { $('ezPT').textContent = S.cancelExport ? 'বাতিল করা হয়েছে' : 'ভিডিও বানানো যায়নি, আবার চেষ্টা করুন'; $('ezPS').textContent = ''; }
-  } catch (e) { console.error(e); $('ezPT').textContent = 'ভিডিও বানানো যায়নি, আবার চেষ্টা করুন'; }
-  finally { $('ezNext').style.display = ''; $('ezBack').textContent = '←'; $('ezNext').textContent = 'নতুন ভিডিও →'; }
+    if (S.lastExport && !S.cancelExport) {
+      $('ezPT').textContent = '✓ ভিডিও তৈরি হয়েছে'; $('ezPS').textContent = window.TFAndroid ? 'গ্যালারিতে সেভ হয়েছে (Movies › ProsantirBarta)' : 'ফোনে সেভ হয়েছে (Downloads)'; $('ezBar').style.width = '100%';
+      libSetLast(c.s, c.b); $('ezCap').value = ezCaption(); $('ezDone').hidden = false; ezCopyCap(true);
+    } else ezFail(S.cancelExport ? 'বাতিল করা হয়েছে' : 'ভিডিও বানানো যায়নি, আবার চেষ্টা করুন');
+  } catch (e) { console.error(e); ezFail('ভিডিও বানানো যায়নি, আবার চেষ্টা করুন'); }
+  finally { EZ.busy = false; $('ezNext').style.display = ''; $('ezBack').textContent = '←'; $('ezNext').textContent = 'নতুন ভিডিও →'; }
 }
+
+/* ---- moving between steps ---- */
+const EZ_NEXT = ['', 'পরের ধাপ →', 'পরের ধাপ →', 'ভিডিও বানাও →', 'নতুন ভিডিও →'];
 async function ezGo(n) {
-  if (S.exporting) return;
+  if (S.exporting || EZ.busy) return;
   EZ.step = n;
-  for (let i = 1; i <= 3; i++) $('ez' + i).classList.toggle('on', i === n);
+  for (let i = 1; i <= 4; i++) $('ez' + i).classList.toggle('on', i === n);
   document.querySelectorAll('#ezSteps button').forEach(b => { const k = +b.dataset.ez; b.classList.toggle('on', k === n); b.classList.toggle('done', k < n); });
-  $('ezBack').style.visibility = n === 1 ? 'hidden' : ''; $('ezBack').textContent = '←';
-  $('ezNext').textContent = n === 1 ? 'পরের ধাপ →' : n === 2 ? 'ভিডিও বানাও →' : 'নতুন ভিডিও →';
+  $('ezBack').style.visibility = n === 1 ? 'hidden' : ''; $('ezBack').textContent = '←'; $('ezNext').textContent = EZ_NEXT[n]; $('ezBody').scrollTop = 0;
   if (n === 1) { ezRenderBgs(); if (!S.vis) { await useBg(BUILTIN_BGS[0]); if (S.vis) { setTime(0); play(); } } }
   else if (n === 2) { const nx = EZ.next; EZ.next = false; await ezFillAyah(nx); }
+  else if (n === 3) { if (!S.card.verses || !S.card.verses.length) await ezFillAyah(); ezStyleUI(); $('ezAiNote').textContent = '';
+    const c = S.card; if ((c.useLessons || c.useNuzul) && c.aiKey !== `${c.s}:${c.a}-${c.b}` && gmKeyNow()) ezAi(); }
   else await ezExport();
 }
-$('ezNext').onclick = () => { if (EZ.step === 3) { EZ.next = true; ezGo(2); } else ezGo(EZ.step + 1); };
-$('ezBack').onclick = () => { if (S.exporting) { S.cancelExport = true; if (rec && rec.state === 'recording') { pause(); rec.stop(); } return; } ezGo(Math.max(1, EZ.step - 1)); };
+$('ezNext').onclick = () => { if (EZ.step === 4) { EZ.next = true; ezGo(2); } else ezGo(EZ.step + 1); };
+$('ezBack').onclick = () => { if (S.exporting) { S.cancelExport = true; if (rec && rec.state === 'recording') { pause(); rec.stop(); } return; } if (!EZ.busy) ezGo(Math.max(1, EZ.step - 1)); };
 document.querySelectorAll('#ezSteps button').forEach(b => b.onclick = () => ezGo(+b.dataset.ez));
 $('ezReplay').onclick = () => { setTime(0); play(); };
-$('ezPng').onclick = () => $('cardPng').click();
 $('stage').addEventListener('click', e => { if (!EZ.on || S.exporting || !S.vis || e.target.closest('.overlay')) return; togglePlay(); });
 function ezSetMode(on) {
   EZ.on = on; document.body.classList.toggle('easy', on); try { localStorage.setItem('tfcm_easy', on ? '1' : '0'); } catch (e) {}
@@ -3810,13 +4168,13 @@ function ezSetMode(on) {
   $('mEasy').querySelector('span').textContent = on ? 'পুরো এডিটর খুলুন' : 'সহজ পাতায় ফিরুন';
   document.querySelector('.bname').textContent = on ? 'প্রশান্তির বার্তা' : 'TF CineMotion';
   const r = $('exResult'); if (on) $('ezResult').appendChild(r); else $('btnCancelEx').parentElement.appendChild(r);
-  if (on) { setAspect('9:16'); ezGo(EZ.step === 3 ? 2 : EZ.step); } else showTab('media');
+  if (on) { setAspect('9:16'); ezGo(EZ.step === 4 ? 3 : EZ.step); } else showTab('media');
   setOutputSize(); updPlay(); setTimeout(() => { drawTimeline(); bimDraw(); }, 60);
 }
 $('btnEasyD').onclick = () => ezSetMode(!EZ.on);
 function ezInit() { ezSetMode(EZ.on); }
 
-const APP_VER = '16';
+const APP_VER = '17';
 (function showVersion() { let t = 'ওয়েব ভার্সন ' + APP_VER;
   try { if (window.TFAndroid && TFAndroid.appVersion) t = 'অ্যাপ ভার্সন ' + TFAndroid.appVersion() + ' · ওয়েব ' + APP_VER; } catch (e) {}
   $('appVer').textContent = $('appVer2').textContent = t; })();
