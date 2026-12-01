@@ -416,6 +416,12 @@ body.easy .brand .bname{display:inline}
 .ez-bgs .ez-add svg{width:24px;height:24px;color:#b9a2ff}
 .ez-sel{width:100%;height:42px;border-radius:10px;border:1px solid var(--line2);background:var(--field);padding:0 10px;font:600 15px "Hind Siliguri","Noto Sans Bengali",sans-serif;margin-bottom:8px}
 .ez-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ez-pick{display:grid;grid-template-columns:minmax(0,1fr) 106px 112px;gap:6px;margin-bottom:8px}
+.ez-find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px}
+.ez-pick .ez-sel,.ez-find .ez-sel,.ez-find .ez-in{margin:0;height:44px;min-width:0}
+.ez-pick .ez-n{padding:0 2px 0 6px;font-size:13.5px}
+.ez-find .ez-sel{font-size:14px;font-weight:600}
+#ez2 .ez-note{margin:8px 2px 8px;font-size:12px}
 .ez-tx{font:15px/1.55 "Hind Siliguri","Noto Sans Bengali",sans-serif;color:#cfd2db;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:2px 2px 10px}
 .ez-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .ez-chips button{height:36px;border-radius:18px;border:1.5px solid var(--line2);background:var(--field);color:#c3c6d0;font:600 12.5px "Hind Siliguri","Noto Sans Bengali",sans-serif;cursor:pointer;padding:0 4px}
@@ -621,13 +627,9 @@ body.easy:not(.has-vis) .ez-seek,body.easy.ez-kb .ez-seek,body.exporting .ez-see
           <input type="file" id="ezBgInput" accept="image/*,video/*" hidden>
         </div>
         <div class="ez-pg" id="ez2">
-          <select id="ezSurah" class="ez-sel"></select>
-          <div class="ez-two"><label class="ez-num"><span>আয়াত</span><input type="number" id="ezA" inputmode="numeric" min="1" enterkeyhint="done"></label><label class="ez-num"><span>পর্যন্ত</span><input type="number" id="ezB" inputmode="numeric" min="1" enterkeyhint="done"></label></div>
-          <div class="ez-tx" id="ezTx"></div>
+          <div class="ez-pick"><select id="ezSurah" class="ez-sel" aria-label="সূরা"></select><select id="ezA" class="ez-sel ez-n" aria-label="আয়াত"></select><select id="ezB" class="ez-sel ez-n" aria-label="পর্যন্ত"></select></div>
+          <div class="ez-find"><select id="ezTopic" class="ez-sel" aria-label="বিষয়"></select><input type="search" id="ezQ" class="ez-in" placeholder="খুঁজুন: ২:২৫৫ বা শব্দ" autocomplete="off" enterkeyhint="search"></div>
           <p class="ez-note" id="ezLen"></p>
-          <div class="ez-h">অথবা খুঁজুন</div>
-          <input type="search" id="ezQ" class="ez-in" placeholder="২:২৫৫ · ২:১৫৩-১৫৭ · বা কোনো শব্দ" autocomplete="off" enterkeyhint="search">
-          <div class="ez-topics" id="ezTopics"></div>
           <div class="ez-res" id="ezRes"></div>
         </div>
         <div class="ez-pg" id="ez3">
@@ -1871,6 +1873,7 @@ function clipGainAt(cl, u) { const fi = Math.max(cl.fi || 0, 0.006), fo = Math.m
 function scheduleClips(c, g, fromT, when, stopT) {
   const list = [];
   S.audio.tracks.forEach((tr, ti) => {
+    if (ti === 0 && c === AU.ctx && window.__ezMuteVoice) return;   // easy page, steps 1–3: a voice never plays while choosing; it plays from step 4 (preview before export, and in the export)
     const dest = ti === 0 ? g.vIn : g.mIn;
     for (const cl of tr.clips) {
       const a = ASSETS.get(cl.asset); if (!a || !a.buffer) continue;
@@ -1918,7 +1921,7 @@ function duckCurve() {
 }
 function scheduleDuck(g, c, fromT, when) {
   const p = g.duck.gain; p.cancelScheduledValues(0);
-  if (!S.audio.duck.on || !S.audio.tracks[0].clips.length) { p.setValueAtTime(1, when); return; }
+  if (!S.audio.duck.on || !S.audio.tracks[0].clips.length || (c === AU.ctx && window.__ezMuteVoice)) { p.setValueAtTime(1, when); return; }
   const cv = duckCurve(), i0 = Math.min(cv.length - 2, Math.max(0, Math.floor(fromT * DUCK_RATE))), sl = cv.slice(i0);
   try { p.setValueCurveAtTime(sl, when, (sl.length - 1) / DUCK_RATE); } catch (e) { console.warn(e); p.setValueAtTime(1, when); }
 }
@@ -4069,15 +4072,17 @@ $('ezBgInput').addEventListener('change', async e => {
 const EZ_TOPICS = [['ধৈর্য', ['ধৈর্য', 'সবর']], ['দোয়া', ['দোয়া', 'দোআ', 'প্রার্থনা']], ['ক্ষমা', ['ক্ষমা']], ['তওবা', ['তওবা']], ['রিযিক', ['রিযিক', 'রুযী', 'জীবিকা']],
   ['ভরসা', ['ভরসা']], ['রহমত', ['রহমত']], ['শুকরিয়া', ['কৃতজ্ঞ', 'শোকর']], ['নামায', ['নামায']], ['মা-বাবা', ['পিতা-মাতা', 'পিতামাতা']], ['জান্নাত', ['জান্নাত']],
   ['মৃত্যু', ['মৃত্যু']], ['পরকাল', ['পরকাল', 'আখেরাত', 'কেয়ামত', 'কিয়ামত']], ['আল্লাহর স্মরণ', ['স্মরণ']], ['এতীম', ['এতীম', 'ইয়াতীম']]];
+/* the three dropdowns: surah · from ayah · to ayah (at most 10 together) */
+function ezOpts(el, from, to, pre, val) { const k = from + ':' + to + ':' + pre; if (el._k !== k) { el._k = k; let h = ''; for (let i = from; i <= to; i++) h += `<option value="${i}">${pre}${bnNum(i)}</option>`; el.innerHTML = h; } el.value = val; }
 function ezSetSel(s, a, b) {
   const su = LIB.data.surahs[s - 1]; a = clamp(a, 1, su.count); b = clamp(b || a, a, Math.min(su.count, a + 9));
-  $('ezSurah').value = s; $('ezA').max = $('ezB').max = su.count; $('ezA').value = a; $('ezB').value = b;
+  $('ezSurah').value = s; ezOpts($('ezA'), 1, su.count, 'আয়াত ', a); ezOpts($('ezB'), a, Math.min(su.count, a + 9), 'পর্যন্ত ', b);
 }
 function ezRow(s, a, b, q) {
   const r = document.createElement('button'); r.type = 'button'; r.className = 'ez-r';
   const tx = getAyahs(s, a, b).map(x => x.bn).join(' ');
   r.innerHTML = `<b>${esc(refText(s, a, b))}</b><span>${q ? hl(tx, q) : esc(tx)}</span>`;
-  r.onclick = () => { ezSetSel(s, a, b); $('ezQ').value = ''; $('ezRes').innerHTML = ''; document.querySelectorAll('#ezTopics button').forEach(x => x.classList.remove('on')); $('ezBody').scrollTop = 0; ezApply(); };
+  r.onclick = () => { ezSetSel(s, a, b); $('ezQ').value = ''; $('ezRes').innerHTML = ''; $('ezTopic').value = ''; $('ezBody').scrollTop = 0; ezApply(); };
   return r;
 }
 function ezSearch(raw) {
@@ -4094,22 +4099,20 @@ function ezSearch(raw) {
   if (q.length >= 2) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ez-r ai'; b.textContent = `✨ AI দিয়ে “${raw.trim()}” বিষয়ে আয়াত খুঁজুন`; b.onclick = () => ezAiSearch(raw.trim(), b); R.appendChild(b); }
 }
 (function ezTopics() {
-  const box = $('ezTopics');
-  for (const [lab] of EZ_TOPICS) { const b = document.createElement('button'); b.type = 'button'; b.textContent = lab;
-    b.onclick = () => { const on = !b.classList.contains('on'); box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b && on)); $('ezQ').value = on ? lab : ''; libLoad().then(() => ezSearch(on ? lab : '')); };
-    box.appendChild(b); }
+  const sel = $('ezTopic'); sel.innerHTML = '<option value="">বিষয় বাছুন</option>' + EZ_TOPICS.map(([lab]) => `<option>${esc(lab)}</option>`).join('');
+  sel.onchange = () => { const v = sel.value; $('ezQ').value = ''; libLoad().then(() => ezSearch(v)); };
 })();
-let ezQT = null; $('ezQ').addEventListener('input', () => { clearTimeout(ezQT); ezQT = setTimeout(() => libLoad().then(() => ezSearch($('ezQ').value)), 250); });
+let ezQT = null; $('ezQ').addEventListener('input', () => { $('ezTopic').value = ''; clearTimeout(ezQT); ezQT = setTimeout(() => libLoad().then(() => ezSearch($('ezQ').value)), 250); });
 $('ezQ').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const f = $('ezRes').querySelector('.ez-r:not(.ai)'); if (f && /^[\d০-৯]/.test($('ezQ').value.trim())) f.click(); $('ezQ').blur(); } });
 function ezShowInfo() {
-  const c = S.card; $('ezTx').textContent = (c.verses || []).join(' ');
+  const c = S.card;
   const T = Math.round(c.total || S.len);
   $('ezLen').textContent = `ভিডিও হবে ${bnNum(T)} সেকেন্ড · মিউজিকসহ` + (T > 90 ? ' · লম্বা ভিডিও, বানাতে একটু বেশি সময় লাগবে' : '');
 }
 async function ezApply() {
   if (!LIB.data) return; const s = +$('ezSurah').value, su = LIB.data.surahs[s - 1];
-  const a = clamp(Math.round(+enNum($('ezA').value) || 1), 1, su.count), b = clamp(Math.round(+enNum($('ezB').value) || a), a, Math.min(su.count, a + 9));
-  $('ezA').value = a; $('ezB').value = b;
+  const a = clamp(Math.round(+$('ezA').value || 1), 1, su.count), b = clamp(Math.round(+$('ezB').value || a), a, Math.min(su.count, a + 9));
+  ezSetSel(s, a, b);
   const ay = getAyahs(s, a, b), c = S.card, same = c.s === s && c.a === a && c.b === b && c.verses && c.verses.length;
   Object.assign(c, { s, a, b, sname: su.bn.normalize('NFC'), verses: ay.map(x => x.bn.normalize('NFC').replace(/\s+/g, ' ').trim()), arabic: ay.map(x => x.ar) });
   if (!same) { const P = ezPrefs(); Object.assign(c, { lessons: [], nuzul: '', nuzulSrc: '', hook: '', aiKey: '', title: '', useLessons: P.lessons, useNuzul: P.nuzul }); }
@@ -4122,18 +4125,17 @@ async function ezRebuild() {
   $('ezLen').textContent = 'তৈরি হচ্ছে…'; pause(); await cardBuild(); ezShowInfo(); ezStyleUI();
 }
 async function ezFillAyah(next) {
-  $('ezTx').textContent = 'লোড হচ্ছে…';
-  try { await libLoad(); } catch (e) { $('ezTx').textContent = 'কুরআন লোড হয়নি'; return; }
-  if (!EZ.filled) { $('ezSurah').innerHTML = LIB.data.surahs.map(x => `<option value="${x.n}">${bnNum(x.n)}. সূরা ${esc(x.bn)}</option>`).join(''); EZ.filled = true; }
+  $('ezLen').textContent = 'লোড হচ্ছে…';
+  try { await libLoad(); } catch (e) { $('ezLen').textContent = 'কুরআন লোড হয়নি'; return; }
+  if (!EZ.filled) { $('ezSurah').innerHTML = LIB.data.surahs.map(x => `<option value="${x.n}">${bnNum(x.n)}. ${esc(x.bn)}</option>`).join(''); EZ.filled = true; }
   const c = S.card; let r;
   if (!next && c.verses && c.verses.length && c.s) r = { s: c.s, a: c.a, b: c.b }; else { const n = libNextRef(); r = { s: n.s, a: n.a, b: n.a }; }
   ezSetSel(r.s, r.a, r.b);
   if (next || !c.on || !c.verses || !c.verses.length) await ezApply(); else { ezShowInfo(); setTime(0); play(); }
 }
 $('ezSurah').addEventListener('change', () => { ezSetSel(+$('ezSurah').value, 1, 1); ezApply(); });
-let ezNT = null; const ezNum = () => { clearTimeout(ezNT); ezNT = setTimeout(ezApply, 700); };
-$('ezA').addEventListener('input', () => { const a = +enNum($('ezA').value), b = +enNum($('ezB').value); if (a > 0 && (b < a || b > a + 9)) $('ezB').value = a; });   // a new start: the end follows it
-for (const id of ['ezA', 'ezB']) { $(id).addEventListener('input', ezNum); $(id).addEventListener('change', () => { clearTimeout(ezNT); ezApply(); }); }
+$('ezA').addEventListener('change', () => { const a = +$('ezA').value, b = +$('ezB').value; ezSetSel(+$('ezSurah').value, a, b < a || b > a + 9 ? a : b); ezApply(); });   // a new start: the end follows it
+$('ezB').addEventListener('change', () => ezApply());
 
 /* ---- AI (Gemini): lessons, occasion of revelation, thumbnail line, topic search ---- */
 function aiReady() { return !!(gmKeyNow() || aiCfg().clKey); }
@@ -4325,6 +4327,7 @@ async function ezGo(n) {
   if (S.exporting || EZ.busy) return;
   EZ.step = n;
   document.body.classList.toggle('ez-s1', n === 1);
+  window.__ezMuteVoice = EZ.on && n < 4; if (S.playing) resyncAudio();
   for (let i = 1; i <= 4; i++) $('ez' + i).classList.toggle('on', i === n);
   document.querySelectorAll('#ezSteps button').forEach(b => { const k = +b.dataset.ez; b.classList.toggle('on', k === n); b.classList.toggle('done', k < n); });
   $('ezBack').style.visibility = n === 1 ? 'hidden' : ''; $('ezBack').textContent = '←'; $('ezNext').style.display = ''; $('ezNext').textContent = EZ_NEXT[n]; $('ezBody').scrollTop = 0;
@@ -4350,7 +4353,7 @@ $('stage').addEventListener('click', e => { if (!EZ.on || S.exporting || !S.vis 
     if (h > h0 - 40 && document.body.classList.contains('ez-kb') && typing(document.activeElement)) { /* keyboard closed but field still focused */ document.activeElement.blur(); } h0 = Math.max(h0, h); }); }
 })();
 function ezSetMode(on) {
-  EZ.on = on; document.body.classList.toggle('easy', on); try { localStorage.setItem('tfcm_easy', on ? '1' : '0'); } catch (e) {}
+  EZ.on = on; window.__ezMuteVoice = on && EZ.step < 4; if (S.playing) resyncAudio(); document.body.classList.toggle('easy', on); try { localStorage.setItem('tfcm_easy', on ? '1' : '0'); } catch (e) {}
   $('btnEasyD').textContent = on ? 'এডিটর' : 'সহজ পাতা';
   $('mEasy').querySelector('span').textContent = on ? 'পুরো এডিটর খুলুন' : 'সহজ পাতায় ফিরুন';
   document.querySelector('.bname').textContent = on ? 'প্রশান্তির বার্তা' : 'TF CineMotion';
@@ -4361,7 +4364,7 @@ function ezSetMode(on) {
 $('btnEasyD').onclick = () => ezSetMode(!EZ.on);
 function ezInit() { ezSetMode(EZ.on); }
 
-const APP_VER = '21';
+const APP_VER = '22';
 (function showVersion() { let t = 'ওয়েব ভার্সন ' + APP_VER;
   try { if (window.TFAndroid && TFAndroid.appVersion) t = 'অ্যাপ ভার্সন ' + TFAndroid.appVersion() + ' · ওয়েব ' + APP_VER; } catch (e) {}
   $('appVer').textContent = $('appVer2').textContent = t; })();
