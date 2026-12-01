@@ -391,6 +391,55 @@ ol.steps li{margin:3px 0}
   kbd{display:none}
 }
 @media (max-width:400px){ .brand .bname{display:none} }
+/* ===== easy mode: three steps, everything else hidden ===== */
+#pane-easy{display:none}
+body.easy .rail,body.easy .transport,body.easy .tlwrap,body.easy .hintbar,body.easy #aspectSeg,body.easy #btnExportTop,body.easy .zoombar,body.easy .fps,
+body.easy #btnOpenProj,body.easy #btnSaveProj,body.easy #btnPlay,body.easy .actions .vsep{display:none !important}
+body.easy .panel>.pane{display:none !important}
+body.easy .panel>#pane-easy{display:flex !important;flex-direction:column;height:100%;padding:0}
+body.easy .app{grid-template-columns:390px 1fr}
+body.easy .panel{overflow:hidden}
+body.easy .brand .bname{display:inline}
+.ez-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 10px 6px;flex:none}
+.ez-steps button{display:flex;align-items:center;justify-content:center;gap:6px;height:30px;border:0;border-radius:15px;background:transparent;color:var(--dim);font:600 12.5px "Hind Siliguri","Noto Sans Bengali",sans-serif;cursor:pointer}
+.ez-steps i{font-style:normal;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:var(--line);color:var(--muted)}
+.ez-steps button.on{color:#fff;background:rgba(139,92,246,.16)}
+.ez-steps button.on i,.ez-steps button.done i{background:var(--accent);color:#fff}
+.ez-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px 12px 8px}
+.ez-pg{display:none}.ez-pg.on{display:block}
+.ez-bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.ez-bgs .bgi{border-radius:10px;border-width:2px}
+.ez-bgs .bgi .nm{display:block;font-size:11px;padding:14px 5px 4px;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif}
+.ez-bgs .bgi .tag{display:none}
+.ez-bgs .ez-add{aspect-ratio:9/16;border-radius:10px;border:2px dashed var(--line2);background:var(--field);color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;font:600 11.5px "Hind Siliguri","Noto Sans Bengali",sans-serif;text-align:center;padding:4px}
+.ez-bgs .ez-add svg{width:24px;height:24px;color:#b9a2ff}
+.ez-sel{width:100%;height:42px;border-radius:10px;border:1px solid var(--line2);background:var(--field);padding:0 10px;font:600 15px "Hind Siliguri","Noto Sans Bengali",sans-serif;margin-bottom:8px}
+.ez-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ez-tx{font:15px/1.55 "Hind Siliguri","Noto Sans Bengali",sans-serif;color:#cfd2db;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:2px 2px 10px}
+.ez-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ez-chips button{height:36px;border-radius:18px;border:1.5px solid var(--line2);background:var(--field);color:#c3c6d0;font:600 12.5px "Hind Siliguri","Noto Sans Bengali",sans-serif;cursor:pointer;padding:0 4px}
+.ez-chips button.on{border-color:var(--accent);background:rgba(139,92,246,.18);color:#fff}
+.ez-voice{margin:10px 2px 0 !important}
+#ezVoiceRow[hidden],.ez-more[hidden]{display:none !important}
+.ez-note{margin:10px 2px 0;font-size:12.5px;color:var(--muted)}
+.ez-prog{padding:8px 2px}
+.ez-prog b{font-size:15px}
+.ez-prog span{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
+#ezResult .hint{word-break:break-all;font-size:12px}
+.ez-more{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ez-foot{flex:none;display:flex;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.ez-foot .btn{height:48px;font-size:15.5px;border-radius:12px;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;font-weight:700}
+.ez-foot #ezBack{flex:0 0 auto;min-width:56px;font-weight:600}
+.ez-foot #ezNext{flex:1}
+.ez-play{display:none;position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;align-items:center;justify-content:center;pointer-events:none;z-index:3}
+.ez-play svg{width:28px;height:28px;fill:#fff;stroke:none;margin-left:4px}
+body.easy.ez-paused .ez-play{display:flex}
+@media (max-width:820px){
+  body.easy .stage{height:clamp(290px,55dvh,640px)}
+  body.easy .panel{border-top:1px solid var(--line)}
+  .ez-bgs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .ez-bgs::-webkit-scrollbar{display:none}
+}
 /* ===== phone layout: bigger preview, small background strip, compact buttons ===== */
 @media (max-width:820px){
   .stage{height:clamp(280px,54dvh,600px);padding:6px}
@@ -434,6 +483,7 @@ ol.steps li{margin:3px 0}
 </style>
 </head>
 <body>
+<script>try { if (localStorage.getItem('tfcm_easy') !== '0') document.body.classList.add('easy'); } catch (e) { document.body.classList.add('easy'); }</script>
 <div class="top">
   <div class="brand"><div class="mark"><svg class="i" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></div><span class="bname">TF CineMotion</span><small>Mobile</small></div>
   <div class="seg" id="aspectSeg" title="Video format — change any time">
@@ -447,6 +497,7 @@ ol.steps li{margin:3px 0}
     <button class="btn sm ghost dsk" id="btnOpenProj" title="Open a saved project (.json)"><svg class="i" viewBox="0 0 24 24"><path d="M6 14l1.5-2.9A2 2 0 0 1 9.2 10H20a2 2 0 0 1 1.9 2.5l-1.5 6A2 2 0 0 1 18.4 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.7.9l.8 1.2a2 2 0 0 0 1.7.9H18a2 2 0 0 1 2 2v2"/></svg>Open</button>
     <button class="btn sm ghost dsk" id="btnSaveProj" title="Save project as .json"><svg class="i" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save</button>
     <button class="btn sm ghost dsk" id="btnSettings" title="সেটিংস"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>সেটিংস</button>
+    <button class="btn sm ghost dsk" id="btnEasyD" title="সহজ পাতা / পুরো এডিটর">এডিটর</button>
     <button class="btn sm ghost danger dsk" id="btnReset" title="Clear everything and start over"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
     <input type="file" id="projInput" accept=".json,application/json" style="display:none">
     <span class="vsep dsk"></span>
@@ -461,6 +512,7 @@ ol.steps li{margin:3px 0}
   <button data-click="btnSaveProj"><svg class="i" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save project file</button>
   <button data-click="tbQuality" id="mQuality"><svg class="i" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg><span>Preview quality</span></button>
   <button data-click="loopPlay" id="mLoop"><svg class="i" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg><span>Loop playback</span></button>
+  <button data-click="btnEasyD" id="mEasy"><svg class="i" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span>পুরো এডিটর খুলুন</span></button>
   <button data-click="btnSettings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>সেটিংস · ভয়েস</button>
   <div class="hint lib-bn" id="appVer" style="padding:8px 14px 4px;margin:0;opacity:.75"></div>
   <button data-click="btnReset" class="danger"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset everything</button>
@@ -481,6 +533,30 @@ ol.steps li{margin:3px 0}
   </nav>
 
   <aside class="panel">
+    <!-- EASY: three steps — background → ayah → video -->
+    <section class="pane lib-bn" id="pane-easy">
+      <div class="ez-steps" id="ezSteps"><button data-ez="1"><i>১</i>ব্যাকগ্রাউন্ড</button><button data-ez="2"><i>২</i>আয়াত</button><button data-ez="3"><i>৩</i>ভিডিও</button></div>
+      <div class="ez-body">
+        <div class="ez-pg" id="ez1">
+          <div class="ez-bgs" id="ezBgs"></div>
+          <input type="file" id="ezBgInput" accept="image/*,video/*" hidden>
+        </div>
+        <div class="ez-pg" id="ez2">
+          <select id="ezSurah" class="ez-sel"></select>
+          <div class="ez-two"><select id="ezA" class="ez-sel"></select><select id="ezB" class="ez-sel"></select></div>
+          <div class="ez-tx" id="ezTx"></div>
+          <div class="ez-chips" id="ezAnim"><button data-v="scroll">নিচ থেকে উপরে</button><button data-v="rise">শব্দে শব্দে</button><button data-v="lyric">লিরিক্স</button></div>
+          <label class="sw ez-voice" id="ezVoiceRow" hidden>ভয়েস<input type="checkbox" id="ezVoice"></label>
+          <p class="ez-note" id="ezLen"></p>
+        </div>
+        <div class="ez-pg" id="ez3">
+          <div class="ez-prog"><b id="ezPT">ভিডিও তৈরি হচ্ছে…</b><div class="prog"><i id="ezBar"></i></div><span id="ezPS"></span></div>
+          <div id="ezResult"></div>
+          <div class="ez-more" id="ezMore" hidden><button class="btn sm" id="ezReplay">▶ আবার দেখুন</button><button class="btn sm" id="ezPng">ছবি সেভ</button></div>
+        </div>
+      </div>
+      <div class="ez-foot"><button class="btn" id="ezBack">←</button><button class="btn primary" id="ezNext">পরের ধাপ →</button></div>
+    </section>
     <!-- MEDIA -->
     <section class="pane on" id="pane-media">
       <h2>Media</h2><p class="sub">Add an image or a short AI video clip. Voice and music go in the Audio tab.</p>
@@ -784,7 +860,8 @@ ol.steps li{margin:3px 0}
         <button class="zb zl" id="zbReset" title="Reset to 100% (0)">100%</button>
         <button class="zb" id="zbIn" title="Zoom in (+) · mouse wheel zooms at the cursor">+</button>
       </div>
-      <div class="overlay" id="exOverlay"><div class="box"><b id="exOverlayTitle">Exporting…</b><div class="hint" id="exOverlayText">Keep this tab open.</div><div class="prog"><i id="exBar2"></i></div><button class="btn sm" id="btnCancelEx2" style="margin-top:12px">Cancel</button></div></div>
+      <div class="ez-play" id="ezPlay"><svg class="i" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4"/></svg></div>
+      <div class="overlay" id="exOverlay"><div class="box"><b id="exOverlayTitle">ভিডিও তৈরি হচ্ছে…</b><div class="hint" id="exOverlayText">ফোনটা খোলা রাখুন</div><div class="prog"><i id="exBar2"></i></div><button class="btn sm" id="btnCancelEx2" style="margin-top:12px">বাতিল</button></div></div>
     </div>
     <div class="transport">
       <button class="btn sm ghost" id="tbStart" title="Back to start (Home)"><svg class="i" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></svg></button>
@@ -1047,10 +1124,13 @@ async function analyzeLoop() {
   try {
     const el = V.probe, fps = 6, w = 36, h = Math.max(8, Math.round(36 * S.imgH / S.imgW)), c = mk(w, h), g = ctx2(c, true);
     const frames = [];
-    for (let tm = 0; tm <= V.dur - 0.01; tm += 1 / fps) { await seekEl(el, tm); g.drawImage(el, 0, 0, w, h); frames.push(g.getImageData(0, 0, w, h).data.slice()); }
+    const tEnd = Math.min(V.dur - 0.01, V.trimOut + V.xfade + 0.2);   // only the part that is used, so long clips are quick to analyse
+    const gen = V.url;
+    for (let tm = 0; tm <= tEnd; tm += 1 / fps) { if (V.url !== gen) throw new Error('clip changed'); await seekEl(el, tm); g.drawImage(el, 0, 0, w, h); frames.push(g.getImageData(0, 0, w, h).data.slice()); }
     V.frames = { fps, list: frames };
+    while (S.exporting) await new Promise(r => setTimeout(r, 500));   // never move the loop point in the middle of an export
     pickLoopEnd();
-  } catch (e) { console.error(e); $('loopStatus').textContent = 'Could not analyze clip; using the full clip with crossfade.'; }
+  } catch (e) { if (e.message !== 'clip changed') { console.warn(e); $('loopStatus').textContent = 'Could not analyze clip; using the full clip with crossfade.'; } }
   V.analyzing = false;
 }
 function pickLoopEnd() {
@@ -1114,9 +1194,12 @@ async function loadVideo(file, onOpen) {
   const url = URL.createObjectURL(file); V.url = url; V.file = file;
   V.els.forEach(v => v.src = url); V.probe.src = url;
   const ok = await new Promise(res => { V.els[0].onloadeddata = () => res(true); V.els[0].onerror = () => res(false); setTimeout(() => res(!!V.els[0].videoWidth), 8000); });
-  const v0 = V.els[0]; if (!ok || !v0.videoWidth) { toast('This video could not be opened. Try MP4 (H.264).'); return; }
+  const v0 = V.els[0]; if (!ok || !v0.videoWidth) { toast('এই ভিডিওটা খোলা যায়নি। MP4 ভিডিও দিন।'); return; }
   S.vis = 'video'; S.src = null; S.imgW = v0.videoWidth; S.imgH = v0.videoHeight;
-  V.dur = v0.duration; V.trimIn = 0; V.trimOut = +(V.dur - 0.02).toFixed(2); V.cur = 0; V.old = 1; V.lastU = -1;
+  V.dur = v0.duration; V.trimIn = 0; V.trimOut = +(V.dur - 0.02).toFixed(2); V.cur = 0; V.old = 1; V.lastU = -1; V.frames = null; V.loopEnd = null;
+  // preset from the background library: built-in clips are already slow and loop seamlessly; the user's own clips are slowed down,
+  // kept to the first 20 s and looped with a soft crossfade
+  if (V.preset) { const p = V.preset; V.preset = null; if (p.mode) V.mode = p.mode; if (p.speed) V.speed = p.speed; if (p.xfade) V.xfade = p.xfade; if (p.maxLen) V.trimOut = +Math.min(V.trimOut, p.maxLen).toFixed(2); }
   for (const id of ['trimIn', 'trimOut']) { $(id).max = V.dur.toFixed(2); }
   syncAll();
   if (!hasClips()) { S.len = Math.max(8, Math.min(30, Math.round(V.dur * 2))); $('videoLen').value = S.len; }
@@ -1125,7 +1208,44 @@ async function loadVideo(file, onOpen) {
   $('videoBox').style.display = '';
   setTime(0); updateHint(); updLoopPill(); renderMotionCards();
   if (onOpen) await onOpen();
-  await analyzeLoop(); updLoopPill();
+  updLoopPill();
+  if (V.mode === 'smart') (async () => { while (V.analyzing) await new Promise(r => setTimeout(r, 100)); if (V.url === url) await analyzeLoop(); updLoopPill(); })();   // runs on its own; the clip plays with a crossfade loop until it finds a better point
+}
+/* the user's own clip is cut to 9:16 (centre crop), made 720×1280 and given frequent keyframes once, when it is added:
+   it then takes less room, and exporting (which jumps to every frame) is much faster */
+async function prepClip(file, maxLen = 20) {
+  if (!window.VideoEncoder || !window.VideoFrame || !('requestVideoFrameCallback' in HTMLVideoElement.prototype)) return file;
+  let MUX; try { MUX = await loadMux(); } catch (e) { return file; } if (!MUX) return file;
+  const W = 720, H = 1280, url = URL.createObjectURL(file), v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+  const fin = r => { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} URL.revokeObjectURL(url); return r; };
+  const ok = await new Promise(res => { v.onloadeddata = () => res(true); v.onerror = () => res(false); setTimeout(() => res(!!v.videoWidth), 8000); });
+  if (!ok || !v.videoWidth) return fin(file);
+  const dur = Math.min(v.duration || maxLen, maxLen); let vc = null;
+  for (const c of [{ codec: 'avc1.640028', mux: 'avc' }, { codec: 'avc1.4d0028', mux: 'avc' }, { codec: 'vp09.00.40.08', mux: 'vp9' }]) {
+    const cfg = { codec: c.codec, width: W, height: H, bitrate: 3.5e6, framerate: 30, ...(c.mux === 'avc' ? { avc: { format: 'avc' } } : {}) };
+    try { if ((await VideoEncoder.isConfigSupported(cfg)).supported) { vc = { ...c, cfg }; break; } } catch (e) {} }
+  if (!vc) return fin(file);
+  const muxer = new MUX.Muxer({ target: new MUX.ArrayBufferTarget(), video: { codec: vc.mux, width: W, height: H, frameRate: 30 }, fastStart: 'in-memory', firstTimestampBehavior: 'offset' });
+  let err = null, n = 0, last = -1; const ve = new VideoEncoder({ output: (ch, meta) => muxer.addVideoChunk(ch, meta), error: e => err = e }); ve.configure(vc.cfg);
+  const c = mk(W, H), g = c.getContext('2d'), s = Math.max(W / v.videoWidth, H / v.videoHeight), dw = v.videoWidth * s, dh = v.videoHeight * s;
+  const done = await new Promise(res => {
+    const stop = setTimeout(() => res(false), (dur * 3 + 15) * 1000);
+    const step = (now, meta) => {
+      if (err) { clearTimeout(stop); return res(false); }
+      const mt = meta && meta.mediaTime != null ? meta.mediaTime : v.currentTime;
+      if (mt > dur || v.ended) { clearTimeout(stop); return res(true); }
+      if (mt > last + 0.001) { last = mt; g.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        const f = new VideoFrame(c, { timestamp: Math.round(mt * 1e6), duration: Math.round(1e6 / 30) }); ve.encode(f, { keyFrame: n % 15 === 0 }); f.close(); n++;
+        if (n % 10 === 0) toast(`ভিডিও প্রস্তুত হচ্ছে… ${bnNum(Math.round(mt / dur * 100))}%`, 2000); }
+      v.requestVideoFrameCallback(step);
+    };
+    v.onended = () => { clearTimeout(stop); res(true); };
+    v.requestVideoFrameCallback(step); v.play().catch(() => { clearTimeout(stop); res(false); });
+  });
+  try { await ve.flush(); ve.close(); } catch (e) { err = err || e; }
+  if (!done || err || n < 10) { console.warn('prepClip', err); return fin(file); }
+  muxer.finalize(); fin();
+  return new File([muxer.target.buffer], (file.name || 'clip').replace(/\.[^.]+$/, '') + '.mp4', { type: 'video/mp4' });
 }
 $('visInput').addEventListener('change', e => { loadVisual(e.target.files[0]); e.target.value = ''; });
 $('btnAnalyze').onclick = () => { V.frames = null; analyzeLoop().then(updLoopPill); };
@@ -1940,6 +2060,7 @@ function drawCaptions(t) {
 }
 
 /* ================= render ================= */
+const SM = { c: null, g: null, t: -9 };   // slow-motion frame blending
 function render(t) {
   const W = out.width, H = out.height;
   S.mT = clock('motion', t, S.motion.speed);
@@ -1951,16 +2072,23 @@ function render(t) {
       if (bgCache) ctx.drawImage(bgCache, 0, 0);
     } else if (S.fit === 'contain') drawVideoBackdrop();
     ctx.save(); ctx.translate(W / 2 + cam.tx, H / 2 + cam.ty); if (cam.rot) ctx.rotate(cam.rot); ctx.scale(cam.s, cam.s); ctx.translate(-W / 2, -H / 2);
-    const drawBase = am => {
-      if (S.vis === 'image') { ctx.globalAlpha = am; ctx.drawImage(S.src, r.x, r.y, r.w, r.h); return; }
+    const drawBase = (am, g) => {
+      g = g || ctx;
+      if (S.vis === 'image') { g.globalAlpha = am; g.drawImage(S.src, r.x, r.y, r.w, r.h); return; }
       for (const d of V.draw) {
         if (d.w <= 0.001) continue;
         const live = (S.playing || V.exact) && d.el.readyState >= 2, src = live ? d.el : (d.el.cache || (d.el.readyState >= 2 ? d.el : null));
-        if (src) { ctx.globalAlpha = d.w * am; ctx.drawImage(src, r.x, r.y, r.w, r.h); }
+        if (src) { g.globalAlpha = d.w * am; g.drawImage(src, r.x, r.y, r.w, r.h); }
       }
     };
     if (look) ctx.filter = look;
-    drawBase(1);
+    if (S.vis === 'video' && V.speed < 0.95 && S.fit === 'cover' && S.zoom >= 1) {
+      // slow motion: a slowed clip shows each frame for longer, which looks jerky; each new frame is blended over the last one, so the movement flows
+      if (!SM.c || SM.c.width !== W || SM.c.height !== H) { SM.c = mk(W, H); SM.g = SM.c.getContext('2d'); SM.t = -9; }
+      const dt = t - SM.t, fresh = !(dt > 0.001 && dt < 0.25), k = fresh ? 1 : clamp(V.speed, 0.4, 0.85);
+      SM.t = t; SM.g.globalCompositeOperation = 'source-over'; drawBase(k, SM.g); SM.g.globalAlpha = 1;
+      ctx.globalAlpha = 1; ctx.drawImage(SM.c, 0, 0);
+    } else drawBase(1);
     ctx.globalAlpha = 1; ctx.filter = 'none';
     ctx.restore();
   } else {
@@ -2013,7 +2141,7 @@ function setTime(t) {
   if (S.vis === 'video') { const { u } = vSamples(S.t); V.lastU = u; }
   if (S.playing) resyncAudio();
 }
-function updPlay() { const h = (S.playing ? ICON_PAUSE : ICON_PLAY) + `<span>${S.playing ? 'Pause' : 'Play'}</span>`; $('btnPlay').innerHTML = h; $('tbPlay').innerHTML = h; }
+function updPlay() { const h = (S.playing ? ICON_PAUSE : ICON_PLAY) + `<span>${S.playing ? 'Pause' : 'Play'}</span>`; $('btnPlay').innerHTML = h; $('tbPlay').innerHTML = h; document.body.classList.toggle('ez-paused', !S.playing && !S.exporting && !!S.vis); }
 $('btnPlay').onclick = $('tbPlay').onclick = togglePlay;
 $('tbStart').onclick = () => setTime(0);
 
@@ -2483,7 +2611,7 @@ function exportOpts() {
   const loopOnly = $('exLoopOnly').checked;
   return { loopOnly, captions: !loopOnly && $('exCaps').checked, len: loopOnly ? loopDur() : S.len, withAudio: !loopOnly && $('exAudio').checked && hasAudio(), fps: +$('fps').value || 30 };
 }
-function setExProgress(p, text) { const v = (clamp(p) * 100).toFixed(1) + '%'; $('exBar').style.width = v; $('exBar2').style.width = v; if (text) $('exOverlayText').textContent = text; }
+function setExProgress(p, text) { const v = (clamp(p) * 100).toFixed(1) + '%'; $('exBar').style.width = v; $('exBar2').style.width = v; $('ezBar').style.width = v; if (text) { $('exOverlayText').textContent = text; $('ezPS').textContent = text; } }
 async function exportWebCodecs(o) {
   if (!window.VideoEncoder || !window.VideoFrame) return null;
   let MUX; try { MUX = await loadMux(); } catch (e) { console.warn('mp4-muxer failed to load', e); return null; }
@@ -2496,7 +2624,7 @@ async function exportWebCodecs(o) {
   if (o.withAudio && window.AudioEncoder) {
     for (const c of [{ codec: 'mp4a.40.2', mux: 'aac' }, { codec: 'opus', mux: 'opus' }]) { const cfg = { codec: c.codec, sampleRate: 48000, numberOfChannels: 2, bitrate: 192000 };
       try { if ((await AudioEncoder.isConfigSupported(cfg)).supported) { ac = { ...c, cfg }; break; } } catch (e) {} }
-    if (ac) { setExProgress(0, 'Mixing audio (voice FX, ducking, ambience)…'); mix = await renderAudioMix(o.len, 48000, $('exFade').checked); }
+    if (ac) { setExProgress(0, 'অডিও মেশানো হচ্ছে…'); mix = await renderAudioMix(o.len, 48000, $('exFade').checked); }
   }
   const muxer = new MUX.Muxer({ target: new MUX.ArrayBufferTarget(), video: { codec: vc.mux, width: W, height: H, frameRate: fps }, ...(ac ? { audio: { codec: ac.mux, numberOfChannels: 2, sampleRate: 48000 } } : {}), fastStart: 'in-memory', firstTimestampBehavior: 'offset' });
   let err = null;
@@ -2513,7 +2641,7 @@ async function exportWebCodecs(o) {
       const t = i / fps; S.t = t; if (S.vis === 'video') await vExactFrame(t); render(t);
       const vf = new VideoFrame(out, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) }); ve.encode(vf, { keyFrame: i % (fps * 2) === 0 }); vf.close();
       while (ve.encodeQueueSize > 4) await new Promise(r => setTimeout(r, 4));
-      if (i % 3 === 0) { setExProgress(i / N, `Rendering frame ${i} of ${N}`); await new Promise(r => setTimeout(r, 0)); }
+      if (i % 3 === 0) { setExProgress(i / N, `${bnNum(Math.round(i / N * 100))}% · ফোনটা খোলা রাখুন`); await new Promise(r => setTimeout(r, 0)); }
     }
     await ve.flush(); ve.close();
   } finally { V.exact = false; V.lastU = -1; }
@@ -2538,26 +2666,27 @@ function nativeSave(blob, name) {
 }
 function downloadBlob(blob, name) { if (nativeSave(blob, name)) return ''; const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); return url; }
 function deliverBlob(blob, ext, info) {
-  const name = `cinemotion_${stamp()}.${ext}`, url = URL.createObjectURL(blob);
+  S.lastExport = { size: blob.size, t: Date.now() };
+  const c = S.card, name = (c && c.on && c.s ? `prosantir-barta_${c.s}-${c.a}${c.b > c.a ? '-' + c.b : ''}_` : 'prosantir-barta_') + `${stamp()}.${ext}`, url = URL.createObjectURL(blob);
   if (!nativeSave(blob, name)) { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
-  $('exResult').innerHTML = `<p class="hint">✓ Saved <a class="dl" href="${url}" download="${name}">${name}</a> · ${(blob.size / 1048576).toFixed(1)} MB · ${info}</p>`;
+  $('exResult').innerHTML = `<p class="hint">✓ সেভ হয়েছে: <a class="dl" href="${url}" download="${name}">${name}</a> · ${(blob.size / 1048576).toFixed(1)} MB · ${info}</p>`;
   try { const f = new File([blob], name, { type: blob.type }); if (navigator.canShare && navigator.canShare({ files: [f] })) {
-    const b = document.createElement('button'); b.className = 'btn primary block'; b.style.marginTop = '8px'; b.innerHTML = '<svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Share / save to phone';
+    const b = document.createElement('button'); b.className = 'btn primary block'; b.style.marginTop = '8px'; b.innerHTML = '<svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>শেয়ার করুন';
     b.onclick = () => navigator.share({ files: [f], title: 'TF CineMotion video' }).catch(() => {}); $('exResult').appendChild(b); } } catch (e) {}
-  if (isMobile()) toast('✓ Video saved to your Downloads', 3500);
+  if (isMobile()) toast('✓ ভিডিও সেভ হয়েছে (Downloads)', 3500);
 }
 function exportUI(on, title) {
   try { if (window.TFAndroid && TFAndroid.keepAwake) TFAndroid.keepAwake(!!on); } catch (e) {}
   S.exporting = on; setOutputSize(); $('btnExport').disabled = on; $('btnExportTop').disabled = on; $('btnCancelEx').style.display = on ? '' : 'none';
-  $('exOverlay').classList.toggle('show', on); if (title) $('exOverlayTitle').textContent = title; if (on) { $('exResult').innerHTML = ''; setExProgress(0, 'Preparing…'); }
+  $('exOverlay').classList.toggle('show', on); if (title) $('exOverlayTitle').textContent = title; if (on) { $('exResult').innerHTML = ''; setExProgress(0, 'প্রস্তুত হচ্ছে…'); }
 }
 async function startFastExport() {
   if (S.exporting) return; if (!S.vis) return toast('Add an image or video first.'); if (S.tap) stopTap();
-  S.exOpts = exportOpts(); pause(); S.offline = true; S.cancelExport = false; exportUI(true, 'Exporting MP4…');
+  S.exOpts = exportOpts(); pause(); S.offline = true; S.cancelExport = false; exportUI(true, 'ভিডিও তৈরি হচ্ছে…');
   let res = null;
   try { res = await exportWebCodecs(S.exOpts); } catch (e) { console.error(e); $('exResult').innerHTML = `<p class="hint">Fast export failed (${e.message}). Falling back to real-time recording…</p>`; }
   S.offline = false; exportUI(false);
-  if (res === 'cancel') { $('exResult').innerHTML = '<p class="hint">Export cancelled.</p>'; setExProgress(0); setTime(0); return; }
+  if (res === 'cancel') { $('exResult').innerHTML = '<p class="hint">বাতিল করা হয়েছে</p>'; setExProgress(0); setTime(0); return; }
   if (res && res.blob) { setExProgress(1); deliverBlob(res.blob, 'mp4', res.info); setTime(0); return; }
   if (!res && !$('exResult').innerHTML) $('exResult').innerHTML = '<p class="hint">Frame-exact export is not available in this browser. Using real-time recording…</p>';
   setTime(0); startRecExport();
@@ -2663,7 +2792,7 @@ bindCheck('fxOn', () => S.audio.fx.on, v => { S.audio.fx.on = v; liveMix(); });
 const sel = (id, get, set) => { const el = $(id), sync = () => el.value = get(); sync(); el.addEventListener('change', () => { set(el.value); saveSoon(); }); binders.push(sync); };
 sel('fitMode', () => S.fit, v => { S.fit = v; buildBg(); });
 sel('look', () => S.fx.look, v => { S.fx.look = v; renderLookCards(); });
-sel('loopMode', () => V.mode, v => { V.mode = v; V.lastU = -1; updLoopPill(); });
+sel('loopMode', () => V.mode, v => { V.mode = v; V.lastU = -1; updLoopPill(); if (v === 'smart' && !V.frames) analyzeLoop().then(updLoopPill); });
 function syncAll() { binders.forEach(f => f()); }
 
 /* ---- motion & colour cards ---- */
@@ -3340,7 +3469,7 @@ async function cardBuild() {
     else { if (S.audio.tracks[0].clips.some(cl => cl.cardVoice)) { pushHist(); S.audio.tracks[0].clips = S.audio.tracks[0].clips.filter(cl => !cl.cardVoice); } c.spans = null; cardTiming(c); }
     c.on = true; CARD.key = '';
     const m = S.audio.tracks[1];
-    if (!m.clips.length && bimAutoOn()) await useMusicPart(musSel(), 0, c.total, true);
+    if (!m.clips.length && (bimAutoOn() || EZ.on)) await useMusicPart(musSel(), 0, c.total, true);
     if (m.clips.length === 1) { const cl = m.clips[0], a = ASSETS.get(cl.asset); if (a && a.buffer) { cl.start = 0; cl.dur = +Math.min(a.buffer.duration - cl.offset, c.total).toFixed(3); cl.fo = Math.min(2.5, cl.dur / 3); } }
     S.autoLen = false; $('autoLen').checked = false; S.len = clamp(c.total, 2, 600); $('videoLen').value = S.len;
     invalidateDuck(); audioDirty(); renderTrackInfo(); if (typeof clampView === 'function') clampView(); setTime(0); saveSoon();
@@ -3391,11 +3520,10 @@ $('cardPng').onclick = () => {
 };
 
 /* ================= background library: built-in 9:16 clips + the user's own ================= */
+/* five built-in clips, already slowed down (motion-interpolated, so they stay smooth) and made to loop without a seam */
 const BUILTIN_BGS = [
-  ['monsoon-rains', 'Monsoon Rains'], ['morning-view', 'Morning View'], ['love-of-nature', 'Love of Nature'], ['hidden-gems', 'Hidden Gems'],
-  ['buenas-noches', 'Buenas Noches'], ['dark-mood', 'Dark Mood'], ['new-video', 'New Video'], ['background-12', 'Background 12'],
-  ['muhabbat-madrasasi', 'Muhabbat Madrasasi'], ['music-time', 'Music Time'], ['ellerim-bombo', 'Ellerim Bombo'], ['izahmeds-picture', "Izahmed's Picture"],
-  ['name-necklace', 'Name Necklace'], ['ai-impact', 'AI Impact']
+  ['muhabbat-madrasasi', 'চাঁদের সাগর'], ['love-of-nature', 'চাঁদনি গ্রাম'], ['morning-view', 'কুয়াশার ভোর'],
+  ['name-necklace', 'বৃষ্টির রাত'], ['new-video', 'সবুজ মাঠ']
 ].map(([slug, name]) => ({ id: 'bg-' + slug, name, builtin: true, url: 'backgrounds/' + slug + '.js', thumb: 'backgrounds/' + slug + '.jpg', type: 'video/mp4' }));
 const BGLIB = { p: null, user: [], cur: null };
 function libDb() {   // separate database, so "reset project" never deletes the user's backgrounds
@@ -3416,10 +3544,12 @@ function makeThumb(file) {
 async function loadUserBgs() { try { const all = await libOp('readonly', st => st.getAll()); BGLIB.user = (all || []).sort((a, b) => (b.added || 0) - (a.added || 0)); } catch (e) { console.warn(e); BGLIB.user = []; } renderBgGrid(); }
 async function addUserBgs(files) {
   let n = 0;
-  for (const f of files) { if (!f || !(/^(image|video)\//.test(f.type) || isVideoFile(f))) continue;
+  for (let f of files) { if (!f || !(/^(image|video)\//.test(f.type) || isVideoFile(f))) continue;
+    if (isVideoFile(f)) { try { f = await prepClip(f); } catch (e) { console.warn(e); } }
     const rec = { id: 'ubg-' + uid(), name: (f.name || 'Background').replace(/\.[^.]+$/, ''), type: f.type || 'video/mp4', blob: f, thumb: await makeThumb(f), added: Date.now() };
     try { await libOp('readwrite', st => st.put(rec)); BGLIB.user.unshift(rec); n++; } catch (e) { console.warn(e); toast('Could not save ' + (f.name || 'this file') + ' (storage full?)'); } }
-  if (n) { renderBgGrid(); toast(`${n} background${n > 1 ? 's' : ''} added to your library`); }
+  if (n) { renderBgGrid(); toast(`${bnNum(n)}টি ব্যাকগ্রাউন্ড যোগ হয়েছে`); }
+  return BGLIB.user.slice(0, n);
 }
 async function removeUserBg(id) {
   const b = BGLIB.user.find(x => x.id === id); if (!b || !confirmSoft(`Remove “${b.name}” from your backgrounds?`)) return;
@@ -3431,12 +3561,19 @@ async function useBg(b, el) {
   if (el) el.classList.add('busy');
   try { let blob = b.blob, type = b.type;
     if (!blob) { blob = await loadDataBlob(b.url, b.id); type = 'video/mp4'; delete TFDATA[b.id]; }
-    const ext = isVideoFile({ type }) ? 'mp4' : ((type.split('/')[1] || 'jpg').replace('jpeg', 'jpg'));
+    const vid = isVideoFile({ type }), ext = vid ? 'mp4' : ((type.split('/')[1] || 'jpg').replace('jpeg', 'jpg'));
+    // always fill the frame (crop to the chosen shape); built-in clips play as they are, the user's own clips play in slow motion with a soft loop
+    S.fit = 'cover'; S.zoom = 1; S.panX = 0; S.panY = 0;
+    V.preset = vid ? (b.builtin ? { mode: 'cut', speed: 1 } : { mode: 'smart', speed: 0.6, xfade: 1, maxLen: 20 }) : null;
+    if (!vid && S.motion.cam === 'none') { S.motion.cam = 'push'; S.motion.speed = 0.6; }   // a still photo drifts in slowly
+    if (vid && b.builtin) S.motion.cam = 'none';
     await loadVisual(new File([blob], b.name + '.' + ext, { type }));
-    BGLIB.cur = b.id; renderBgGrid();
+    V.preset = null; BGLIB.cur = b.id; try { localStorage.setItem('tfcm_bg_cur', b.id); } catch (e) {}
+    syncAll(); renderMotionCards(); buildBg(); renderBgGrid(); if (window.ezRenderBgs) ezRenderBgs();
   } catch (e) { console.warn(e); toast('এই ব্যাকগ্রাউন্ড লোড হয়নি'); }
   finally { if (el) el.classList.remove('busy'); }
 }
+try { BGLIB.cur = localStorage.getItem('tfcm_bg_cur'); } catch (e) {}
 function renderBgGrid() {
   const g = $('bgGrid'); if (!g) return; g.innerHTML = '';
   const all = [...BGLIB.user, ...BUILTIN_BGS];
@@ -3447,6 +3584,7 @@ function renderBgGrid() {
     d.onclick = e => { if (e.target.classList.contains('x')) { e.stopPropagation(); removeUserBg(b.id); return; } useBg(b, d); };
     g.appendChild(d); }
   $('bgCount').textContent = `${BUILTIN_BGS.length} built-in${BGLIB.user.length ? ' · ' + BGLIB.user.length + ' mine' : ''}`;
+  if (window.ezRenderBgs) ezRenderBgs();
 }
 $('bgAddInput').addEventListener('change', e => { addUserBgs([...e.target.files]); e.target.value = ''; });
 renderBgGrid(); loadUserBgs();
@@ -3573,7 +3711,112 @@ async function addDefaultMusic() {
   musLoadUser().then(() => { bimSetup(); setTimeout(() => musLoad(musSel()).then(() => { bimSetup(); musRenderList(); }).catch(e => console.warn(e)), 1500); });
 })();
 
-const APP_VER = '15';
+/* ================= easy mode: three steps — background → ayah → video =================
+   Every step already has a choice made, so pressing "next" twice gives a finished video:
+   step 1 picks a built-in background, step 2 takes the next ayah after the last video, step 3 renders a 720p MP4 with the built-in music. */
+const EZ = { on: document.body.classList.contains('easy'), step: 1, filled: false, next: false };
+function ezRenderBgs() {
+  const g = $('ezBgs'); if (!g) return; g.innerHTML = '';
+  const add = document.createElement('button'); add.type = 'button'; add.className = 'ez-add'; add.innerHTML = `${ICON_PLUS}<span>নিজের ভিডিও<br>বা ছবি</span>`;
+  add.onclick = () => $('ezBgInput').click(); g.appendChild(add);
+  for (const b of [...BGLIB.user, ...BUILTIN_BGS]) {
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'bgi' + (BGLIB.cur === b.id ? ' on' : ''); d.title = b.name;
+    if (b.thumb) d.style.backgroundImage = `url("${b.thumb}")`;
+    d.innerHTML = `${b.builtin ? '' : '<span class="x" role="button" aria-label="মুছুন">✕</span>'}<span class="nm"></span>`;
+    d.querySelector('.nm').textContent = b.builtin ? b.name : 'আমার';
+    d.onclick = async e => { if (e.target.classList.contains('x')) { e.stopPropagation(); removeUserBg(b.id); return; }
+      pause(); await useBg(b, d); if (S.vis) { setTime(0); play(); } };
+    g.appendChild(d); }
+}
+$('ezBgInput').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
+  toast('ভিডিও প্রস্তুত হচ্ছে…', 4000);
+  const recs = await addUserBgs(files); if (!recs || !recs.length) return;
+  pause(); await useBg(recs[0]); if (S.vis) { setTime(0); play(); }
+});
+function ezSetSel(s, a, b) {
+  const su = LIB.data.surahs[s - 1]; a = clamp(a, 1, su.count); b = clamp(b || a, a, Math.min(su.count, a + 4));
+  $('ezSurah').value = s;
+  $('ezA').innerHTML = Array.from({ length: su.count }, (_, i) => `<option value="${i + 1}">আয়াত ${bnNum(i + 1)}</option>`).join(''); $('ezA').value = a;
+  let o = `<option value="${a}">শুধু এই আয়াত</option>`; for (let x = a + 1; x <= Math.min(su.count, a + 4); x++) o += `<option value="${x}">${bnNum(x)} পর্যন্ত</option>`;
+  $('ezB').innerHTML = o; $('ezB').value = b;
+}
+function ezShowInfo() {
+  const c = S.card; $('ezTx').textContent = c.ayahs.join(' ');
+  document.querySelectorAll('#ezAnim button').forEach(x => x.classList.toggle('on', x.dataset.v === (['rise', 'lyric'].includes(c.anim) ? c.anim : 'scroll')));
+  const f = ctCfg(); $('ezVoiceRow').hidden = !(f.key && f.voice); $('ezVoice').checked = !!c.voice;
+  const T = Math.round(c.total || S.len);
+  $('ezLen').textContent = `ভিডিও হবে ${bnNum(T)} সেকেন্ড · মিউজিকসহ` + (T > 75 ? ' · লম্বা ভিডিও, বানাতে একটু বেশি সময় লাগবে' : '');
+}
+async function ezApply() {
+  const s = +$('ezSurah').value, a = +$('ezA').value, b = Math.max(a, +$('ezB').value || a), su = LIB.data.surahs[s - 1], ay = getAyahs(s, a, b), c = S.card;
+  const same = c.s === s && c.a === a && c.b === b;
+  Object.assign(c, { s, a, b, sname: su.bn.normalize('NFC'), ayahs: ay.map(x => x.bn.normalize('NFC').replace(/\s+/g, ' ').trim()), arabic: ay.map(x => x.ar) });
+  if (!same) { c.spans = null; c.voiceKey = ''; c.title = ''; }
+  CARD.key = ''; cardSyncUI(); $('ezTx').textContent = c.ayahs.join(' '); $('ezLen').textContent = 'তৈরি হচ্ছে…';
+  pause(); await cardBuild(); ezShowInfo();
+}
+async function ezFillAyah(next) {
+  $('ezTx').textContent = 'লোড হচ্ছে…';
+  try { await libLoad(); } catch (e) { $('ezTx').textContent = 'কুরআন লোড হয়নি'; return; }
+  if (!EZ.filled) { $('ezSurah').innerHTML = LIB.data.surahs.map(x => `<option value="${x.n}">${bnNum(x.n)}. সূরা ${esc(x.bn)}</option>`).join(''); EZ.filled = true; }
+  const c = S.card; let r;
+  if (!next && c.ayahs.length && c.s) r = { s: c.s, a: c.a, b: c.b }; else { const n = libNextRef(); r = { s: n.s, a: n.a, b: n.a }; }
+  ezSetSel(r.s, r.a, r.b);
+  if (next || !c.on || !c.ayahs.length) await ezApply(); else { ezShowInfo(); setTime(0); play(); }
+}
+$('ezSurah').addEventListener('change', () => { ezSetSel(+$('ezSurah').value, 1, 1); ezApply(); });
+$('ezA').addEventListener('change', () => { ezSetSel(+$('ezSurah').value, +$('ezA').value, +$('ezA').value); ezApply(); });
+$('ezB').addEventListener('change', ezApply);
+document.querySelectorAll('#ezAnim button').forEach(b => b.onclick = () => { S.card.anim = b.dataset.v; $('cardAnim').value = b.dataset.v; CARD.key = ''; ezShowInfo(); saveSoon(); setTime(0); play(); });
+$('ezVoice').addEventListener('change', () => { $('cardVoice').checked = $('ezVoice').checked; S.card.voice = $('ezVoice').checked; ezApply(); });
+async function ezExport() {
+  $('ezPT').textContent = 'ভিডিও তৈরি হচ্ছে…'; $('ezPS').textContent = ''; $('ezBar').style.width = '0'; $('ezMore').hidden = true; $('exResult').innerHTML = '';
+  $('ezNext').style.display = 'none'; $('ezBack').textContent = 'বাতিল'; $('ezBack').style.visibility = '';
+  try {
+    if (!S.vis) await useBg(BUILTIN_BGS[0]);
+    if (!S.card.on || !S.card.ayahs.length) await ezFillAyah();
+    // quick and smooth on a phone: 720p, 30 fps, every frame rendered exactly
+    $('res').value = '720'; $('fps').value = '30'; $('exMode').value = 'fast'; $('exLoopOnly').checked = false; $('exCaps').checked = true; $('exAudio').checked = true; $('exFade').checked = true; setOutputSize();
+    S.lastExport = null; S.cancelExport = false;
+    await startFastExport();
+    while (S.exporting) await new Promise(r => setTimeout(r, 300));   // the real-time fallback finishes on its own
+    if (S.lastExport && !S.cancelExport) { $('ezPT').textContent = '✓ ভিডিও তৈরি হয়েছে'; $('ezPS').textContent = window.TFAndroid ? 'গ্যালারিতে সেভ হয়েছে' : 'ফোনে সেভ হয়েছে (Downloads)'; $('ezBar').style.width = '100%';
+      libSetLast(S.card.s, S.card.b); $('ezMore').hidden = false; }
+    else { $('ezPT').textContent = S.cancelExport ? 'বাতিল করা হয়েছে' : 'ভিডিও বানানো যায়নি, আবার চেষ্টা করুন'; $('ezPS').textContent = ''; }
+  } catch (e) { console.error(e); $('ezPT').textContent = 'ভিডিও বানানো যায়নি, আবার চেষ্টা করুন'; }
+  finally { $('ezNext').style.display = ''; $('ezBack').textContent = '←'; $('ezNext').textContent = 'নতুন ভিডিও →'; }
+}
+async function ezGo(n) {
+  if (S.exporting) return;
+  EZ.step = n;
+  for (let i = 1; i <= 3; i++) $('ez' + i).classList.toggle('on', i === n);
+  document.querySelectorAll('#ezSteps button').forEach(b => { const k = +b.dataset.ez; b.classList.toggle('on', k === n); b.classList.toggle('done', k < n); });
+  $('ezBack').style.visibility = n === 1 ? 'hidden' : ''; $('ezBack').textContent = '←';
+  $('ezNext').textContent = n === 1 ? 'পরের ধাপ →' : n === 2 ? 'ভিডিও বানাও →' : 'নতুন ভিডিও →';
+  if (n === 1) { ezRenderBgs(); if (!S.vis) { await useBg(BUILTIN_BGS[0]); if (S.vis) { setTime(0); play(); } } }
+  else if (n === 2) { const nx = EZ.next; EZ.next = false; await ezFillAyah(nx); }
+  else await ezExport();
+}
+$('ezNext').onclick = () => { if (EZ.step === 3) { EZ.next = true; ezGo(2); } else ezGo(EZ.step + 1); };
+$('ezBack').onclick = () => { if (S.exporting) { S.cancelExport = true; if (rec && rec.state === 'recording') { pause(); rec.stop(); } return; } ezGo(Math.max(1, EZ.step - 1)); };
+document.querySelectorAll('#ezSteps button').forEach(b => b.onclick = () => ezGo(+b.dataset.ez));
+$('ezReplay').onclick = () => { setTime(0); play(); };
+$('ezPng').onclick = () => $('cardPng').click();
+$('stage').addEventListener('click', e => { if (!EZ.on || S.exporting || !S.vis || e.target.closest('.overlay')) return; togglePlay(); });
+function ezSetMode(on) {
+  EZ.on = on; document.body.classList.toggle('easy', on); try { localStorage.setItem('tfcm_easy', on ? '1' : '0'); } catch (e) {}
+  $('btnEasyD').textContent = on ? 'এডিটর' : 'সহজ পাতা';
+  $('mEasy').querySelector('span').textContent = on ? 'পুরো এডিটর খুলুন' : 'সহজ পাতায় ফিরুন';
+  document.querySelector('.bname').textContent = on ? 'প্রশান্তির বার্তা' : 'TF CineMotion';
+  const r = $('exResult'); if (on) $('ezResult').appendChild(r); else $('btnCancelEx').parentElement.appendChild(r);
+  if (on) { setAspect('9:16'); ezGo(EZ.step === 3 ? 2 : EZ.step); } else showTab('media');
+  setOutputSize(); updPlay(); setTimeout(() => { drawTimeline(); bimDraw(); }, 60);
+}
+$('btnEasyD').onclick = () => ezSetMode(!EZ.on);
+function ezInit() { ezSetMode(EZ.on); }
+
+const APP_VER = '16';
 (function showVersion() { let t = 'ওয়েব ভার্সন ' + APP_VER;
   try { if (window.TFAndroid && TFAndroid.appVersion) t = 'অ্যাপ ভার্সন ' + TFAndroid.appVersion() + ' · ওয়েব ' + APP_VER; } catch (e) {}
   $('appVer').textContent = $('appVer2').textContent = t; })();
@@ -3583,10 +3826,11 @@ const APP_VER = '15';
   try { if (saved) applyProject(saved); else refreshAllUI(); } catch (e) { console.error(e); refreshAllUI(); }
   try { const k = localStorage.getItem('tfcmm_gmkey'); if (k) { $('gmKey').value = k; $('gmRemember').checked = true; } } catch (e) {}
   updPlay(); updateHint(); applyView();
-  if (!saved || !saved.assets) showStart();
+  if (EZ.on) setAspect('9:16'); else if (!saved || !saved.assets) showStart();
   requestAnimationFrame(tick);
   if (document.fonts && document.fonts.load) Promise.all(WEBFONTS.flatMap(f => [400, 700].map(wt => document.fonts.load(`${wt} 40px "${f}"`, 'অআক').catch(() => {})))).then(() => { fillFontSelect(); syncStyleUI(); });
-  if (saved && saved.assets && saved.assets.length) { toast('Restoring your last project…', 1800); try { await restoreMedia(saved.assets, null, null); } catch (e) { console.error(e); } }
+  if (saved && saved.assets && saved.assets.length) { try { await restoreMedia(saved.assets, null, null); } catch (e) { console.error(e); } }
+  ezInit();
 })();
 </script>
 </body>
