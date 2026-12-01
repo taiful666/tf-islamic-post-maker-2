@@ -416,6 +416,13 @@ body.easy .brand .bname{display:inline}
 .ez-bgs .ez-add svg{width:24px;height:24px;color:#b9a2ff}
 .ez-sel{width:100%;height:42px;border-radius:10px;border:1px solid var(--line2);background:var(--field);padding:0 10px;font:600 15px "Hind Siliguri","Noto Sans Bengali",sans-serif;margin-bottom:8px}
 .ez-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cut-box{max-width:400px;padding:16px 16px calc(14px + env(safe-area-inset-bottom))}
+.cut-vw{display:flex;justify-content:center;background:#000;border-radius:12px;overflow:hidden;height:min(42dvh,360px)}
+.cut-vw video{height:100%;aspect-ratio:9/16;object-fit:cover}
+.cut-box .ez-two .ez-sel{margin:0;font-size:14px}
+.cut-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}.cut-btns .btn{min-height:44px;padding:0 18px}.cut-btns .primary{flex:1}
+.cut-prog{margin-top:12px;font-size:13px;color:var(--muted)}.cut-prog .prog{margin-bottom:6px}
+.ez-tri{display:grid;grid-template-columns:1.15fr 1fr .85fr;gap:6px}.ez-tri .ez-sel{margin:0;height:44px;min-width:0;font-size:13.5px;padding:0 4px 0 8px}
 .ez-pick{display:grid;grid-template-columns:minmax(0,1fr) 106px 112px;gap:6px;margin-bottom:8px}
 .ez-find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px}
 .ez-pick .ez-sel,.ez-find .ez-sel,.ez-find .ez-in{margin:0;height:44px;min-width:0}
@@ -640,15 +647,12 @@ body.easy:not(.has-vis) .ez-seek,body.easy.ez-kb .ez-seek,body.exporting .ez-see
           <label class="sw">শানে নুযূল যোগ করো<input type="checkbox" id="ezNuz"></label>
           <textarea id="ezNuzTx" class="ez-ta" rows="3" hidden></textarea>
           <p class="ez-note" id="ezAiNote"></p>
-          <div class="ez-h">থাম্বনেইল · ভিডিওর প্রথম ছবি</div>
+          <div class="ez-h">থাম্বনেইলের বড় লেখা</div>
           <input type="text" id="ezHook" class="ez-in" placeholder="থাম্বনেইলের বড় লেখা">
-          <div class="ez-two"><button class="btn sm" id="ezThumbSee">থাম্বনেইল দেখুন</button><button class="btn sm" id="ezThumbSave">থাম্বনেইল সেভ</button></div>
-          <div class="ez-h">লেখা যেভাবে আসবে</div>
-          <div class="ez-chips" id="ezAnim"><button data-v="scroll">নিচ থেকে উপরে</button><button data-v="rise">শব্দে শব্দে</button><button data-v="lyric">লিরিক্স</button></div>
-          <div class="ez-h">ফন্ট</div>
-          <div class="ez-fonts" id="ezFonts"></div>
-          <div class="ez-h">লেখার রং</div>
-          <div class="ez-colors" id="ezColors"></div>
+          <div class="ez-h">লেখার ধরন · ফন্ট · রং</div>
+          <div class="ez-tri"><select id="ezAnimSel" class="ez-sel" aria-label="লেখা যেভাবে আসবে"></select><select id="ezFontSel" class="ez-sel" aria-label="ফন্ট"></select><select id="ezColorSel" class="ez-sel" aria-label="লেখার রং"></select></div>
+          <div class="ez-h">মিউজিকের আওয়াজ <b id="ezMusV"></b></div>
+          <input type="range" id="ezMus" class="ez-range" min="0" max="1" step="0.05">
           <div class="ez-h">পেছনের অন্ধকার <b id="ezDarkV"></b></div>
           <input type="range" id="ezDark" class="ez-range" min="0" max="1" step="0.05">
           <label class="sw">শেষে লাইক · কমেন্ট · শেয়ার · ফলো কার্ড<input type="checkbox" id="ezCta"></label>
@@ -750,7 +754,7 @@ body.easy:not(.has-vis) .ez-seek,body.easy.ez-kb .ez-seek,body.exporting .ez-see
         <div id="cardBody" style="display:none">
           <div class="cardref" id="cardRef"></div>
           <div class="field wide"><label>শিরোনাম</label><input type="text" id="cardTitle" placeholder="শিরোনাম (ঐচ্ছিক)"></div>
-          <div class="field wide"><label>অ্যানিমেশন</label><select id="cardAnim"><option value="scroll">নিচ থেকে উপরে চলবে</option><option value="rise">শব্দে শব্দে বসবে</option><option value="lyric">লিরিক্স স্টাইল</option></select></div>
+          <div class="field wide"><label>অ্যানিমেশন</label><select id="cardAnim"><option value="scroll">নিচ থেকে উপরে চলবে</option><option value="rise">শব্দে শব্দে বসবে</option><option value="lyric">লিরিক্স স্টাইল</option><option value="fade">লাইনে লাইনে ভেসে ওঠা</option><option value="karaoke">কারাওকে (পড়া শব্দ রঙিন)</option><option value="type">টাইপরাইটার</option><option value="spot">আলো পড়া লাইন</option><option value="glow">শান্ত ভাসমান</option></select></div>
           <div class="field"><label>পেছনে ছায়া</label><input type="range" id="cardPanel" min="0" max="1" step="0.02"><span class="val" id="cardPanelV"></span></div>
           <div class="field"><label>গতি</label><input type="range" id="cardSpeed" min="0.5" max="2" step="0.05"><span class="val" id="cardSpeedV"></span></div>
           <div class="field"><label>শেষে থামা</label><input type="range" id="cardHold" min="1" max="10" step="0.5"><span class="val" id="cardHoldV"></span></div>
@@ -1034,6 +1038,14 @@ body.easy:not(.has-vis) .ez-seek,body.easy.ez-kb .ez-seek,body.exporting .ez-see
     <button class="btn sm ez-wide" id="stUpdate" hidden>নতুন আপডেট আছে কিনা দেখুন</button>
   </div>
   <div class="st-foot"><button class="btn" id="setClose">বাতিল</button><button class="btn primary" id="setSave">সংরক্ষণ করুন</button></div>
+</div></div>
+<div class="modal" id="cutModal"><div class="mbox lib-bn cut-box">
+  <div class="cut-vw"><video id="cutVid" muted playsinline preload="auto"></video></div>
+  <div class="ez-h">কোন অংশ নেবেন <b id="cutPos"></b></div>
+  <input type="range" id="cutStart" class="ez-range" min="0" max="1" step="0.01" value="0.5">
+  <div class="ez-two"><select id="cutLen" class="ez-sel" aria-label="কত লম্বা"><option value="6">৬ সেকেন্ডের লুপ</option><option value="8" selected>৮ সেকেন্ডের লুপ</option><option value="10">১০ সেকেন্ডের লুপ</option><option value="12">১২ সেকেন্ডের লুপ</option></select><select id="cutSlow" class="ez-sel" aria-label="কতটা ধীর"><option value="0.4">খুব ধীর</option><option value="0.5" selected>ধীর</option><option value="0.7">হালকা ধীর</option><option value="1">স্বাভাবিক গতি</option></select></div>
+  <div class="cut-prog" id="cutProg" hidden><div class="prog"><i id="cutBar"></i></div><span id="cutPT">তৈরি হচ্ছে…</span></div>
+  <div class="cut-btns" id="cutBtns"><button class="btn" id="cutNo">বাতিল</button><button class="btn primary" id="cutOk">এই অংশ নাও</button></div>
 </div></div>
 <div class="modal" id="startModal">
   <div class="mbox">
@@ -1353,6 +1365,87 @@ async function loadVideo(file, onOpen) {
 }
 /* the user's own clip is cut to 9:16 (centre crop), made 720×1280 and given frequent keyframes once, when it is added:
    it then takes less room, and exporting (which jumps to every frame) is much faster */
+/* ---- the user's own background video: pick a short part, then make it once into a smooth slow-motion loop ----
+   The slow motion is made here, frame by frame (each new frame is a blend of the two real frames around it), and the end
+   is cross-faded into the start; the result is a small 720×1280 clip that plays as it is, so the preview stays light. */
+const CUT = { res: null, file: null, url: '' };
+function cutShow(on) { $('cutModal').classList.toggle('show', on); }
+function cutLoopPlay() { const v = $('cutVid'), d = v.duration || 0; if (!d) return; const o = cutOpts(), s = o.start, e = Math.min(d, s + (o.loop + 0.8) * o.slow);
+  v.playbackRate = Math.max(0.5, o.slow); if (v.currentTime < s - 0.05 || v.currentTime > e) v.currentTime = s; v.play().catch(() => {}); }
+function cutOpts() { const v = $('cutVid'), d = v.duration || 0, slow = +$('cutSlow').value, loop0 = +$('cutLen').value;
+  const need = (loop0 + 0.8) * slow, loop = d && d < need + 0.1 ? Math.max(2, (d - 0.1) / slow - 0.8) : loop0;
+  const room = Math.max(0, d - (loop + 0.8) * slow - 0.05), start = +(room * +$('cutStart').value).toFixed(2);
+  return { start, loop: +loop.toFixed(2), slow }; }
+function cutPosText() { const o = cutOpts(); $('cutPos').textContent = `${bnNum(fmtT(o.start))} সেকেন্ড থেকে`; }
+/* asks which part to use (a sensible part, the middle, is chosen already); returns the made clip, false if it could not be made here, or null if cancelled */
+function cutAndBake(file) {
+  return new Promise(resolve => {
+    const v = $('cutVid'); if (CUT.url) URL.revokeObjectURL(CUT.url); CUT.url = URL.createObjectURL(file); v.src = CUT.url; $('cutStart').value = 0.5;
+    $('cutProg').hidden = true; $('cutBtns').hidden = false; $('cutStart').disabled = $('cutLen').disabled = $('cutSlow').disabled = false;
+    v.onloadedmetadata = () => { cutPosText(); cutLoopPlay(); }; v.ontimeupdate = () => { const o = cutOpts(); if (v.currentTime > o.start + (o.loop + 0.8) * o.slow) v.currentTime = o.start; };
+    const close = r => { v.pause(); v.removeAttribute('src'); v.load(); URL.revokeObjectURL(CUT.url); CUT.url = ''; cutShow(false); resolve(r); };
+    $('cutNo').onclick = () => close(null);
+    $('cutOk').onclick = async () => { const o = cutOpts(); v.pause(); $('cutBtns').hidden = true; $('cutProg').hidden = false; $('cutStart').disabled = $('cutLen').disabled = $('cutSlow').disabled = true;
+      let out = false; try { out = await bakeClip(file, o, p => { $('cutBar').style.width = (p * 100) + '%'; $('cutPT').textContent = `তৈরি হচ্ছে… ${bnNum(Math.round(p * 100))}%`; }); } catch (e) { console.warn(e); }
+      close(out || false); };
+    cutShow(true);
+  });
+}
+$('cutStart').addEventListener('input', () => { cutPosText(); const v = $('cutVid'); v.currentTime = cutOpts().start; });
+$('cutStart').addEventListener('change', cutLoopPlay);
+for (const id of ['cutLen', 'cutSlow']) $(id).addEventListener('change', () => { cutPosText(); cutLoopPlay(); });
+async function bakeClip(file, o, onP) {
+  if (!window.VideoEncoder || !window.VideoFrame || !('requestVideoFrameCallback' in HTMLVideoElement.prototype)) return false;
+  let MUX; try { MUX = await loadMux(); } catch (e) { return false; } if (!MUX) return false;
+  const W = 720, H = 1280, FPS = 30, url = URL.createObjectURL(file), v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+  const fin = r => { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} URL.revokeObjectURL(url); return r; };
+  const ok = await new Promise(res => { v.onloadeddata = () => res(true); v.onerror = () => res(false); setTimeout(() => res(!!v.videoWidth), 8000); });
+  if (!ok || !v.videoWidth) return fin(false);
+  const slow = clamp(o.slow || 0.5, 0.25, 1), X = Math.min(0.8, o.loop / 5), loop = o.loop, d = v.duration || 0;
+  const start = clamp(o.start || 0, 0, Math.max(0, d - (loop + X) * slow - 0.05));
+  let vc = null;
+  for (const c of [{ codec: 'avc1.640028', mux: 'avc' }, { codec: 'avc1.4d0028', mux: 'avc' }, { codec: 'vp09.00.40.08', mux: 'vp9' }]) {
+    const cfg = { codec: c.codec, width: W, height: H, bitrate: 3.5e6, framerate: FPS, ...(c.mux === 'avc' ? { avc: { format: 'avc' } } : {}) };
+    try { if ((await VideoEncoder.isConfigSupported(cfg)).supported) { vc = { ...c, cfg }; break; } } catch (e) {} }
+  if (!vc) return fin(false);
+  const muxer = new MUX.Muxer({ target: new MUX.ArrayBufferTarget(), video: { codec: vc.mux, width: W, height: H, frameRate: FPS }, fastStart: 'in-memory', firstTimestampBehavior: 'offset' });
+  let err = null, enc = 0; const ve = new VideoEncoder({ output: (ch, meta) => muxer.addVideoChunk(ch, meta), error: e => err = e }); ve.configure(vc.cfg);
+  const cA = mk(W, H), cB = mk(W, H), cM = mk(W, H); let gA = cA.getContext('2d'), gB = cB.getContext('2d'); const gM = cM.getContext('2d');
+  let A = cA, B = cB; const k = Math.max(W / v.videoWidth, H / v.videoHeight), dw = v.videoWidth * k, dh = v.videoHeight * k;
+  const N = Math.round((loop + X) * FPS), NX = Math.round(X * FPS), NP = N - NX, head = new Array(NX).fill(null);
+  const srcT = j => start + j / FPS * slow;
+  const emit = j => {
+    if (j < NX) { const jj = j; createImageBitmap(cM).then(b => head[jj] = b).catch(() => {}); return; }
+    if (j >= NP) { const h = head[j - NP]; if (h) { gM.globalAlpha = easeInOut((j - NP + 1) / NX); gM.drawImage(h, 0, 0); gM.globalAlpha = 1; } }
+    const f = new VideoFrame(cM, { timestamp: Math.round((j - NX) * 1e6 / FPS), duration: Math.round(1e6 / FPS) }); ve.encode(f, { keyFrame: enc % 15 === 0 }); f.close(); enc++;
+  };
+  v.currentTime = start; await new Promise(res => { v.onseeked = () => res(); setTimeout(res, 3000); });
+  let j = 0, prevT = null;
+  const done = await new Promise(res => {
+    const stop = setTimeout(() => res(false), ((loop + X) * slow * 3 + 25) * 1000);
+    const finish = r => { clearTimeout(stop); res(r); };
+    const step = (now, meta) => {
+      if (err) return finish(false);
+      const mt = meta && meta.mediaTime != null ? meta.mediaTime : v.currentTime;
+      gB.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      if (prevT == null) { gA.drawImage(cB, 0, 0); prevT = mt; }
+      while (j < N && srcT(j) <= mt) { const a = mt > prevT ? clamp((srcT(j) - prevT) / (mt - prevT)) : 1;
+        gM.globalAlpha = 1; gM.drawImage(A, 0, 0); if (a > 0) { gM.globalAlpha = a; gM.drawImage(B, 0, 0); gM.globalAlpha = 1; } emit(j); j++; }
+      [A, B] = [B, A]; [gA, gB] = [gB, gA]; prevT = mt;
+      if (onP && j % 6 === 0) onP(j / N);
+      if (j >= N) return finish(true);
+      if (ve.encodeQueueSize > 20) { v.pause(); const go = () => { if (ve.encodeQueueSize < 6) { ve.removeEventListener('dequeue', go); v.play().catch(() => {}); } }; ve.addEventListener('dequeue', go); }
+      v.requestVideoFrameCallback(step);
+    };
+    v.onended = () => { while (j < N) { emit(j); j++; } finish(true); };   // the clip ran out: the last picture holds
+    v.requestVideoFrameCallback(step); v.play().catch(() => finish(false));
+  });
+  try { await ve.flush(); ve.close(); } catch (e) { err = err || e; }
+  head.forEach(b => b && b.close && b.close());
+  if (!done || err || enc < 30) { console.warn('bakeClip', err); return fin(false); }
+  muxer.finalize(); fin(); if (onP) onP(1);
+  return new File([muxer.target.buffer], (file.name || 'clip').replace(/\.[^.]+$/, '') + '-loop.mp4', { type: 'video/mp4' });
+}
 async function prepClip(file, maxLen = 20) {
   if (!window.VideoEncoder || !window.VideoFrame || !('requestVideoFrameCallback' in HTMLVideoElement.prototype)) return file;
   let MUX; try { MUX = await loadMux(); } catch (e) { return file; } if (!MUX) return file;
@@ -3400,6 +3493,9 @@ const REEL_FONTS = [['Hind Siliguri', 700, 'সাধারণ'], ['Galada', 400
   ['Noto Serif Bengali', 700, 'মার্জিত'], ['Baloo Da 2', 700, 'গোলাকার'], ['Mina', 700, 'আধুনিক']];
 const REEL_COLORS = { white: ['#ffffff', '#f8dc92', 'সাদা'], gold: ['#ffe6a6', '#ffffff', 'সোনালি'], green: ['#e2fbe9', '#86e0a8', 'সবুজ'],
   sky: ['#e6f3ff', '#8fd0ff', 'আকাশি'], rose: ['#ffe6ef', '#ff9ec4', 'গোলাপি'], amber: ['#fff0da', '#ffb45e', 'কমলা'] };
+/* how the text comes in: [name, layout it uses] */
+const CARD_ANIMS = { scroll: ['নিচ থেকে উপরে', 'scroll'], rise: ['শব্দে শব্দে', 'rise'], lyric: ['লিরিক্স', 'lyric'], glow: ['শান্ত ভাসমান', 'lyric'],
+  fade: ['লাইনে লাইনে', 'rise'], karaoke: ['কারাওকে', 'rise'], type: ['টাইপরাইটার', 'rise'], spot: ['আলো পড়া লাইন', 'scroll'] };
 const reelFont = f => REEL_FONTS.find(x => x[0] === f) || REEL_FONTS[0];
 const cardFont = fs => { const f = reelFont(S.card.font); return `${f[1]} ${fs}px ${fontStack(f[0])}`; };
 const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
@@ -3429,10 +3525,27 @@ loadData('brand/logo.js', 'logo').then(uri => { const im = new Image(); im.onloa
 const cardRefText = c => `সূরা ${c.sname} ${bnNum(c.s)}:${bnNum(c.a)}${c.b > c.a ? '–' + bnNum(c.b) : ''}`;
 const gLen = t => graphemes(t.replace(/\s+/g, '')).length;
 /* timing: one span per ayah; without voice the pace comes from the text length */
+/* each word's share of an ayah's time: its letters, plus a breath after a comma (more after a full stop);
+   the ayah is also cut into parts at those marks, so the parts can be matched to the pauses in a voice */
+const PUNCT_RE = /[,;।!?:—]["”“']*$/;
+function tokWeights(a) { const ws = a.trim().split(/\s+/), out = []; let cum = 0, seg = 0;
+  ws.forEach((w, i) => { const prev = i ? ws[i - 1] : ''; if (prev && PUNCT_RE.test(prev)) { cum += /[।!?]["”“']*$/.test(prev) ? 6 : 3.5; seg++; } out.push({ w, at: cum, seg }); cum += gLen(w); });
+  const segs = []; out.forEach(o => { const g = segs[o.seg] || (segs[o.seg] = { a: o.at, b: o.at }); g.b = o.at + gLen(o.w); });
+  out.forEach(o => { const g = segs[o.seg]; o.sf = g.b > g.a ? (o.at - g.a) / (g.b - g.a) : 0; });
+  return { ws: out, tot: Math.max(1, cum), ns: segs.length }; }
+/* when a word is read: with a voice, the ayah's parts are matched to the pauses found in the voice; otherwise by its share of the time */
+function tokTime(c, tk) {
+  const sp = c.spans && c.spans[tk.ai]; if (!sp) return 0;
+  let P = sp.pauses, st = sp.st;
+  if (P && P.length === tk.ns && tk.k !== 'ayah') { st = P[0][1]; P = P.slice(1); }   // the spoken heading ("শানে নুযূল", …) before the text
+  if (P && P.length === tk.ns - 1) { const a = tk.sg === 0 ? st : P[tk.sg - 1][1], b = tk.sg === tk.ns - 1 ? sp.en : P[tk.sg][0]; return a + Math.max(0, b - a) * tk.sf; }
+  return sp.st + (sp.en - sp.st) * tk.f;
+}
 function cardTiming(c) {
   if (c.spans && c.spans.length === c.ayahs.length && c.total) return;
-  const T0 = cardT0(c), pace = 0.072 / (c.speed || 1), k = cardKinds(c); let t = T0; c.spans = [];
-  c.ayahs.forEach((a, i) => { if (i && k[i] !== k[i - 1]) t += 0.5; const d = Math.max(1.2, gLen(a) * pace); c.spans.push({ st: t, en: t + d }); t += d + 0.45; });
+  // a calm pace (about how a reciter reads, with breaths at commas and full stops)
+  const T0 = cardT0(c), pace = 0.095 / (c.speed || 1), k = cardKinds(c); let t = T0; c.spans = [];
+  c.ayahs.forEach((a, i) => { if (i && k[i] !== k[i - 1]) t += 0.6; const d = Math.max(1.6, tokWeights(a).tot * pace); c.spans.push({ st: t, en: t + d }); t += d + 0.75; });
   const la = k.lastIndexOf('ayah'), le = la >= 0 ? c.spans[la].en + 0.45 : t;
   c.refSpan = c.showRef ? { st: le - 0.2, en: le + 0.8 } : null;
   cardFinish(c, t);
@@ -3450,8 +3563,8 @@ function cardLayout(W, H, mode) {
   if (CARD.key === key && CARD.L) return CARD.L;
   const G = cardGeom(W, H), u = G.u;
   const kd = cardKinds(c), fA = kd.indexOf('ayah'), lA = kd.lastIndexOf('ayah');
-  const toks = []; c.ayahs.forEach((a, ai) => { const ws = a.trim().split(/\s+/); let cc = 0; const tot = gLen(a);
-    ws.forEach((w, wi) => { let t = w; if (ai === fA && wi === 0) t = '“' + t; if (ai === lA && wi === ws.length - 1) t = t + '”'; toks.push({ w: t, ai, k: kd[ai], f: tot ? cc / tot : 0 }); cc += gLen(w); }); });
+  const toks = []; c.ayahs.forEach((a, ai) => { const tw = tokWeights(a), n = tw.ws.length;
+    tw.ws.forEach((o, wi) => { let t = o.w; if (ai === fA && wi === 0) t = '“' + t; if (ai === lA && wi === n - 1) t = t + '”'; toks.push({ w: t, ai, k: kd[ai], f: o.at / tw.tot, sg: o.seg, sf: o.sf, ns: tw.ns }); }); });
   const F = cardFont;
   let arLines = [], arH = 0;
   if (mode === 'rise' && c.showArabic && c.arabic.length) { ctx.save(); ctx.font = `${40 * u}px "Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif`; ctx.direction = 'rtl';
@@ -3520,7 +3633,7 @@ function toneLight(t, G, H) {
 function drawCard(t) {
   const c = S.card; if (!c || !c.on || !c.ayahs || !c.ayahs.length) return;
   cardTiming(c);
-  const W = out.width, H = out.height, all = CARD.force, mode = all ? 'rise' : (['rise', 'lyric'].includes(c.anim) ? c.anim : 'scroll');
+  const W = out.width, H = out.height, all = CARD.force, anim = all ? 'rise' : (CARD_ANIMS[c.anim] ? c.anim : 'scroll'), mode = all ? 'rise' : CARD_ANIMS[anim][1];
   const light = toneLight(t, cardGeom(W, H), H), L = cardLayout(W, H, mode), G = L.G, u = G.u, col = REEL_COLORS[c.color] || REEL_COLORS.white;
   const P = light ? { ink: '#0d2a1b', dim: 'rgba(13,42,27,.58)', gold: '#6b4410', sh: 'rgba(255,255,255,.9)', scrim: '255,255,255', ol: 'rgba(255,255,255,.55)' }
                   : { ink: col[0], dim: hexA(col[0], 0.62), gold: col[1], sh: 'rgba(0,0,0,.9)', scrim: '0,0,0', ol: 'rgba(0,0,0,.5)' };
@@ -3547,51 +3660,75 @@ function drawCard(t) {
     const b = (all ? 1 : easeOut(clamp((ti - 0.55) / 0.8))) * outA, hw = 130 * u * b; ctx.globalAlpha = b * 0.9; ctx.strokeStyle = P.gold; ctx.lineWidth = 2.2 * u;
     ctx.beginPath(); ctx.moveTo(G.cx - 16 * u - hw, G.divY); ctx.lineTo(G.cx - 16 * u, G.divY); ctx.moveTo(G.cx + 16 * u, G.divY); ctx.lineTo(G.cx + 16 * u + hw, G.divY); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(G.cx, G.divY - 8 * u); ctx.lineTo(G.cx + 8 * u, G.divY); ctx.lineTo(G.cx, G.divY + 8 * u); ctx.lineTo(G.cx - 8 * u, G.divY); ctx.closePath(); ctx.fillStyle = P.gold; ctx.fill(); }
-  const tokT = k => { const tk = L.toks[k], sp = c.spans[tk.ai]; return sp.st + (sp.en - sp.st) * tk.f; };
+  const tokT = k => tokTime(c, L.toks[k]);
   const lastEnd = c.spans[c.spans.length - 1].en;
   ctx.font = cardFont(L.fs); ctx.textAlign = 'left';
   if (mode === 'lyric') {
-    // lyrics video: one phrase at a time; each word pops in as it is read, the word being read glows gold, then the phrase floats up and away
-    const ph = L.phrases, pst = ph.map(p => tokT(p.toks[0]) - 0.45); let pi = 0; for (let i = 0; i < ph.length; i++) if (t >= pst[i]) pi = i;
-    const nextT = k => k + 1 < L.toks.length ? tokT(k + 1) : lastEnd;
+    // lyrics: one phrase at a time, calm. "lyric": the words come in one after another as they are read and the word being read glows;
+    // "glow": the whole phrase rises softly into view and each word brightens as it is read. The old phrase drifts up and fades before the new one settles.
+    const ph = L.phrases, pst = ph.map(p => tokT(p.toks[0]) - 0.6); let pi = 0; for (let i = 0; i < ph.length; i++) if (t >= pst[i]) pi = i;
+    const nextT = k => k + 1 < L.toks.length ? tokT(k + 1) : lastEnd, glow = anim === 'glow', EXIT = 0.6;
     ctx.textAlign = 'center';
-    // the old phrase leaves quickly (fade, small lift); the new phrase comes in whole and centred, words a moment apart; the word being read glows gold
-    for (const j of [pi - 1, pi]) { if (j < 0) continue; const p = ph[j], exiting = j < pi, ex = exiting ? clamp((t - pst[pi]) / 0.28) : 0; if (ex >= 1) continue;
-      let n = 0;
+    for (const j of [pi - 1, pi]) { if (j < 0) continue; const p = ph[j], exiting = j < pi, ex = exiting ? easeInOut(clamp((t - pst[pi]) / EXIT)) : 0; if (ex >= 1) continue;
+      const pin = glow ? easeOut(clamp((t - pst[j] - EXIT * 0.55) / 1.1)) : 1; let n = 0;
       for (const ln of p.lines) ln.ks.forEach((k, m) => {
-        const a = exiting ? 1 : clamp((t - pst[j] - 0.2 - 0.06 * n++) / 0.42); if (a <= 0) return;
-        const wt = tokT(k), ea = easeOut(a), sc = exiting ? 1 - 0.04 * ex : 0.82 + 0.18 * easeOutBack(a), nt = nextT(k);
-        const hlA = exiting ? 0 : t < wt - 0.06 ? 0 : t < nt ? 1 : clamp(1 - (t - nt) / 0.3), done = !exiting && t >= wt - 0.06;
-        const cx = ln.xs[m] + ln.wd[m] / 2, cy = ln.y + (1 - ea) * L.fs * 0.4 - ex * L.fs * 0.3;
-        ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.globalAlpha = ea * (1 - ex) * inA;
-        sh(true, 18); ctx.fillStyle = P.ink; if (!(exiting || done)) ctx.globalAlpha *= 0.74; word(L.toks[k].w, 0, 0); ctx.globalAlpha = ea * (1 - ex) * inA;
-        if (hlA > 0.01) { ctx.globalAlpha = ea * hlA * inA; ctx.shadowColor = light ? 'rgba(255,255,255,.9)' : 'rgba(248,200,100,.75)'; ctx.shadowBlur = 26 * u; ctx.shadowOffsetY = 0; ctx.fillStyle = P.gold; ctx.fillText(L.toks[k].w, 0, 0); }
+        const a = exiting ? 1 : glow ? pin : clamp((t - pst[j] - EXIT * 0.55 - 0.11 * n++) / 0.75); if (a <= 0) return;
+        const wt = tokT(k), ea = easeOut(a), nt = nextT(k), sc = exiting ? 1 - 0.03 * ex : glow ? 0.96 + 0.04 * ea : 0.9 + 0.1 * easeOutBack(a);
+        const rd = exiting ? 1 : clamp((t - wt + 0.1) / 0.45), hlA = exiting ? 0 : t < wt - 0.1 ? 0 : t < nt ? clamp((t - wt + 0.1) / 0.3) : clamp(1 - (t - nt) / 0.6);
+        const cx = ln.xs[m] + ln.wd[m] / 2, cy = ln.y + (1 - ea) * L.fs * (glow ? 0.25 : 0.35) - ex * L.fs * 0.45;
+        const A0 = ea * (1 - ex) * inA; ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc);
+        sh(true, 18); ctx.fillStyle = P.ink; ctx.globalAlpha = A0 * (0.62 + 0.38 * rd); word(L.toks[k].w, 0, 0);
+        if (hlA > 0.01) { ctx.globalAlpha = A0 * hlA * (glow ? 0.75 : 1); ctx.shadowColor = light ? 'rgba(255,255,255,.9)' : 'rgba(248,200,100,.7)'; ctx.shadowBlur = 26 * u; ctx.shadowOffsetY = 0; ctx.fillStyle = P.gold; ctx.fillText(L.toks[k].w, 0, 0); }
         ctx.restore(); }); }
     // a thin gold line under the phrase grows with the reading
     const cp = ph[pi], last = cp.lines[cp.lines.length - 1], pr = clamp((t - tokT(cp.toks[0])) / Math.max(0.3, nextT(cp.toks[cp.toks.length - 1]) - tokT(cp.toks[0])));
-    if (t >= pst[pi]) { const hw = 110 * u * easeOut(pr), y = last.y + L.lh * 0.62; ctx.globalAlpha = 0.85 * inA; ctx.strokeStyle = P.gold; ctx.lineWidth = 2.4 * u; ctx.lineCap = 'round';
+    if (t >= pst[pi] + EXIT * 0.55) { const hw = 110 * u * easeInOut(pr), y = last.y + L.lh * 0.62; ctx.globalAlpha = 0.8 * inA * clamp((t - pst[pi] - EXIT * 0.55) / 0.6); ctx.strokeStyle = P.gold; ctx.lineWidth = 2.4 * u; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(G.cx - hw, y); ctx.lineTo(G.cx + hw, y); ctx.stroke(); }
     ctx.textAlign = 'left';
   } else if (mode === 'rise') {
     if (L.arLines.length) { const a = (all ? 1 : easeOut(clamp((ti - 0.8) / 1))) * inA; ctx.save(); ctx.globalAlpha = a; sh(true); ctx.fillStyle = P.gold; ctx.textAlign = 'center'; ctx.direction = 'rtl'; ctx.font = `${40 * u}px "Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif`;
       L.arLines.forEach((ln, i) => ctx.fillText(ln, G.cx, G.boxTop + 40 * u * 1.75 * (i + 0.5))); ctx.restore(); ctx.font = cardFont(L.fs); ctx.textAlign = 'left'; }
     const pageStart = L.pages.map(pg => tokT(pg[0][0])); let pi = 0;
-    if (all) pi = L.pages.length - 1; else for (let i = 0; i < L.pages.length; i++) if (t >= pageStart[i] - 0.15) pi = i;
-    const nextSt = pi + 1 < L.pages.length ? pageStart[pi + 1] - 0.15 : 1e9, pgA = all ? 1 : clamp((nextSt - t) / 0.45);
+    if (all) pi = L.pages.length - 1; else for (let i = 0; i < L.pages.length; i++) if (t >= pageStart[i] - 0.3) pi = i;
+    const nextSt = pi + 1 < L.pages.length ? pageStart[pi + 1] - 0.3 : 1e9, pgA = all ? 1 : clamp((nextSt - t) / 0.6), pgIn = all ? 1 : easeOut(clamp((t - pageStart[pi] + 0.9) / 0.8));
+    const nextT = k => k + 1 < L.toks.length ? tokT(k + 1) : lastEnd;
     ctx.fillStyle = P.ink;
-    for (const ln of L.pages[pi]) ln.forEach((k, j) => { const a = all ? 1 : clamp((t - tokT(k)) / 0.5); if (a <= 0) return; const e = easeOut(a);
-      ctx.globalAlpha = e * pgA * inA; sh(true); word(L.toks[k].w, ln.xs[j], ln.y + (1 - e) * L.fs * 0.32); });
+    if (anim === 'karaoke') {
+      // the whole page is shown softly; words light up as they are read, the word being read glows gold
+      for (const ln of L.pages[pi]) ln.forEach((k, j) => { const wt = tokT(k), nt = nextT(k), rd = all ? 1 : clamp((t - wt + 0.08) / 0.4), hl = all ? 0 : t < wt - 0.08 ? 0 : t < nt ? clamp((t - wt + 0.08) / 0.25) : clamp(1 - (t - nt) / 0.5);
+        ctx.globalAlpha = pgIn * pgA * inA * (0.5 + 0.5 * rd); sh(true); ctx.fillStyle = rd >= 1 ? P.ink : P.dim; word(L.toks[k].w, ln.xs[j], ln.y);
+        if (rd > 0 && rd < 1) { ctx.globalAlpha = pgIn * pgA * inA * rd; ctx.fillStyle = P.ink; ctx.fillText(L.toks[k].w, ln.xs[j], ln.y); }
+        if (hl > 0.01) { ctx.save(); ctx.globalAlpha = pgIn * pgA * inA * hl; ctx.shadowColor = light ? 'rgba(255,255,255,.9)' : 'rgba(248,200,100,.65)'; ctx.shadowBlur = 22 * u; ctx.shadowOffsetY = 0; ctx.fillStyle = P.gold; ctx.fillText(L.toks[k].w, ln.xs[j], ln.y); ctx.restore(); } });
+    } else if (anim === 'fade') {
+      // each line rises gently into view as its reading begins
+      for (const ln of L.pages[pi]) { const a = all ? 1 : clamp((t - tokT(ln[0]) + 0.35) / 1.0); if (a <= 0) continue; const e = easeOut(a);
+        ln.forEach((k, j) => { ctx.globalAlpha = e * pgA * inA; sh(true); word(L.toks[k].w, ln.xs[j], ln.y + (1 - e) * L.fs * 0.3); }); }
+    } else if (anim === 'type') {
+      // typewriter: letters appear one after another as the word is read, with a soft gold cursor
+      let cur = null;
+      for (const ln of L.pages[pi]) ln.forEach((k, j) => { const wt = tokT(k), nt = nextT(k), q = all ? 1 : clamp((t - wt) / Math.max(0.12, Math.min(nt - wt, 0.9))); if (q <= 0) return;
+        const gs = graphemes(L.toks[k].w), m = Math.max(1, Math.ceil(q * gs.length)), txt = q >= 1 ? L.toks[k].w : gs.slice(0, m).join('');
+        ctx.globalAlpha = pgA * inA; sh(true); word(txt, ln.xs[j], ln.y); cur = { x: ln.xs[j] + ctx.measureText(txt).width + 6 * u, y: ln.y }; });
+      if (cur && !all) { sh(false); ctx.globalAlpha = pgA * inA * (0.55 + 0.45 * Math.cos(t * 5.5)); ctx.fillStyle = P.gold; ctx.fillRect(cur.x, cur.y - L.fs * 0.42, 3.2 * u, L.fs * 0.84); ctx.fillStyle = P.ink; }
+    } else {
+      for (const ln of L.pages[pi]) ln.forEach((k, j) => { const a = all ? 1 : clamp((t - tokT(k) + 0.1) / 0.7); if (a <= 0) return; const e = easeOut(a);
+        ctx.globalAlpha = e * pgA * inA; sh(true); word(L.toks[k].w, ln.xs[j], ln.y + (1 - e) * L.fs * 0.3); });
+    }
   } else {
-    // continuous roll: the line being read sits on the reading line; read text drifts up and fades out at the top
+    // continuous roll: the line being read sits on the reading line; read text drifts up and fades out at the top.
+    // "spot": the same roll, but only the line being read is bright and a little bigger; the others stay soft
     const lines = L.lines, n = lines.length, lt = lines.map(ln => tokT(ln[0])), avg = n > 1 ? Math.max(0.8, (lt[n - 1] - lt[0]) / (n - 1)) : 2.5;
     let f; if (t < lt[0]) f = (t - lt[0]) / avg; else if (t >= lt[n - 1]) f = (n - 1) + (t - lt[n - 1]) / Math.max(avg, (lastEnd - lt[n - 1]) || avg);
     else { let i = 0; while (i < n - 2 && t >= lt[i + 1]) i++; f = i + (t - lt[i]) / Math.max(0.05, lt[i + 1] - lt[i]); }
-    const yR = G.boxTop + (G.boxBot - G.boxTop) * 0.42, fade = 130 * u;
+    const spot = anim === 'spot', yR = G.boxTop + (G.boxBot - G.boxTop) * 0.42, fade = 130 * u;
     lines.forEach((ln, i) => { const y = yR + (i - f) * L.lh; if (y < G.boxTop - L.lh || y > G.boxBot + L.lh) return;
-      const ea = clamp((y - G.boxTop) / fade) * clamp((G.boxBot - y) / fade) * inA; if (ea <= 0) return;
-      ln.forEach((k, j) => { const a = clamp((t - tokT(k) + 0.05) / 0.35); sh(true, 14);
-        ctx.globalAlpha = ea; ctx.fillStyle = a >= 1 ? P.ink : P.dim; word(L.toks[k].w, ln.xs[j], y);
-        if (a > 0 && a < 1) { ctx.globalAlpha = ea * a; ctx.fillStyle = P.ink; ctx.fillText(L.toks[k].w, ln.xs[j], y); } }); });
+      let ea = clamp((y - G.boxTop) / fade) * clamp((G.boxBot - y) / fade) * inA; if (ea <= 0) return;
+      const near = spot ? clamp(1 - Math.abs(i - f)) : 0, sc = spot ? 1 + 0.07 * easeInOut(near) : 1; if (spot) ea *= 0.32 + 0.68 * easeInOut(near);
+      ctx.save(); if (sc !== 1) { ctx.translate(G.cx, y); ctx.scale(sc, sc); ctx.translate(-G.cx, -y); }
+      ln.forEach((k, j) => { const a = clamp((t - tokT(k) + 0.1) / 0.5); sh(true, 14);
+        ctx.globalAlpha = ea; ctx.fillStyle = a >= 1 || spot ? P.ink : P.dim; word(L.toks[k].w, ln.xs[j], y);
+        if (!spot && a > 0 && a < 1) { ctx.globalAlpha = ea * a; ctx.fillStyle = P.ink; ctx.fillText(L.toks[k].w, ln.xs[j], y); } });
+      ctx.restore(); });
   }
   sh(false); ctx.textAlign = 'center';
   if (c.showRef) { const rs = c.refSpan ? c.refSpan.st : lastEnd + 0.2, a = (all ? 1 : easeOut(clamp((t - rs) / 0.7))) * outA;
@@ -3760,6 +3897,15 @@ $('ctSpeed').addEventListener('input', () => { $('ctSpeedV').textContent = (+$('
 $('ctKey').addEventListener('change', () => { if ($('ctKey').value.trim()) ctLoadVoices(); });
 $('ctLoadVoices').onclick = ctLoadVoices; $('ctTest').onclick = ctTest; $('btnSettings').onclick = openSettings;
 /* make the whole voice track: one request per ayah (+ reference), placed back to back */
+/* the breaths inside one spoken ayah (quiet stretches of at least ~0.17 s), so the text can follow the voice part by part */
+function voicePauses(d, sr, t0) {
+  const win = Math.max(1, Math.round(sr * 0.01)), n = Math.floor(d.length / win), rms = new Float32Array(n); let pk = 0;
+  for (let i = 0; i < n; i++) { let q = 0; for (let j = i * win, e = j + win; j < e; j++) q += d[j] * d[j]; rms[i] = Math.sqrt(q / win); if (rms[i] > pk) pk = rms[i]; }
+  const thr = Math.max(0.004, pk * 0.07), out = []; let run = -1;
+  for (let i = 0; i <= n; i++) { const quiet = i < n && rms[i] < thr;
+    if (quiet && run < 0) run = i; else if (!quiet && run >= 0) { if ((i - run) * 0.01 >= 0.17 && run > 5 && i < n - 5) out.push([+(t0 + run * 0.01 + 0.02).toFixed(3), +(t0 + i * 0.01 - 0.02).toFixed(3)]); run = -1; } }
+  return out;
+}
 async function cardMakeVoice(c) {
   const cfg = ctCfg(); if (!cfg.key || !cfg.voice) { openSettings(); throw new Error('সেটিংসে API key আর ভয়েস দিন'); }
   // what is read: the occasion, the ayahs, the reference (right after the ayahs), the lessons; each part is announced once
@@ -3776,7 +3922,7 @@ async function cardMakeVoice(c) {
   const trim = b => { const d = b.getChannelData(0); let s0 = 0, s1 = d.length - 1; while (s0 < s1 && Math.abs(d[s0]) < 0.004) s0++; while (s1 > s0 && Math.abs(d[s1]) < 0.004) s1--; return d.subarray(Math.max(0, s0 - sr * 0.03 | 0), Math.min(d.length, s1 + sr * 0.12 | 0)); };
   const pcs = bufs.map(trim), total = pcs.reduce((a, p) => a + p.length + gap, 0), pcm = new Float32Array(total);
   const T0 = cardT0(c); let pos = 0; c.spans = []; c.refSpan = null;
-  pcs.forEach((p, i) => { pcm.set(p, pos); const sp = { st: T0 + pos / sr, en: T0 + (pos + p.length) / sr }; if (idx[i] >= 0) c.spans.push(sp); else c.refSpan = sp; pos += p.length + gap; });
+  pcs.forEach((p, i) => { pcm.set(p, pos); const sp = { st: T0 + pos / sr, en: T0 + (pos + p.length) / sr, pauses: voicePauses(p, sr, T0 + pos / sr) }; if (idx[i] >= 0) c.spans.push(sp); else c.refSpan = sp; pos += p.length + gap; });
   if (!c.refSpan && c.showRef) { const e = c.spans[Math.max(0, lA)].en; c.refSpan = { st: e + 0.3, en: e + 1.2 }; }
   cardFinish(c, T0 + pos / sr);
   const blob = wavBlob(pcm, sr), a = registerAsset(blob, `ভয়েস · ${cardRefText(c)}.wav`, 'audio/wav'); a.buffer = await decodeBlob(blob); analyzeBuffer(a);
@@ -3817,7 +3963,7 @@ function cardFromSelection() {
 function cardSyncUI() {
   const c = S.card, has = c.ayahs.length > 0; $('cardEmpty').style.display = has ? 'none' : ''; $('cardBody').style.display = has ? '' : 'none'; if (!has) return;
   $('cardRef').innerHTML = `<b>${esc(cardRefText(c))}</b><span>${esc((c.verses && c.verses[0]) || c.ayahs[0])}</span>`;
-  $('cardTitle').value = c.title; $('cardAnim').value = ['rise', 'lyric'].includes(c.anim) ? c.anim : 'scroll'; $('cardPanel').value = c.panel; $('cardSpeed').value = c.speed; $('cardHold').value = c.hold;
+  $('cardTitle').value = c.title; $('cardAnim').value = CARD_ANIMS[c.anim] ? c.anim : 'scroll'; $('cardPanel').value = c.panel; $('cardSpeed').value = c.speed; $('cardHold').value = c.hold;
   $('cardLogo').checked = c.logo; $('cardShowRef').checked = c.showRef; $('cardArabic').checked = c.showArabic; $('cardFooter').value = c.footer;
   $('cardVoice').checked = c.voice; $('ctReadRef').checked = c.readRef; $('readRefRow').style.display = c.voice ? '' : 'none';
   cardVals(); $('cardOff').textContent = c.on ? 'কার্ড সরাও' : 'কার্ড দেখাও';
@@ -3871,8 +4017,9 @@ async function loadUserBgs() { try { const all = await libOp('readonly', st => s
 async function addUserBgs(files) {
   let n = 0;
   for (let f of files) { if (!f || !(/^(image|video)\//.test(f.type) || isVideoFile(f))) continue;
-    if (isVideoFile(f)) { try { f = await prepClip(f); } catch (e) { console.warn(e); } }
-    const rec = { id: 'ubg-' + uid(), name: (f.name || 'Background').replace(/\.[^.]+$/, ''), type: f.type || 'video/mp4', blob: f, thumb: await makeThumb(f), added: Date.now() };
+    let baked = false;
+    if (isVideoFile(f)) { const r = await cutAndBake(f); if (r === null) continue; if (r) { f = r; baked = true; } else { try { f = await prepClip(f); } catch (e) { console.warn(e); } } }
+    const rec = { id: 'ubg-' + uid(), name: (f.name || 'Background').replace(/\.[^.]+$/, ''), type: f.type || 'video/mp4', blob: f, thumb: await makeThumb(f), added: Date.now(), baked };
     try { await libOp('readwrite', st => st.put(rec)); BGLIB.user.unshift(rec); n++; } catch (e) { console.warn(e); toast('Could not save ' + (f.name || 'this file') + ' (storage full?)'); } }
   if (n) { renderBgGrid(); toast(`${bnNum(n)}টি ব্যাকগ্রাউন্ড যোগ হয়েছে`); }
   return BGLIB.user.slice(0, n);
@@ -3890,9 +4037,9 @@ async function useBg(b, el) {
     const vid = isVideoFile({ type }), ext = vid ? 'mp4' : ((type.split('/')[1] || 'jpg').replace('jpeg', 'jpg'));
     // always fill the frame (crop to the chosen shape); built-in clips play as they are, the user's own clips play in slow motion with a soft loop
     S.fit = 'cover'; S.zoom = 1; S.panX = 0; S.panY = 0;
-    V.preset = vid ? (b.builtin ? { mode: 'cut', speed: 1 } : { mode: 'smart', speed: 0.6, xfade: 1, maxLen: 20 }) : null;
+    V.preset = vid ? (b.builtin || b.baked ? { mode: 'cut', speed: 1 } : { mode: 'smart', speed: 0.6, xfade: 1, maxLen: 20 }) : null;
     if (!vid && S.motion.cam === 'none') { S.motion.cam = 'push'; S.motion.speed = 0.6; }   // a still photo drifts in slowly
-    if (vid && b.builtin) S.motion.cam = 'none';
+    if (vid && (b.builtin || b.baked)) S.motion.cam = 'none';
     await loadVisual(new File([blob], b.name + '.' + ext, { type }));
     V.preset = null; BGLIB.cur = b.id; try { localStorage.setItem('tfcm_bg_cur', b.id); } catch (e) {}
     syncAll(); renderMotionCards(); buildBg(); renderBgGrid(); if (window.ezRenderBgs) ezRenderBgs();
@@ -4063,7 +4210,7 @@ function ezRenderBgs() {
 }
 $('ezBgInput').addEventListener('change', async e => {
   const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
-  toast('ভিডিও প্রস্তুত হচ্ছে…', 4000);
+  if (!files.some(isVideoFile)) toast('ছবি যোগ হচ্ছে…', 2000);
   const recs = await addUserBgs(files); if (!recs || !recs.length) return;
   pause(); await useBg(recs[0]); if (S.vis) { setTime(0); play(); }
 });
@@ -4199,9 +4346,8 @@ async function ezAiSearch(q, btn) {
 /* ---- step 3: style, lessons, occasion, thumbnail ---- */
 function ezStyleUI() {
   const c = S.card;
-  document.querySelectorAll('#ezAnim button').forEach(x => x.classList.toggle('on', x.dataset.v === (['rise', 'lyric'].includes(c.anim) ? c.anim : 'scroll')));
-  document.querySelectorAll('#ezFonts button').forEach(x => x.classList.toggle('on', x.dataset.f === reelFont(c.font)[0]));
-  document.querySelectorAll('#ezColors button').forEach(x => x.classList.toggle('on', x.dataset.c === (REEL_COLORS[c.color] ? c.color : 'white')));
+  $('ezAnimSel').value = CARD_ANIMS[c.anim] ? c.anim : 'scroll'; $('ezFontSel').value = reelFont(c.font)[0]; $('ezColorSel').value = REEL_COLORS[c.color] ? c.color : 'white';
+  const mv = S.audio.tracks[1].vol; $('ezMus').value = Math.min(1, mv); $('ezMusV').textContent = bnNum(Math.round(Math.min(1, mv) * 100)) + '%';
   $('ezDark').value = c.panel; $('ezDarkV').textContent = bnNum(Math.round(c.panel * 100)) + '%';
   const has = c.lessons && c.lessons.length; $('ezLesRow').hidden = !has; $('ezLesOn').checked = !!c.useLessons; $('ezLes').hidden = !(has && c.useLessons);
   if (document.activeElement !== $('ezLes')) $('ezLes').value = (c.lessons || []).join('\n');
@@ -4212,14 +4358,16 @@ function ezStyleUI() {
   $('ezCta').checked = c.cta !== false;
 }
 (function ezStyleInit() {
-  const F = $('ezFonts'); for (const [f, w, lab] of REEL_FONTS) { const b = document.createElement('button'); b.type = 'button'; b.dataset.f = f;
-    b.innerHTML = `<b style="font-family:${fontStack(f).replace(/"/g, "'")};font-weight:${w}">আল্লাহ</b><small>${lab}</small>`;
-    b.onclick = () => { S.card.font = f; S.card.fontPicked = true; CARD.key = ''; ezStyleUI(); saveSoon(); if (!S.playing) { setTime(Math.min(S.t, S.len)); play(); } }; F.appendChild(b); }
-  const C = $('ezColors'); for (const [k, [ink, hl2, lab]] of Object.entries(REEL_COLORS)) { const b = document.createElement('button'); b.type = 'button'; b.dataset.c = k; b.title = lab;
-    b.style.background = ink; b.innerHTML = `<i style="background:${hl2}"></i>`; b.onclick = () => { S.card.color = k; ezStyleUI(); saveSoon(); }; C.appendChild(b); }
+  const A = $('ezAnimSel'); A.innerHTML = Object.entries(CARD_ANIMS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
+  A.onchange = () => { const c = S.card, v = A.value; c.anim = v; $('cardAnim').value = v;
+    if (!c.fontPicked) c.font = (v === 'lyric' || v === 'glow') ? 'Galada' : 'Hind Siliguri'; CARD.key = ''; ezStyleUI(); saveSoon(); setTime(0); play(); };
+  const F = $('ezFontSel'); F.innerHTML = REEL_FONTS.map(([f, w, lab]) => `<option value="${f}" style="font-family:${fontStack(f).replace(/"/g, "'")}">${lab}</option>`).join('');
+  F.onchange = () => { S.card.font = F.value; S.card.fontPicked = true; CARD.key = ''; ezStyleUI(); saveSoon(); if (!S.playing) { setTime(Math.min(S.t, S.len)); play(); } };
+  const C = $('ezColorSel'); C.innerHTML = Object.entries(REEL_COLORS).map(([k, v]) => `<option value="${k}">${v[2]}</option>`).join('');
+  C.onchange = () => { S.card.color = C.value; ezStyleUI(); saveSoon(); };
+  $('ezMus').addEventListener('input', () => { const v = +$('ezMus').value; S.audio.tracks[1].vol = v; S.audio.tracks[1].mute = false; liveMix(); $('ezMusV').textContent = bnNum(Math.round(v * 100)) + '%'; saveSoon(); });
+  $('ezMus').addEventListener('change', () => { try { syncAll(); } catch (e) {} });
 })();
-document.querySelectorAll('#ezAnim button').forEach(b => b.onclick = () => { const c = S.card; c.anim = b.dataset.v; $('cardAnim').value = b.dataset.v;
-  if (!c.fontPicked) c.font = b.dataset.v === 'lyric' ? 'Galada' : 'Hind Siliguri'; CARD.key = ''; ezStyleUI(); saveSoon(); setTime(0); play(); });
 $('ezDark').addEventListener('input', () => { const v = +$('ezDark').value; S.card.panel = v; $('cardPanel').value = v; S.fx.vignette = +(0.5 * v).toFixed(2); $('ezDarkV').textContent = bnNum(Math.round(v * 100)) + '%'; saveSoon(); });
 $('ezDark').addEventListener('change', syncAll);
 $('ezCta').addEventListener('change', () => { S.card.cta = $('ezCta').checked; ezRebuild(); });
@@ -4230,8 +4378,7 @@ $('ezNuz').addEventListener('change', async () => { const c = S.card; c.useNuzul
   if (c.useNuzul && c.aiKey !== `${c.s}:${c.a}-${c.b}`) await ezAi(true); else { $('ezAiNote').textContent = c.useNuzul && !c.nuzul ? 'এই আয়াতের নির্দিষ্ট কোনো শানে নুযূল প্রসিদ্ধ নয়' : ''; await ezRebuild(); } });
 $('ezNuzTx').addEventListener('change', () => { S.card.nuzul = $('ezNuzTx').value.trim(); ezRebuild(); });
 $('ezHook').addEventListener('input', () => { S.card.hook = $('ezHook').value; saveSoon(); if (!S.playing) setTime(0); });
-$('ezThumbSee').onclick = () => { pause(); setTime(0); $('ezBody').scrollTop = 0; };
-$('ezThumbSave').onclick = $('ezThumb2').onclick = () => saveThumb();
+$('ezThumb2').onclick = () => saveThumb();
 /* the thumbnail: the cover drawn on the first frame, 1080×1920 */
 async function saveThumb() {
   const c = S.card; if (!c.verses || !c.verses.length || S.exporting) return toast('আগে আয়াত বাছাই করুন');
@@ -4364,7 +4511,7 @@ function ezSetMode(on) {
 $('btnEasyD').onclick = () => ezSetMode(!EZ.on);
 function ezInit() { ezSetMode(EZ.on); }
 
-const APP_VER = '22';
+const APP_VER = '23';
 (function showVersion() { let t = 'ওয়েব ভার্সন ' + APP_VER;
   try { if (window.TFAndroid && TFAndroid.appVersion) t = 'অ্যাপ ভার্সন ' + TFAndroid.appVersion() + ' · ওয়েব ' + APP_VER; } catch (e) {}
   $('appVer').textContent = $('appVer2').textContent = t; })();
