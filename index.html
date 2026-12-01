@@ -270,6 +270,7 @@ ol.steps li{margin:3px 0}
 /* ---------- modal & toast ---------- */
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(5,6,9,.78);backdrop-filter:blur(6px)}
 .modal.show{display:flex}
+#btnNew{color:var(--text);border-color:var(--line)}.nw-box{max-width:360px}.nw-box h2{margin:0 0 8px;font-size:18px}.nw-box p{margin:0 0 16px;color:var(--muted);line-height:1.6;font-size:14px}.nw-btns{display:flex;gap:10px;justify-content:flex-end}.nw-btns .btn{min-height:42px;padding:0 18px}
 .mbox{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:26px 28px;width:min(720px,94vw);box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .mbox h1{margin:0 0 4px;font-size:20px}
 .mbox p{margin:0 0 18px;color:var(--muted)}
@@ -560,6 +561,7 @@ body.easy.ez-paused .ez-play{display:flex}
     <button class="btn sm dsk install-top" id="btnInstall" hidden title="Install as an app"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg>Install app</button>
     <button class="btn sm ghost dsk" id="btnOpenProj" title="Open a saved project (.json)"><svg class="i" viewBox="0 0 24 24"><path d="M6 14l1.5-2.9A2 2 0 0 1 9.2 10H20a2 2 0 0 1 1.9 2.5l-1.5 6A2 2 0 0 1 18.4 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.7.9l.8 1.2a2 2 0 0 0 1.7.9H18a2 2 0 0 1 2 2v2"/></svg>Open</button>
     <button class="btn sm ghost dsk" id="btnSaveProj" title="Save project as .json"><svg class="i" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save</button>
+    <button class="btn sm ghost" id="btnNew" title="নতুন করে শুরু"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>নতুন</span></button>
     <button class="btn sm ghost dsk" id="btnSettings" title="সেটিংস"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>সেটিংস</button>
     <button class="btn sm ghost dsk" id="btnEasyD" title="সহজ পাতা / পুরো এডিটর">এডিটর</button>
     <button class="btn sm ghost danger dsk" id="btnReset" title="Clear everything and start over"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
@@ -1017,6 +1019,11 @@ body.easy.ez-paused .ez-play{display:flex}
     <button class="btn sm ez-wide" id="stUpdate" hidden>নতুন আপডেট আছে কিনা দেখুন</button>
   </div>
   <div class="st-foot"><button class="btn" id="setClose">বাতিল</button><button class="btn primary" id="setSave">সংরক্ষণ করুন</button></div>
+</div></div>
+<div class="modal" id="newModal"><div class="mbox lib-bn nw-box">
+  <h2>নতুন করে শুরু করবেন?</h2>
+  <p>আগের ভিডিওর কাজ (পটভূমি, আয়াত, লেখা, ভয়েস) মুছে যাবে। API key, সেটিংস, লোগো, নিজের আপলোড করা ব্যাকগ্রাউন্ড আর গান থেকে যাবে।</p>
+  <div class="nw-btns"><button class="btn" id="newNo">না</button><button class="btn primary" id="newYes">হ্যাঁ, নতুন শুরু</button></div>
 </div></div>
 <div class="modal" id="startModal">
   <div class="mbox">
@@ -3069,7 +3076,7 @@ function projectState() {
     assets: [...ASSETS.values()].filter(a => assetInUse(a.id)).map(a => ({ id: a.id, name: a.name, type: a.type })) };
 }
 let saveT = 0, pendingTrim = null;
-function saveSoon() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem('tfcmm_v1', JSON.stringify(projectState())); } catch (e) { console.warn('autosave', e); } }, 400); }
+function saveSoon() { if (window.__tfNew) return; clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem('tfcmm_v1', JSON.stringify(projectState())); } catch (e) { console.warn('autosave', e); } }, 400); }
 $('lyrics').addEventListener('input', saveSoon);
 function applyProject(d) {
   if (!d || typeof d !== 'object') throw new Error('Not a CineMotion project');
@@ -3170,6 +3177,18 @@ $('btnReset').onclick = async () => {
   if (!confirm('Reset the whole project?\n\nThis removes the image/video, all audio clips, captions, motion and settings, and clears saved data in this browser (including a remembered API key). Save a project file first if you want to keep it.')) return;
   pause(); stopAudio();
   try { Object.keys(localStorage).filter(k => k.startsWith('tfcmm')).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  try { if (DB.db) DB.db.close(); } catch (e) {}
+  await new Promise(res => { try { const r = indexedDB.deleteDatabase('tfcm_mobile'); r.onsuccess = r.onerror = r.onblocked = () => res(); setTimeout(res, 1500); } catch (e) { res(); } });
+  location.reload();
+};
+/* "নতুন": wipe only the current video's work (project autosave + its media); keys, settings, brand, own backgrounds/music and the ayah sequence stay */
+$('btnNew').onclick = () => $('newModal').classList.add('show');
+$('newNo').onclick = () => $('newModal').classList.remove('show');
+$('newModal').addEventListener('click', e => { if (e.target.id === 'newModal') $('newModal').classList.remove('show'); });
+$('newYes').onclick = async () => {
+  $('newYes').disabled = true; clearTimeout(saveT); window.__tfNew = true;
+  try { pause(); stopAudio(); } catch (e) {}
+  try { localStorage.removeItem('tfcmm_v1'); } catch (e) {}
   try { if (DB.db) DB.db.close(); } catch (e) {}
   await new Promise(res => { try { const r = indexedDB.deleteDatabase('tfcm_mobile'); r.onsuccess = r.onerror = r.onblocked = () => res(); setTimeout(res, 1500); } catch (e) { res(); } });
   location.reload();
@@ -4323,7 +4342,7 @@ function ezSetMode(on) {
 $('btnEasyD').onclick = () => ezSetMode(!EZ.on);
 function ezInit() { ezSetMode(EZ.on); }
 
-const APP_VER = '19';
+const APP_VER = '20';
 (function showVersion() { let t = 'ওয়েব ভার্সন ' + APP_VER;
   try { if (window.TFAndroid && TFAndroid.appVersion) t = 'অ্যাপ ভার্সন ' + TFAndroid.appVersion() + ' · ওয়েব ' + APP_VER; } catch (e) {}
   $('appVer').textContent = $('appVer2').textContent = t; })();
