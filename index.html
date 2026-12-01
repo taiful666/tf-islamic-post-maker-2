@@ -270,7 +270,7 @@ ol.steps li{margin:3px 0}
 /* ---------- modal & toast ---------- */
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(5,6,9,.78);backdrop-filter:blur(6px)}
 .modal.show{display:flex}
-#btnNew{color:var(--text);border-color:var(--line)}.nw-box{max-width:360px}.nw-box h2{margin:0 0 8px;font-size:18px}.nw-box p{margin:0 0 16px;color:var(--muted);line-height:1.6;font-size:14px}.nw-btns{display:flex;gap:10px;justify-content:flex-end}.nw-btns .btn{min-height:42px;padding:0 18px}
+#btnNew{color:var(--text);border-color:var(--line);height:30px;min-height:0;padding:0 10px;font-size:12px;gap:4px}#btnNew .i{width:14px;height:14px}
 .mbox{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:26px 28px;width:min(720px,94vw);box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .mbox h1{margin:0 0 4px;font-size:20px}
 .mbox p{margin:0 0 18px;color:var(--muted)}
@@ -1019,11 +1019,6 @@ body.easy.ez-paused .ez-play{display:flex}
     <button class="btn sm ez-wide" id="stUpdate" hidden>নতুন আপডেট আছে কিনা দেখুন</button>
   </div>
   <div class="st-foot"><button class="btn" id="setClose">বাতিল</button><button class="btn primary" id="setSave">সংরক্ষণ করুন</button></div>
-</div></div>
-<div class="modal" id="newModal"><div class="mbox lib-bn nw-box">
-  <h2>নতুন করে শুরু করবেন?</h2>
-  <p>আগের ভিডিওর কাজ (পটভূমি, আয়াত, লেখা, ভয়েস) মুছে যাবে। API key, সেটিংস, লোগো, নিজের আপলোড করা ব্যাকগ্রাউন্ড আর গান থেকে যাবে।</p>
-  <div class="nw-btns"><button class="btn" id="newNo">না</button><button class="btn primary" id="newYes">হ্যাঁ, নতুন শুরু</button></div>
 </div></div>
 <div class="modal" id="startModal">
   <div class="mbox">
@@ -3182,11 +3177,9 @@ $('btnReset').onclick = async () => {
   location.reload();
 };
 /* "নতুন": wipe only the current video's work (project autosave + its media); keys, settings, brand, own backgrounds/music and the ayah sequence stay */
-$('btnNew').onclick = () => $('newModal').classList.add('show');
-$('newNo').onclick = () => $('newModal').classList.remove('show');
-$('newModal').addEventListener('click', e => { if (e.target.id === 'newModal') $('newModal').classList.remove('show'); });
-$('newYes').onclick = async () => {
-  $('newYes').disabled = true; clearTimeout(saveT); window.__tfNew = true;
+$('btnNew').onclick = async () => {
+  if (window.__tfNew) return;
+  clearTimeout(saveT); window.__tfNew = true;
   try { pause(); stopAudio(); } catch (e) {}
   try { localStorage.removeItem('tfcmm_v1'); } catch (e) {}
   try { if (DB.db) DB.db.close(); } catch (e) {}
