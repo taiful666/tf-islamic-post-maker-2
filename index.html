@@ -420,7 +420,18 @@ body.easy .brand .bname{display:inline}
 .ez-chips button{height:36px;border-radius:18px;border:1.5px solid var(--line2);background:var(--field);color:#c3c6d0;font:600 12.5px "Hind Siliguri","Noto Sans Bengali",sans-serif;cursor:pointer;padding:0 4px}
 .ez-chips button.on{border-color:var(--accent);background:rgba(139,92,246,.18);color:#fff}
 .ez-voice{margin:10px 2px 0 !important}
-#ezLesRow[hidden],#ezDone[hidden],.ez-ta[hidden]{display:none !important}
+#ezLesRow[hidden],#ezDone[hidden],.ez-ta[hidden],#ezPre[hidden],#ezRun[hidden]{display:none !important}
+.ez-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ez-opts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:78px;border-radius:14px;border:2px solid var(--line2);background:var(--field);color:#e8eaef;cursor:pointer;padding:8px;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif}
+.ez-opts button b{font-size:15px}
+.ez-opts button small{font-size:11.5px;color:var(--muted);text-align:center}
+.ez-opts button.on{border-color:var(--accent);background:rgba(139,92,246,.18)}
+.ez-tip{display:block;margin-top:10px;font-size:12px;color:#a7f3d0}
+.ez-ok{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);margin:4px 0 2px}
+.ez-ok b{font-size:16px;color:#6ee7b7}
+.ez-ok small{font-size:12px;color:#a7f3d0}
+.ez-plat{grid-template-columns:repeat(3,1fr) !important}
+.ez-big{height:48px !important;font-size:15.5px !important;font-weight:700;margin:2px 0 8px !important}
 .ez-steps{grid-template-columns:repeat(4,1fr) !important}
 .ez-steps button{font-size:12px !important;gap:4px !important;padding:0 2px}
 .ez-h{margin:14px 2px 7px;font:700 12.5px "Hind Siliguri","Noto Sans Bengali",sans-serif;color:#b9bdc9;display:flex;justify-content:space-between;align-items:center}
@@ -456,6 +467,24 @@ body.easy .brand .bname{display:inline}
 .ez-colors button.on{border-color:#fff;box-shadow:0 0 0 3px rgba(139,92,246,.55)}
 .ez-range{width:100%;margin:4px 0 6px}
 #ezResult .btn{display:none !important}
+.st-box{width:min(480px,96vw);padding:16px 16px 0 !important;display:flex;flex-direction:column;max-height:92dvh}
+.st-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.st-head h1{margin:0}
+.st-sec{border:1px solid var(--line);border-radius:12px;padding:10px 12px 8px;margin-bottom:10px;background:var(--panel2)}
+.st-sec .sec-h{margin-bottom:8px}
+.st-brand{display:flex;gap:12px;align-items:center}
+.st-brand img{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#000;flex:none;border:2px solid var(--line2)}
+.st-bcol{flex:1;min-width:0}
+.st-bcol .ez-two{margin:0}
+.st-bcol label.btn{display:inline-flex}
+.st-prov{grid-template-columns:1fr 1fr !important;margin-bottom:8px}
+.st-foot{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 2fr;gap:8px;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:var(--panel);margin-top:auto}
+.st-foot .btn{height:46px;font-size:15px;font-weight:700}
+.mbox.st-box{overflow-y:auto}
+/* keyboard open: the preview gets small so the field and the buttons stay visible */
+body.easy.ez-kb .stage{height:clamp(100px,20dvh,170px) !important}
+body.easy.ez-kb .ez-steps,body.easy.ez-kb .ez-foot{display:none !important}
+body.easy.ez-kb .ez-body{padding-bottom:40px}
 .ez-note{margin:10px 2px 0;font-size:12.5px;color:var(--muted)}
 .ez-prog{padding:8px 2px}
 .ez-prog b{font-size:15px}
@@ -538,6 +567,7 @@ body.easy.ez-paused .ez-play{display:flex}
     <span class="vsep dsk"></span>
     <button class="btn dsk" id="btnPlay"><svg class="i" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>Play</span></button>
     <button class="btn primary" id="btnExportTop"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Export</span></button>
+    <button class="btn iconbtn mob" id="btnSetTop" title="সেটিংস" aria-label="সেটিংস"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="btn iconbtn mob" id="btnMenu" title="More" aria-label="More options"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></svg></button>
   </div>
 </div>
@@ -577,13 +607,14 @@ body.easy.ez-paused .ez-play{display:flex}
           <input type="file" id="ezBgInput" accept="image/*,video/*" hidden>
         </div>
         <div class="ez-pg" id="ez2">
-          <input type="search" id="ezQ" class="ez-in" placeholder="খুঁজুন: ২:২৫৫ · ২:১৫৩-১৫৭ · বা বিষয়" autocomplete="off" enterkeyhint="search">
-          <div class="ez-topics" id="ezTopics"></div>
-          <div class="ez-res" id="ezRes"></div>
           <select id="ezSurah" class="ez-sel"></select>
-          <div class="ez-two"><label class="ez-num"><span>আয়াত</span><input type="number" id="ezA" inputmode="numeric" min="1"></label><label class="ez-num"><span>পর্যন্ত</span><input type="number" id="ezB" inputmode="numeric" min="1"></label></div>
+          <div class="ez-two"><label class="ez-num"><span>আয়াত</span><input type="number" id="ezA" inputmode="numeric" min="1" enterkeyhint="done"></label><label class="ez-num"><span>পর্যন্ত</span><input type="number" id="ezB" inputmode="numeric" min="1" enterkeyhint="done"></label></div>
           <div class="ez-tx" id="ezTx"></div>
           <p class="ez-note" id="ezLen"></p>
+          <div class="ez-h">অথবা খুঁজুন</div>
+          <input type="search" id="ezQ" class="ez-in" placeholder="২:২৫৫ · ২:১৫৩-১৫৭ · বা কোনো শব্দ" autocomplete="off" enterkeyhint="search">
+          <div class="ez-topics" id="ezTopics"></div>
+          <div class="ez-res" id="ezRes"></div>
         </div>
         <div class="ez-pg" id="ez3">
           <div class="ez-h">আয়াতের শিক্ষা</div>
@@ -605,16 +636,23 @@ body.easy.ez-paused .ez-play{display:flex}
           <div class="ez-h">পেছনের অন্ধকার <b id="ezDarkV"></b></div>
           <input type="range" id="ezDark" class="ez-range" min="0" max="1" step="0.05">
           <label class="sw">শেষে লাইক · কমেন্ট · শেয়ার · ফলো কার্ড<input type="checkbox" id="ezCta"></label>
-          <label class="sw">ভয়েস (ভিডিও বানানোর সময় তৈরি হবে)<input type="checkbox" id="ezVoice"></label>
-          <p class="ez-note" id="ezVoiceNote"></p>
         </div>
         <div class="ez-pg" id="ez4">
-          <div class="ez-prog"><b id="ezPT">ভিডিও তৈরি হচ্ছে…</b><div class="prog"><i id="ezBar"></i></div><span id="ezPS"></span></div>
+          <div id="ezPre">
+            <div class="ez-h">ভয়েস নেবেন?</div>
+            <div class="ez-opts" id="ezVoiceOpts"><button type="button" data-v="0"><b>🎵 শুধু মিউজিক</b><small>ভয়েস ছাড়া</small></button><button type="button" data-v="1"><b>🎙 ভয়েস + মিউজিক</b><small id="ezVoiceSub">আয়াত পড়ে শোনাবে</small></button></div>
+            <p class="ez-note" id="ezPreNote"></p>
+          </div>
+          <div class="ez-prog" id="ezRun" hidden><b id="ezPT">ভিডিও তৈরি হচ্ছে…</b><div class="prog"><i id="ezBar"></i></div><span id="ezPS"></span><span class="ez-tip">স্ক্রিন বন্ধ করলেও ভিডিও তৈরি চলতে থাকবে</span></div>
           <div id="ezDone" hidden>
-            <div class="ez-h">পোস্টের ক্যাপশন <small>· নিজে থেকে কপি হয়ে আছে</small></div>
-            <textarea id="ezCap" class="ez-ta" rows="7"></textarea>
-            <div class="ez-two"><button class="btn sm primary" id="ezShare">শেয়ার করুন</button><button class="btn sm" id="ezCopy">ক্যাপশন কপি</button></div>
-            <div class="ez-two"><button class="btn sm" id="ezThumb2">থাম্বনেইল সেভ</button><button class="btn sm" id="ezReplay">▶ আবার দেখুন</button></div>
+            <div class="ez-ok"><b>✓ ভিডিও তৈরি হয়েছে</b><small id="ezSaved"></small></div>
+            <div class="ez-h">কোথায় শেয়ার করবেন?</div>
+            <div class="ez-chips ez-plat" id="ezPlat"><button data-p="fb">Facebook</button><button data-p="yt">YouTube</button><button data-p="other">অন্য অ্যাপ</button></div>
+            <button class="btn primary ez-wide ez-big" id="ezShare">Facebook-এ শেয়ার করুন</button>
+            <div class="ez-two"><button class="btn sm" id="ezCopy">ক্যাপশন কপি</button><button class="btn sm" id="ezThumb2">থাম্বনেইল সেভ</button></div>
+            <div class="ez-h">ক্যাপশন <small>শেয়ার চাপলেই কপি হয়ে যায় · বদলাতে পারেন</small></div>
+            <textarea id="ezCap" class="ez-ta" rows="6"></textarea>
+            <button class="btn sm ez-wide" id="ezReplay">▶ ভিডিওটা আবার দেখুন</button>
           </div>
           <div id="ezResult"></div>
         </div>
@@ -947,19 +985,38 @@ body.easy.ez-paused .ez-play{display:flex}
   </main>
 </div>
 
-<div class="modal" id="setModal"><div class="mbox lib-bn" style="width:min(460px,94vw)">
-  <h1>সেটিংস</h1>
-  <div class="sec-h" style="margin-top:10px"><span class="sec-t">ভয়েস · Cartesia AI</span></div>
-  <div class="field wide"><label>API key</label><input type="password" id="ctKey" placeholder="sk_car_…" autocomplete="off"></div>
-  <div class="field wide"><label>ভয়েস</label><select id="ctVoiceSel"></select></div>
-  <div class="field wide"><label>মডেল</label><select id="ctModel"><option value="sonic-3.6">Sonic 3.6</option><option value="sonic-3.5">Sonic 3.5</option><option value="sonic-3">Sonic 3</option></select></div>
-  <div class="field"><label>পড়ার গতি</label><input type="range" id="ctSpeed" min="0.6" max="1.5" step="0.05"><span class="val" id="ctSpeedV"></span></div>
-  <div class="g2"><button class="btn sm" id="ctLoadVoices">ভয়েস লিস্ট আনো</button><button class="btn sm" id="ctTest">▶ শুনি</button></div>
-  <p class="hint" id="ctStatus" style="min-height:18px"></p>
-  <div class="sec-h" style="margin-top:6px"><span class="sec-t">AI · Gemini (আয়াতের শিক্ষা, শানে নুযূল, খোঁজা)</span></div>
-  <div class="field wide"><label>API key</label><input type="password" id="setGmKey" placeholder="AIza…" autocomplete="off"></div>
-  <p class="hint" id="appVer2" style="margin:4px 0 8px;opacity:.7"></p>
-  <div class="g2"><button class="btn" id="setClose">বাতিল</button><button class="btn primary" id="setSave">সেভ</button></div>
+<div class="modal" id="setModal"><div class="mbox lib-bn st-box">
+  <div class="st-head"><h1>সেটিংস</h1><button class="ic-x" id="setX" aria-label="বন্ধ">✕</button></div>
+  <div class="st-sec">
+    <div class="sec-h"><span class="sec-t">চ্যানেল</span></div>
+    <div class="st-brand"><img id="stLogoImg" alt="লোগো"><div class="st-bcol"><input type="text" id="stName" class="ez-in" placeholder="চ্যানেলের নাম"><div class="ez-two"><label class="btn sm" for="stLogoIn">লোগো বদলাও</label><button class="btn sm" id="stLogoReset">আগের লোগো</button></div></div></div>
+    <input type="file" id="stLogoIn" accept="image/*" hidden>
+  </div>
+  <div class="st-sec">
+    <div class="sec-h"><span class="sec-t">AI · শিক্ষা, শানে নুযূল, খোঁজা</span></div>
+    <div class="ez-chips st-prov" id="stProv"><button data-v="gemini">Gemini</button><button data-v="claude">Claude</button></div>
+    <div id="stGm"><input type="password" id="setGmKey" class="ez-in" placeholder="Gemini API key (AIza…)" autocomplete="off">
+      <input type="text" id="stGmModel" class="ez-in" list="stGmList" placeholder="মডেল খুঁজুন বা লিখুন" autocomplete="off"><datalist id="stGmList"></datalist></div>
+    <div id="stCl"><input type="password" id="stClKey" class="ez-in" placeholder="Claude API key (sk-ant-…)" autocomplete="off">
+      <input type="text" id="stClModel" class="ez-in" list="stClList" placeholder="মডেল খুঁজুন বা লিখুন" autocomplete="off"><datalist id="stClList"></datalist></div>
+    <div class="ez-two"><button class="btn sm" id="stModels">মডেল লিস্ট আনো</button><button class="btn sm" id="stAiTest">key পরীক্ষা</button></div>
+    <p class="hint" id="stAiStatus" style="min-height:18px;margin:2px 0 0"></p>
+  </div>
+  <div class="st-sec">
+    <div class="sec-h"><span class="sec-t">ভয়েস · Cartesia AI</span></div>
+    <input type="password" id="ctKey" class="ez-in" placeholder="Cartesia API key (sk_car_…)" autocomplete="off">
+    <div class="field wide"><label>ভয়েস</label><select id="ctVoiceSel"></select></div>
+    <div class="field wide"><label>মডেল</label><select id="ctModel"><option value="sonic-3.6">Sonic 3.6</option><option value="sonic-3.5">Sonic 3.5</option><option value="sonic-3">Sonic 3</option></select></div>
+    <div class="field"><label>পড়ার গতি</label><input type="range" id="ctSpeed" min="0.6" max="1.5" step="0.05"><span class="val" id="ctSpeedV"></span></div>
+    <div class="ez-two"><button class="btn sm" id="ctLoadVoices">ভয়েস লিস্ট আনো</button><button class="btn sm" id="ctTest">▶ শুনি</button></div>
+    <p class="hint" id="ctStatus" style="min-height:18px;margin:2px 0 0"></p>
+  </div>
+  <div class="st-sec">
+    <div class="sec-h"><span class="sec-t">অ্যাপ</span></div>
+    <p class="hint" id="appVer2" style="margin:0 0 8px"></p>
+    <button class="btn sm ez-wide" id="stUpdate" hidden>নতুন আপডেট আছে কিনা দেখুন</button>
+  </div>
+  <div class="st-foot"><button class="btn" id="setClose">বাতিল</button><button class="btn primary" id="setSave">সংরক্ষণ করুন</button></div>
 </div></div>
 <div class="modal" id="startModal">
   <div class="mbox">
@@ -2677,7 +2734,11 @@ function exportOpts() {
   const loopOnly = $('exLoopOnly').checked;
   return { loopOnly, captions: !loopOnly && $('exCaps').checked, len: loopOnly ? loopDur() : S.len, withAudio: !loopOnly && $('exAudio').checked && hasAudio(), fps: +$('fps').value || 30 };
 }
-function setExProgress(p, text) { const v = (clamp(p) * 100).toFixed(1) + '%'; $('exBar').style.width = v; $('exBar2').style.width = v; $('ezBar').style.width = v; if (text) { $('exOverlayText').textContent = text; $('ezPS').textContent = text; } }
+/* a yield that is not slowed down when the screen is off (timers are) */
+const yieldNow = (() => { const ch = new MessageChannel(), q = []; ch.port1.onmessage = () => { const f = q.shift(); if (f) f(); }; return () => new Promise(r => { q.push(r); ch.port2.postMessage(0); }); })();
+let exPctSent = -1;
+function setExProgress(p, text) { const v = (clamp(p) * 100).toFixed(1) + '%';
+  const pc = Math.round(clamp(p) * 100); if (S.exporting && pc !== exPctSent && (pc - exPctSent >= 2 || pc === 100 || pc < exPctSent)) { exPctSent = pc; try { if (window.TFAndroid && TFAndroid.exportProgress) TFAndroid.exportProgress(pc); } catch (e) {} } $('exBar').style.width = v; $('exBar2').style.width = v; $('ezBar').style.width = v; if (text) { $('exOverlayText').textContent = text; $('ezPS').textContent = text; } }
 async function exportWebCodecs(o) {
   if (!window.VideoEncoder || !window.VideoFrame) return null;
   let MUX; try { MUX = await loadMux(); } catch (e) { console.warn('mp4-muxer failed to load', e); return null; }
@@ -2706,8 +2767,9 @@ async function exportWebCodecs(o) {
       if (err) throw err; if (S.cancelExport) { try { ve.close(); } catch (e) {} return 'cancel'; }
       const t = i / fps; S.t = t; if (S.vis === 'video') await vExactFrame(t); render(t);
       const vf = new VideoFrame(out, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) }); ve.encode(vf, { keyFrame: i % (fps * 2) === 0 }); vf.close();
-      while (ve.encodeQueueSize > 4) await new Promise(r => setTimeout(r, 4));
-      if (i % 3 === 0) { setExProgress(i / N, `${bnNum(Math.round(i / N * 100))}% · ফোনটা খোলা রাখুন`); await new Promise(r => setTimeout(r, 0)); }
+      while (ve.encodeQueueSize > 4) await new Promise(r => { const t = setTimeout(r, 40); ve.addEventListener('dequeue', () => { clearTimeout(t); r(); }, { once: true }); });
+      if (i % 3 === 0) setExProgress(i / N, `${bnNum(Math.round(i / N * 100))}% · ${bnNum(i)}/${bnNum(N)} ফ্রেম`);
+      await yieldNow();   // lets the phone breathe between frames, so the screen does not freeze
     }
     await ve.flush(); ve.close();
   } finally { V.exact = false; V.lastU = -1; }
@@ -2722,7 +2784,7 @@ function nativeSave(blob, name) {
     if (typeof A.saveBegin === 'function') {
       (async () => { const id = A.saveBegin(name, blob.type || 'application/octet-stream'), CH = 3 * 1024 * 1024; let ok = !!id;
         for (let o = 0; ok && o < blob.size; o += CH) ok = A.saveChunk(id, await blobB64(blob.slice(o, o + CH)));
-        ok = ok && A.saveEnd(id); toast(ok ? 'সেভ হয়েছে: ' + name : 'সেভ করা যায়নি', 3000);
+        ok = ok && A.saveEnd(id); if (!ok || !(typeof EZ !== 'undefined' && EZ.on)) toast(ok ? 'সেভ হয়েছে: ' + name : 'সেভ করা যায়নি', 3000);
         if (ok && typeof A.shareLast === 'function') { const box = $('exResult'); if (box && /\.mp4$/i.test(name)) { const b = document.createElement('button'); b.className = 'btn primary block'; b.style.marginTop = '8px'; b.textContent = 'শেয়ার করুন (Facebook, WhatsApp…)'; b.onclick = () => A.shareLast(); box.appendChild(b); } }
       })().catch(e => { console.warn(e); toast('সেভ করা যায়নি'); });
       return true; }
@@ -2740,11 +2802,11 @@ function deliverBlob(blob, ext, info) {
   try { const f = new File([blob], name, { type: blob.type }); if (navigator.canShare && navigator.canShare({ files: [f] })) {
     const b = document.createElement('button'); b.className = 'btn primary block'; b.style.marginTop = '8px'; b.innerHTML = '<svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>শেয়ার করুন';
     b.onclick = () => navigator.share({ files: [f], title: 'TF CineMotion video' }).catch(() => {}); $('exResult').appendChild(b); } } catch (e) {}
-  if (isMobile()) toast('✓ ভিডিও সেভ হয়েছে (Downloads)', 3500);
+  if (isMobile() && !(typeof EZ !== 'undefined' && EZ.on)) toast('✓ ভিডিও সেভ হয়েছে (Downloads)', 3500);
 }
 function exportUI(on, title) {
   try { if (window.TFAndroid && TFAndroid.keepAwake) TFAndroid.keepAwake(!!on); } catch (e) {}
-  S.exporting = on; setOutputSize(); $('btnExport').disabled = on; $('btnExportTop').disabled = on; $('btnCancelEx').style.display = on ? '' : 'none';
+  S.exporting = on; exPctSent = -1; setOutputSize(); $('btnExport').disabled = on; $('btnExportTop').disabled = on; $('btnCancelEx').style.display = on ? '' : 'none';
   $('exOverlay').classList.toggle('show', on); if (title) $('exOverlayTitle').textContent = title; if (on) { $('exResult').innerHTML = ''; setExProgress(0, 'প্রস্তুত হচ্ছে…'); }
 }
 async function startFastExport() {
@@ -3323,7 +3385,7 @@ function cardSection(c, t) {
 }
 S.card = defCard();
 const CARD = { key: '', L: null, logo: null, force: false, thumb: false };
-loadData('brand/logo.js', 'logo').then(uri => { const im = new Image(); im.onload = () => { CARD.logo = im; }; im.src = uri; }).catch(e => console.warn(e));
+loadData('brand/logo.js', 'logo').then(uri => { const im = new Image(); im.onload = () => { CARD.defLogo = im; if (!brandCfg().logo) CARD.logo = im; }; im.src = uri; }).catch(e => console.warn(e));
 const cardRefText = c => `সূরা ${c.sname} ${bnNum(c.s)}:${bnNum(c.a)}${c.b > c.a ? '–' + bnNum(c.b) : ''}`;
 const gLen = t => graphemes(t.replace(/\s+/g, '')).length;
 /* timing: one span per ayah; without voice the pace comes from the text length */
@@ -3598,16 +3660,62 @@ async function ctTest() {
     if (ctTestEl) ctTestEl.pause(); ctTestEl = new Audio(URL.createObjectURL(wavBlob(b.getChannelData(0), b.sampleRate))); if (S.playing) pause(); await ctTestEl.play(); $('ctStatus').textContent = '▶ বাজছে'; }
   catch (e) { $('ctStatus').textContent = e.message; }
 }
+/* ---- one settings page: channel name & logo, AI keys and models, voice, app update ---- */
+const AI_DEF = { provider: 'gemini', gmModel: 'gemini-3-flash-preview', clKey: '', clModel: 'claude-sonnet-5-5' };
+function aiCfg() { try { return Object.assign({}, AI_DEF, JSON.parse(localStorage.getItem('tfcm_ai') || '{}')); } catch (e) { return Object.assign({}, AI_DEF); } }
+function brandCfg() { try { return Object.assign({ name: 'প্রশান্তির বার্তা', logo: '' }, JSON.parse(localStorage.getItem('tfcm_brand') || '{}')); } catch (e) { return { name: 'প্রশান্তির বার্তা', logo: '' }; } }
+const ST = { logo: null, prov: 'gemini' };
+function applyBrand() {
+  const b = brandCfg();
+  if (b.logo) { const im = new Image(); im.onload = () => { CARD.logo = im; }; im.src = b.logo; }
+  else if (CARD.defLogo) CARD.logo = CARD.defLogo;
+  if (S.card && b.name) { S.card.footer = b.name; const f = $('cardFooter'); if (f) f.value = b.name; }
+}
+function stProvUI() { document.querySelectorAll('#stProv button').forEach(x => x.classList.toggle('on', x.dataset.v === ST.prov)); $('stGm').style.display = ST.prov === 'gemini' ? '' : 'none'; $('stCl').style.display = ST.prov === 'claude' ? '' : 'none'; }
+document.querySelectorAll('#stProv button').forEach(b => b.onclick = () => { ST.prov = b.dataset.v; stProvUI(); $('stAiStatus').textContent = ''; });
 function openSettings() {
   const c = ctCfg(); $('ctKey').value = c.key; $('ctModel').value = c.model; $('ctSpeed').value = c.speed; $('ctSpeedV').textContent = (+c.speed).toFixed(2) + '×';
   const sel = $('ctVoiceSel'); if (c.voice && !sel.querySelector(`option[value="${CSS.escape(c.voice)}"]`)) { sel.innerHTML = ''; const o = document.createElement('option'); o.value = c.voice; o.textContent = c.voiceName || c.voice; sel.appendChild(o); }
-  if (c.voice) sel.value = c.voice; $('ctStatus').textContent = c.key && c.voice ? '✓ সেভ করা আছে' : '';
-  $('setGmKey').value = gmKeyNow();
+  if (c.voice) sel.value = c.voice; $('ctStatus').textContent = c.key && c.voice ? '✓ সংরক্ষণ করা আছে' : '';
+  const A = aiCfg(); ST.prov = A.provider; $('setGmKey').value = gmKeyNow(); $('stGmModel').value = A.gmModel; $('stClKey').value = A.clKey; $('stClModel').value = A.clModel; stProvUI(); $('stAiStatus').textContent = '';
+  const B = brandCfg(); $('stName').value = B.name; ST.logo = B.logo || null; $('stLogoImg').src = B.logo || (CARD.defLogo ? CARD.defLogo.src : 'brand/prosantir-barta-logo.png');
+  $('stUpdate').hidden = !(window.TFAndroid && TFAndroid.checkUpdate);
   $('setModal').classList.add('show'); if (c.key && sel.options.length <= 1) ctLoadVoices();
 }
-$('setClose').onclick = () => $('setModal').classList.remove('show');
+$('setClose').onclick = $('setX').onclick = () => $('setModal').classList.remove('show');
 $('setSave').onclick = () => { const f = setFormCfg(); ctSaveCfg(f);
-  const gk = $('setGmKey').value.trim(); $('gmKey').value = gk; $('gmRemember').checked = !!gk; try { if (gk) localStorage.setItem('tfcmm_gmkey', gk); else localStorage.removeItem('tfcmm_gmkey'); } catch (e) {} $('setModal').classList.remove('show'); toast(f.key && f.voice ? 'সেটিংস সেভ হয়েছে' : 'সেভ হয়েছে — ভয়েস বেছে নিলে ভয়েস চালু হবে'); };
+  const gk = $('setGmKey').value.trim(); $('gmKey').value = gk; $('gmRemember').checked = !!gk; try { if (gk) localStorage.setItem('tfcmm_gmkey', gk); else localStorage.removeItem('tfcmm_gmkey'); } catch (e) {}
+  const A = { provider: ST.prov, gmModel: $('stGmModel').value.trim() || AI_DEF.gmModel, clKey: $('stClKey').value.trim(), clModel: $('stClModel').value.trim() || AI_DEF.clModel };
+  if (A.provider === 'gemini' && !gk && A.clKey) A.provider = 'claude'; if (A.provider === 'claude' && !A.clKey && gk) A.provider = 'gemini';
+  $('gmModel').value = A.gmModel;
+  const B = { name: $('stName').value.trim() || 'প্রশান্তির বার্তা', logo: ST.logo || '' };
+  try { localStorage.setItem('tfcm_ai', JSON.stringify(A)); localStorage.setItem('tfcm_brand', JSON.stringify(B)); } catch (e) { toast('সংরক্ষণ করা যায়নি (জায়গা কম?)'); }
+  applyBrand(); CARD.key = ''; saveSoon(); $('setModal').classList.remove('show');
+  if (window.ezStyleUI && EZ.on) { ezStyleUI(); if (EZ.step === 4) ezStep4UI(); }
+  toast('সংরক্ষণ হয়েছে');
+};
+$('stLogoIn').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const im = new Image(), url = URL.createObjectURL(f);
+  im.onload = () => { const N = 400, c = mk(N, N), g = c.getContext('2d'), k = Math.max(N / im.naturalWidth, N / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+    g.beginPath(); g.arc(N / 2, N / 2, N / 2, 0, 7); g.clip(); g.drawImage(im, (N - w) / 2, (N - h) / 2, w, h); ST.logo = c.toDataURL('image/png'); $('stLogoImg').src = ST.logo; URL.revokeObjectURL(url); };
+  im.onerror = () => { toast('এই ছবিটা খোলা যায়নি'); URL.revokeObjectURL(url); }; im.src = url; });
+$('stLogoReset').onclick = () => { ST.logo = null; $('stLogoImg').src = CARD.defLogo ? CARD.defLogo.src : 'brand/prosantir-barta-logo.png'; };
+$('stUpdate').onclick = () => { try { TFAndroid.checkUpdate(); } catch (e) {} };
+async function aiModelList(prov, key) {
+  if (prov === 'gemini') { const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000', { headers: { 'x-goog-api-key': key } }); if (!r.ok) throw new Error(r.status === 400 || r.status === 403 ? 'Gemini key ঠিক নেই' : 'Gemini ত্রুটি ' + r.status);
+    const j = await r.json(); return (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, '')); }
+  const r = await fetch('https://api.anthropic.com/v1/models?limit=100', { headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' } });
+  if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'Claude key ঠিক নেই' : 'Claude ত্রুটি ' + r.status); const j = await r.json(); return (j.data || []).map(m => m.id);
+}
+$('stModels').onclick = async () => { const gm = ST.prov === 'gemini', key = (gm ? $('setGmKey') : $('stClKey')).value.trim(); if (!key) return ($('stAiStatus').textContent = 'আগে API key দিন');
+  $('stAiStatus').textContent = 'মডেল আনা হচ্ছে…';
+  try { const list = await aiModelList(ST.prov, key); $(gm ? 'stGmList' : 'stClList').innerHTML = list.map(m => `<option value="${esc(m)}">`).join(''); $('stAiStatus').textContent = `${bnNum(list.length)}টি মডেল পাওয়া গেছে · মডেলের ঘরে ট্যাপ করে বেছে নিন`; }
+  catch (e) { $('stAiStatus').textContent = e.message || 'আনা যায়নি, ইন্টারনেট দেখুন'; } };
+$('stAiTest').onclick = async () => { const gm = ST.prov === 'gemini', key = (gm ? $('setGmKey') : $('stClKey')).value.trim(); if (!key) return ($('stAiStatus').textContent = 'আগে API key দিন');
+  $('stAiStatus').textContent = 'পরীক্ষা হচ্ছে…';
+  try { const o = await aiJSON('Return ONLY this JSON: {"ok": true}', { provider: ST.prov, key, model: (gm ? $('stGmModel') : $('stClModel')).value.trim() }); $('stAiStatus').textContent = o && o.ok ? '✓ key আর মডেল ঠিক আছে' : '✓ উত্তর এসেছে'; }
+  catch (e) { $('stAiStatus').textContent = e.message; } };
+$('btnSetTop').onclick = openSettings;
 $('ctSpeed').addEventListener('input', () => { $('ctSpeedV').textContent = (+$('ctSpeed').value).toFixed(2) + '×'; });
 $('ctKey').addEventListener('change', () => { if ($('ctKey').value.trim()) ctLoadVoices(); });
 $('ctLoadVoices').onclick = ctLoadVoices; $('ctTest').onclick = ctTest; $('btnSettings').onclick = openSettings;
@@ -3990,16 +4098,26 @@ $('ezA').addEventListener('input', () => { const a = +enNum($('ezA').value), b =
 for (const id of ['ezA', 'ezB']) { $(id).addEventListener('input', ezNum); $(id).addEventListener('change', () => { clearTimeout(ezNT); ezApply(); }); }
 
 /* ---- AI (Gemini): lessons, occasion of revelation, thumbnail line, topic search ---- */
-async function gmJSON(prompt) {
-  const key = gmKeyNow(); if (!key) { openSettings(); throw new Error('সেটিংসে Gemini API key দিন'); }
-  const model = ($('gmModel').value.trim() || 'gemini-3-flash-preview').replace(/^models\//, '');
-  let r; try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3, response_mime_type: 'application/json' } }) }); }
-  catch (e) { throw new Error('Gemini-তে পৌঁছানো যায়নি, ইন্টারনেট দেখুন'); }
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(r.status === 400 || r.status === 403 ? 'Gemini key ঠিক নেই' : r.status === 429 ? 'একটু পরে আবার চেষ্টা করুন' : 'Gemini ত্রুটি ' + r.status);
-  const txt = ((j.candidates || [])[0]?.content?.parts || []).map(p => p.text || '').join('').replace(/^```(json)?|```$/gm, '').trim();
-  try { return JSON.parse(txt); } catch (e) { const m = txt.match(/\{[\s\S]*\}/); if (!m) throw new Error('AI-এর উত্তর পড়া যায়নি'); return JSON.parse(m[0]); }
+function aiReady() { return !!(gmKeyNow() || aiCfg().clKey); }
+const parseAiJSON = txt => { txt = String(txt || '').replace(/^```(json)?|```$/gm, '').trim(); try { return JSON.parse(txt); } catch (e) { const m = txt.match(/\{[\s\S]*\}/); if (!m) throw new Error('AI-এর উত্তর পড়া যায়নি'); return JSON.parse(m[0]); } };
+/* ask the chosen AI (Gemini or Claude, set in Settings) and read a JSON answer; o can override provider / key / model (used by the key test) */
+async function aiJSON(prompt, o) {
+  o = o || {}; const A = aiCfg(); let prov = o.provider || A.provider;
+  const gk = o.key && prov === 'gemini' ? o.key : gmKeyNow(), ck = o.key && prov === 'claude' ? o.key : A.clKey;
+  if (!o.provider) { if (prov === 'claude' && !ck && gk) prov = 'gemini'; if (prov === 'gemini' && !gk && ck) prov = 'claude'; }
+  if (prov === 'claude' ? !ck : !gk) { openSettings(); throw new Error('সেটিংসে AI-এর API key দিন'); }
+  let r, j;
+  try {
+    if (prov === 'gemini') { const model = (o.model || A.gmModel || $('gmModel').value.trim() || AI_DEF.gmModel).replace(/^models\//, '');
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': gk },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3, response_mime_type: 'application/json' } }) }); }
+    else r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': ck, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: o.model || A.clModel || AI_DEF.clModel, max_tokens: 1500, messages: [{ role: 'user', content: prompt + '\n\nReply with the JSON only, nothing else.' }] }) });
+  } catch (e) { throw new Error('AI-তে পৌঁছানো যায়নি, ইন্টারনেট দেখুন'); }
+  j = await r.json().catch(() => ({}));
+  const who = prov === 'gemini' ? 'Gemini' : 'Claude';
+  if (!r.ok) throw new Error(r.status === 400 && prov === 'gemini' || r.status === 401 || r.status === 403 ? `${who} key ঠিক নেই` : r.status === 404 ? `${who} মডেলের নাম ঠিক নেই` : r.status === 429 ? 'একটু পরে আবার চেষ্টা করুন' : `${who} ত্রুটি ${r.status}`);
+  return parseAiJSON(prov === 'gemini' ? ((j.candidates || [])[0]?.content?.parts || []).map(p => p.text || '').join('') : (j.content || []).filter(p => p.type === 'text').map(p => p.text).join(''));
 }
 function ezAiFetch() {
   const c = S.card, key = `${c.s}:${c.a}-${c.b}`; if (c.aiKey === key) return Promise.resolve();
@@ -4012,7 +4130,7 @@ Return ONLY JSON: {"hook": "...", "lessons": ["...", "...", "..."], "nuzul": "..
 - hook: one short, touching line in standard Bangla (at most 8 words) for the video thumbnail, telling viewers what this passage is about. Faithful to the passage; no exaggeration, no clickbait, no emoji, no quotation marks.
 - lessons: exactly 3 practical lessons from this passage in simple standard Bangla, each one sentence of at most 16 words, faithful to mainstream Sunni tafsir (such as Ibn Kathir). No numbering, no emoji.
 - nuzul: the occasion of revelation (শানে নুযূল) in 2-3 simple Bangla sentences, at most 55 words, ONLY if an authentic, well-known report exists in hadith collections or classical tafsir; put a short source name in Bangla in nuzul_source (for example "সহিহ বুখারি" or "তাফসীরে ইবনে কাসীর"). If there is no well-known specific occasion for this passage, return "" for both. Never invent or guess.`;
-  const p = gmJSON(prompt).then(o => {
+  const p = aiJSON(prompt).then(o => {
     if (S.card.s !== c.s || S.card.a !== c.a || S.card.b !== c.b) return;
     c.lessons = (Array.isArray(o.lessons) ? o.lessons : []).map(x => String(x).replace(/^[\d০-৯]+[.।)]\s*/, '').trim()).filter(Boolean).slice(0, 4);
     c.nuzul = String(o.nuzul || '').trim(); c.nuzulSrc = String(o.nuzul_source || '').trim(); if (!(c.hook || '').trim()) c.hook = String(o.hook || '').replace(/["“”]/g, '').trim();
@@ -4022,7 +4140,7 @@ Return ONLY JSON: {"hook": "...", "lessons": ["...", "...", "..."], "nuzul": "..
 }
 async function ezAi(force) {
   const c = S.card; if (!c.verses || !c.verses.length) return;
-  if (!gmKeyNow()) { $('ezAiNote').textContent = 'সেটিংসে Gemini API key দিন (⋮ মেনু → সেটিংস)'; if (force) openSettings(); return; }
+  if (!aiReady()) { $('ezAiNote').textContent = 'উপরের ⚙ সেটিংসে Gemini বা Claude-এর API key দিন'; if (force) openSettings(); return; }
   $('ezAiNote').textContent = 'AI লিখছে…'; $('ezAiBtn').disabled = true;
   try { await ezAiFetch(); $('ezAiNote').textContent = c.useNuzul && !c.nuzul ? 'এই আয়াতের নির্দিষ্ট কোনো শানে নুযূল প্রসিদ্ধ নয়' : 'AI-এর লেখা একবার পড়ে দেখে নিন'; }
   catch (e) { $('ezAiNote').textContent = e.message; }
@@ -4031,7 +4149,7 @@ async function ezAi(force) {
 }
 async function ezAiSearch(q, btn) {
   btn.disabled = true; btn.textContent = 'AI খুঁজছে…';
-  try { const o = await gmJSON(`Find up to 8 Quran passages that are most relevant to this topic for a Bangla Islamic reel: "${q}". Return ONLY JSON: {"refs": [{"s": surah number, "a": first ayah, "b": last ayah}]}. Keep each passage at most 3 ayahs. Only real, correct references.`);
+  try { const o = await aiJSON(`Find up to 8 Quran passages that are most relevant to this topic for a Bangla Islamic reel: "${q}". Return ONLY JSON: {"refs": [{"s": surah number, "a": first ayah, "b": last ayah}]}. Keep each passage at most 3 ayahs. Only real, correct references.`);
     const R = $('ezRes'); R.innerHTML = ''; let n = 0;
     for (const r of (o.refs || [])) { const s = +r.s, a = +r.a, su = LIB.data.surahs[s - 1]; if (!su || !(a >= 1 && a <= su.count)) continue; const b = clamp(+r.b || a, a, Math.min(su.count, a + 2)); R.appendChild(ezRow(s, a, b)); n++; }
     if (!n) R.innerHTML = '<p class="ez-note">AI কিছু খুঁজে পায়নি</p>'; }
@@ -4052,7 +4170,6 @@ function ezStyleUI() {
   if (document.activeElement !== $('ezNuzTx')) $('ezNuzTx').value = c.nuzul || '';
   if (document.activeElement !== $('ezHook')) $('ezHook').value = c.hook || ''; $('ezHook').placeholder = coverHook(Object.assign({}, c, { hook: '' }));
   $('ezCta').checked = c.cta !== false;
-  const P = ezPrefs(); $('ezVoice').checked = P.voice; $('ezVoiceNote').textContent = P.voice && !voiceReady() ? 'ভয়েসের জন্য সেটিংসে Cartesia key আর ভয়েস দিন' : '';
 }
 (function ezStyleInit() {
   const F = $('ezFonts'); for (const [f, w, lab] of REEL_FONTS) { const b = document.createElement('button'); b.type = 'button'; b.dataset.f = f;
@@ -4066,7 +4183,6 @@ document.querySelectorAll('#ezAnim button').forEach(b => b.onclick = () => { con
 $('ezDark').addEventListener('input', () => { const v = +$('ezDark').value; S.card.panel = v; $('cardPanel').value = v; S.fx.vignette = +(0.5 * v).toFixed(2); $('ezDarkV').textContent = bnNum(Math.round(v * 100)) + '%'; saveSoon(); });
 $('ezDark').addEventListener('change', syncAll);
 $('ezCta').addEventListener('change', () => { S.card.cta = $('ezCta').checked; ezRebuild(); });
-$('ezVoice').addEventListener('change', () => { ezSetPref('voice', $('ezVoice').checked); if ($('ezVoice').checked && !voiceReady()) openSettings(); ezStyleUI(); });
 $('ezAiBtn').onclick = () => { S.card.useLessons = true; ezSetPref('lessons', true); S.card.aiKey = ''; S.card.hook = ''; ezAi(true); };
 $('ezLesOn').addEventListener('change', () => { S.card.useLessons = $('ezLesOn').checked; ezSetPref('lessons', S.card.useLessons); ezRebuild(); });
 $('ezLes').addEventListener('change', () => { S.card.lessons = $('ezLes').value.split('\n').map(x => x.trim()).filter(Boolean); ezRebuild(); });
@@ -4086,17 +4202,21 @@ async function saveThumb() {
   if (blob) { downloadBlob(blob, `prosantir-barta_thumbnail_${c.s}-${c.a}.jpg`); toast('থাম্বনেইল সেভ হয়েছে'); }
 }
 
-/* ---- step 4: the video, the caption and sharing ---- */
-function ezCaption() {
-  const c = S.card, L = [];
-  L.push('🌙 ' + coverHook(c)); L.push('');
-  L.push('“' + c.verses.join(' ') + '”'); L.push('— ' + cardRefText(c));
+/* ---- step 4: voice or not → export → share (Facebook / YouTube / other), caption, thumbnail ---- */
+const PLAT = { fb: ['Facebook-এ শেয়ার করুন', 'com.facebook.katana,com.facebook.lite'], yt: ['YouTube-এ শেয়ার করুন', 'com.google.android.youtube'], other: ['শেয়ার করুন', ''] };
+EZ.plat = (() => { try { return localStorage.getItem('tfcm_plat') || 'fb'; } catch (e) { return 'fb'; } })();
+function ezCaption(plat) {
+  const c = S.card, name = (c.footer || 'প্রশান্তির বার্তা').trim(), L = [], yt = plat === 'yt';
+  const nums = `${bnNum(c.s)}:${bnNum(c.a)}${c.b > c.a ? '–' + bnNum(c.b) : ''}`;
+  if (yt) { let t = `${coverHook(c)} | সূরা ${c.sname} ${nums}`; if (t.length > 88) t = t.slice(0, 87) + '…'; L.push(t + ' #Shorts'); }
+  else L.push('🌙 ' + coverHook(c));
+  L.push(''); L.push('“' + c.verses.join(' ') + '”'); L.push('— ' + cardRefText(c));
   if (c.useNuzul && c.nuzul) { L.push(''); L.push('📜 শানে নুযূল: ' + c.nuzul + (c.nuzulSrc ? ` (${c.nuzulSrc})` : '')); }
   if (c.useLessons && c.lessons.length) { L.push(''); L.push('🌿 এই আয়াতের শিক্ষা:'); c.lessons.forEach((l, i) => L.push(`${bnNum(i + 1)}. ${l}`)); }
   L.push(''); L.push('💬 এই আয়াত থেকে আপনি কী শিখলেন? কমেন্টে লিখুন, আর হৃদয় ছুঁয়ে গেলে লিখুন “আমিন”।');
-  L.push('❤️ লাইক দিন, 🔁 শেয়ার করে প্রিয়জনদের কাছে পৌঁছে দিন। হতে পারে আপনার একটি শেয়ারে কারো হৃদয়ে প্রশান্তি আসবে।');
-  L.push(`➕ এমন আরও বার্তা পেতে ফলো করুন “${(c.footer || 'প্রশান্তির বার্তা').trim()}”।`);
-  L.push(''); L.push(['#কুরআন', '#আল_কুরআন', '#কুরআনের_বাণী', '#সূরা_' + c.sname.replace(/[\s\-–]+/g, '_'), '#' + (c.footer || 'প্রশান্তির বার্তা').trim().replace(/\s+/g, '_'), '#ইসলামিক_ভিডিও', '#Quran', '#QuranReels', '#Islam', '#reels'].join(' '));
+  L.push(yt ? '👍 লাইক দিন, 🔁 শেয়ার করে প্রিয়জনদের কাছে পৌঁছে দিন।' : '❤️ লাইক দিন, 🔁 শেয়ার করে প্রিয়জনদের কাছে পৌঁছে দিন। হতে পারে আপনার একটি শেয়ারে কারো হৃদয়ে প্রশান্তি আসবে।');
+  L.push(yt ? `🔔 প্রতিদিন নতুন আয়াত পেতে সাবস্ক্রাইব করুন “${name}”।` : `➕ এমন আরও বার্তা পেতে ফলো করুন “${name}”।`);
+  L.push(''); L.push(['#কুরআন', '#আল_কুরআন', '#কুরআনের_বাণী', '#সূরা_' + c.sname.replace(/[\s\-–]+/g, '_'), '#' + name.replace(/\s+/g, '_'), '#ইসলামিক_ভিডিও', '#Quran', '#Islam', yt ? '#Shorts' : '#QuranReels', yt ? '#QuranShorts' : '#reels'].join(' '));
   return L.join('\n');
 }
 async function ezCopyCap(quiet) {
@@ -4106,26 +4226,43 @@ async function ezCopyCap(quiet) {
   if (!quiet || ok) toast(ok ? 'ক্যাপশন কপি হয়েছে · পোস্টে পেস্ট করুন' : 'কপি করা যায়নি, লেখাটা চেপে ধরে কপি করুন', 3000);
   return ok;
 }
+function ezPlatUI() { document.querySelectorAll('#ezPlat button').forEach(b => b.classList.toggle('on', b.dataset.p === EZ.plat)); $('ezShare').textContent = PLAT[EZ.plat][0]; }
+document.querySelectorAll('#ezPlat button').forEach(b => b.onclick = () => { EZ.plat = b.dataset.p; try { localStorage.setItem('tfcm_plat', EZ.plat); } catch (e) {} $('ezCap').value = ezCaption(EZ.plat); ezPlatUI(); });
 $('ezCopy').onclick = () => ezCopyCap();
 $('ezShare').onclick = async () => {
-  const t = $('ezCap').value;
-  if (window.TFAndroid && TFAndroid.shareVideo) { try { TFAndroid.shareVideo(t); return; } catch (e) {} }
+  const t = $('ezCap').value, A = window.TFAndroid, subj = EZ.plat === 'yt' ? t.split('\n')[0] : '';
+  if (A && A.shareTo) { try { A.shareTo(PLAT[EZ.plat][1], t, subj); return; } catch (e) {} }
+  if (A && A.shareVideo) { try { A.shareVideo(t); return; } catch (e) {} }
   await ezCopyCap(true);
   const L = S.lastExport; if (L && L.blob && navigator.canShare) { const f = new File([L.blob], L.name, { type: L.blob.type });
     if (navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: t }).catch(() => {}); return; } }
   toast('ক্যাপশন কপি হয়েছে · ভিডিওটা Downloads থেকে পোস্ট করুন', 3500);
 };
-function ezFail(msg) { $('ezPT').textContent = msg; $('ezPS').textContent = ''; }
+const ezSig = () => { const c = S.card; return JSON.stringify([c.s, c.a, c.b, c.ayahs, c.hook, c.font, c.color, c.panel, c.anim, c.cta, BGLIB.cur, S.visAsset, ezPrefs().voice]); };
+function ezVoiceUI() {
+  const v = ezPrefs().voice; document.querySelectorAll('#ezVoiceOpts button').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === v));
+  $('ezVoiceSub').textContent = voiceReady() ? 'আয়াত পড়ে শোনাবে' : 'সেটিংসে Cartesia key লাগবে';
+}
+document.querySelectorAll('#ezVoiceOpts button').forEach(b => b.onclick = () => { const v = b.dataset.v === '1'; ezSetPref('voice', v); if (v && !voiceReady()) openSettings(); ezVoiceUI(); });
+/* what step 4 shows: before (voice choice + export button), while exporting (progress), after (share panel; the export button is gone) */
+function ezStep4UI(state) {
+  state = state || (EZ.doneSig && EZ.doneSig === ezSig() ? 'done' : 'pre'); EZ.s4 = state;
+  $('ezPre').hidden = state !== 'pre'; $('ezRun').hidden = state !== 'run'; $('ezDone').hidden = state !== 'done';
+  $('ezNext').style.display = state === 'run' ? 'none' : ''; $('ezBack').textContent = state === 'run' ? 'বাতিল' : '←';
+  $('ezNext').textContent = state === 'pre' ? 'ভিডিও এক্সপোর্ট করো' : 'নতুন ভিডিও →';
+  if (state === 'pre') { ezVoiceUI(); const T = Math.round(S.card.total || S.len); $('ezPreNote').textContent = `ভিডিও হবে ${bnNum(T)} সেকেন্ড · 720p` + (T > 90 ? ' · লম্বা ভিডিও, একটু বেশি সময় লাগবে' : ''); }
+  if (state === 'done') ezPlatUI();
+}
+function ezFail(msg) { ezStep4UI('pre'); $('ezPreNote').textContent = msg; }
 async function ezExport() {
-  $('ezPT').textContent = 'ভিডিও তৈরি হচ্ছে…'; $('ezPS').textContent = ''; $('ezBar').style.width = '0'; $('ezDone').hidden = true; $('exResult').innerHTML = '';
-  $('ezNext').style.display = 'none'; $('ezBack').textContent = 'বাতিল'; $('ezBack').style.visibility = ''; EZ.busy = true;
+  ezStep4UI('run'); $('ezPT').textContent = 'ভিডিও তৈরি হচ্ছে…'; $('ezPS').textContent = ''; $('ezBar').style.width = '0'; $('exResult').innerHTML = ''; EZ.busy = true;
   try {
     if (!S.vis) await useBg(BUILTIN_BGS[0]);
     if (!S.card.on || !S.card.verses || !S.card.verses.length) await ezFillAyah();
     const c = S.card, P = ezPrefs();
-    if ((c.useLessons || c.useNuzul) && c.aiKey !== `${c.s}:${c.a}-${c.b}` && gmKeyNow()) { $('ezPT').textContent = 'AI লেখা আসছে…'; try { await ezAiFetch(); } catch (e) { console.warn(e); } await ezRebuild(); }
+    if ((c.useLessons || c.useNuzul) && c.aiKey !== `${c.s}:${c.a}-${c.b}` && aiReady()) { $('ezPT').textContent = 'AI লেখা আসছে…'; try { await ezAiFetch(); } catch (e) { console.warn(e); } await ezRebuild(); }
     if (P.voice) {
-      if (!voiceReady()) { openSettings(); return ezFail('ভয়েসের জন্য সেটিংসে Cartesia key আর ভয়েস দিন, অথবা ৩ নম্বর ধাপে ভয়েস বন্ধ করুন'); }
+      if (!voiceReady()) { openSettings(); return ezFail('ভয়েসের জন্য সেটিংসে Cartesia key আর ভয়েস দিন, অথবা “শুধু মিউজিক” বাছুন'); }
       $('ezPT').textContent = 'ভয়েস তৈরি হচ্ছে…'; c.voice = true; cardSyncUI(); await cardBuild(); pause();
       if (!S.audio.tracks[0].clips.some(cl => cl.cardVoice)) return ezFail('ভয়েস তৈরি হয়নি: ' + ($('cardStatus').textContent || 'আবার চেষ্টা করুন'));
       $('ezPT').textContent = 'ভিডিও তৈরি হচ্ছে…';
@@ -4136,45 +4273,56 @@ async function ezExport() {
     await startFastExport();
     while (S.exporting) await new Promise(r => setTimeout(r, 300));   // the real-time fallback finishes on its own
     if (S.lastExport && !S.cancelExport) {
-      $('ezPT').textContent = '✓ ভিডিও তৈরি হয়েছে'; $('ezPS').textContent = window.TFAndroid ? 'গ্যালারিতে সেভ হয়েছে (Movies › ProsantirBarta)' : 'ফোনে সেভ হয়েছে (Downloads)'; $('ezBar').style.width = '100%';
-      libSetLast(c.s, c.b); $('ezCap').value = ezCaption(); $('ezDone').hidden = false; ezCopyCap(true);
+      libSetLast(c.s, c.b); EZ.doneSig = ezSig();
+      $('ezSaved').textContent = window.TFAndroid ? 'গ্যালারিতে সেভ হয়েছে · Movies › ProsantirBarta' : 'ফোনে সেভ হয়েছে · Downloads';
+      $('ezCap').value = ezCaption(EZ.plat); ezStep4UI('done'); ezCopyCap(true); $('ezBody').scrollTop = 0;
     } else ezFail(S.cancelExport ? 'বাতিল করা হয়েছে' : 'ভিডিও বানানো যায়নি, আবার চেষ্টা করুন');
   } catch (e) { console.error(e); ezFail('ভিডিও বানানো যায়নি, আবার চেষ্টা করুন'); }
-  finally { EZ.busy = false; $('ezNext').style.display = ''; $('ezBack').textContent = '←'; $('ezNext').textContent = 'নতুন ভিডিও →'; }
+  finally { EZ.busy = false; if (EZ.s4 === 'run') ezStep4UI('pre'); }
 }
 
 /* ---- moving between steps ---- */
-const EZ_NEXT = ['', 'পরের ধাপ →', 'পরের ধাপ →', 'ভিডিও বানাও →', 'নতুন ভিডিও →'];
+const EZ_NEXT = ['', 'পরের ধাপ →', 'পরের ধাপ →', 'পরের ধাপ →', ''];
 async function ezGo(n) {
   if (S.exporting || EZ.busy) return;
   EZ.step = n;
   for (let i = 1; i <= 4; i++) $('ez' + i).classList.toggle('on', i === n);
   document.querySelectorAll('#ezSteps button').forEach(b => { const k = +b.dataset.ez; b.classList.toggle('on', k === n); b.classList.toggle('done', k < n); });
-  $('ezBack').style.visibility = n === 1 ? 'hidden' : ''; $('ezBack').textContent = '←'; $('ezNext').textContent = EZ_NEXT[n]; $('ezBody').scrollTop = 0;
+  $('ezBack').style.visibility = n === 1 ? 'hidden' : ''; $('ezBack').textContent = '←'; $('ezNext').style.display = ''; $('ezNext').textContent = EZ_NEXT[n]; $('ezBody').scrollTop = 0;
   if (n === 1) { ezRenderBgs(); if (!S.vis) { await useBg(BUILTIN_BGS[0]); if (S.vis) { setTime(0); play(); } } }
   else if (n === 2) { const nx = EZ.next; EZ.next = false; await ezFillAyah(nx); }
   else if (n === 3) { if (!S.card.verses || !S.card.verses.length) await ezFillAyah(); ezStyleUI(); $('ezAiNote').textContent = '';
-    const c = S.card; if ((c.useLessons || c.useNuzul) && c.aiKey !== `${c.s}:${c.a}-${c.b}` && gmKeyNow()) ezAi(); }
-  else await ezExport();
+    const c = S.card; if ((c.useLessons || c.useNuzul) && c.aiKey !== `${c.s}:${c.a}-${c.b}` && aiReady()) ezAi(); }
+  else { if (!S.card.verses || !S.card.verses.length) await ezFillAyah(); ezStep4UI(); }
 }
-$('ezNext').onclick = () => { if (EZ.step === 4) { EZ.next = true; ezGo(2); } else ezGo(EZ.step + 1); };
+$('ezNext').onclick = () => { if (EZ.step === 4) { if (EZ.s4 === 'pre') ezExport(); else { EZ.next = true; ezGo(2); } } else ezGo(EZ.step + 1); };
 $('ezBack').onclick = () => { if (S.exporting) { S.cancelExport = true; if (rec && rec.state === 'recording') { pause(); rec.stop(); } return; } if (!EZ.busy) ezGo(Math.max(1, EZ.step - 1)); };
 document.querySelectorAll('#ezSteps button').forEach(b => b.onclick = () => ezGo(+b.dataset.ez));
 $('ezReplay').onclick = () => { setTime(0); play(); };
 $('stage').addEventListener('click', e => { if (!EZ.on || S.exporting || !S.vis || e.target.closest('.overlay')) return; togglePlay(); });
+/* keyboard open: shrink the preview, hide the step bar and the buttons, keep the field in view */
+(function ezKeyboard() {
+  const typing = el => el && el.closest && el.closest('#pane-easy') && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && /^(text|search|number)$/i.test(el.type)));
+  let t = 0;
+  document.addEventListener('focusin', e => { if (!EZ.on || !isMobile() || !typing(e.target)) return; clearTimeout(t); document.body.classList.add('ez-kb');
+    setTimeout(() => { try { e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (er) {} }, 320); });
+  document.addEventListener('focusout', () => { clearTimeout(t); t = setTimeout(() => { if (!typing(document.activeElement)) document.body.classList.remove('ez-kb'); }, 150); });
+  if (window.visualViewport) { let h0 = window.visualViewport.height; window.visualViewport.addEventListener('resize', () => { const h = window.visualViewport.height;
+    if (h > h0 - 40 && document.body.classList.contains('ez-kb') && typing(document.activeElement)) { /* keyboard closed but field still focused */ document.activeElement.blur(); } h0 = Math.max(h0, h); }); }
+})();
 function ezSetMode(on) {
   EZ.on = on; document.body.classList.toggle('easy', on); try { localStorage.setItem('tfcm_easy', on ? '1' : '0'); } catch (e) {}
   $('btnEasyD').textContent = on ? 'এডিটর' : 'সহজ পাতা';
   $('mEasy').querySelector('span').textContent = on ? 'পুরো এডিটর খুলুন' : 'সহজ পাতায় ফিরুন';
   document.querySelector('.bname').textContent = on ? 'প্রশান্তির বার্তা' : 'TF CineMotion';
   const r = $('exResult'); if (on) $('ezResult').appendChild(r); else $('btnCancelEx').parentElement.appendChild(r);
-  if (on) { setAspect('9:16'); ezGo(EZ.step === 4 ? 3 : EZ.step); } else showTab('media');
+  if (on) { setAspect('9:16'); ezGo(EZ.step === 4 ? 3 : EZ.step); } else { showTab('media'); document.body.classList.remove('ez-kb'); }
   setOutputSize(); updPlay(); setTimeout(() => { drawTimeline(); bimDraw(); }, 60);
 }
 $('btnEasyD').onclick = () => ezSetMode(!EZ.on);
 function ezInit() { ezSetMode(EZ.on); }
 
-const APP_VER = '17';
+const APP_VER = '18';
 (function showVersion() { let t = 'ওয়েব ভার্সন ' + APP_VER;
   try { if (window.TFAndroid && TFAndroid.appVersion) t = 'অ্যাপ ভার্সন ' + TFAndroid.appVersion() + ' · ওয়েব ' + APP_VER; } catch (e) {}
   $('appVer').textContent = $('appVer2').textContent = t; })();
@@ -4188,7 +4336,7 @@ const APP_VER = '17';
   requestAnimationFrame(tick);
   if (document.fonts && document.fonts.load) Promise.all(WEBFONTS.flatMap(f => [400, 700].map(wt => document.fonts.load(`${wt} 40px "${f}"`, 'অআক').catch(() => {})))).then(() => { fillFontSelect(); syncStyleUI(); });
   if (saved && saved.assets && saved.assets.length) { try { await restoreMedia(saved.assets, null, null); } catch (e) { console.error(e); } }
-  ezInit();
+  applyBrand(); ezInit();
 })();
 </script>
 </body>

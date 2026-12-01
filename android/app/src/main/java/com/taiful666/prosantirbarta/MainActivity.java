@@ -8,6 +8,12 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.ActivityNotFoundException;
+import android.provider.Settings;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import androidx.core.content.FileProvider;
 import android.content.pm.PackageManager;
 import android.media.MediaScannerConnection;
 import android.net.Uri;
@@ -51,6 +57,9 @@ public class MainActivity extends Activity {
     private static final String REPO = "taiful666/tf-islamic-post-maker-2";
     private static final String APK_URL = "https://github.com/" + REPO + "/releases/latest/download/prosantir-barta.apk";
     private static final int PICK_FILES = 41;
+    private static final int REQ_UNKNOWN = 42;
+    private File pendingApk;
+    private volatile boolean updating = false;
 
     private WebView web;
     private ValueCallback<Uri[]> pickCallback;
@@ -72,6 +81,8 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         web.setBackgroundColor(0xFF000000);
         web.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        // keep the page's process important even when the screen is off, so an export is not stopped
+        if (Build.VERSION.SDK_INT >= 26) web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
         setContentView(web);
 
         WebSettings s = web.getSettings();
@@ -124,7 +135,7 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT < 29 && checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 7);
         }
-        checkForUpdate();
+        checkForUpdate(false);
     }
 
     @Override
@@ -142,6 +153,11 @@ public class MainActivity extends Activity {
             }
             pickCallback.onReceiveValue(result);
             pickCallback = null;
+            return;
+        }
+        if (requestCode == REQ_UNKNOWN) {
+            if (pendingApk != null && (Build.VERSION.SDK_INT < 26 || getPackageManager().canRequestPackageInstalls())) install(pendingApk);
+            else if (pendingApk != null) Toast.makeText(this, "অনুমতি না দিলে অ্যাপের ভেতর থেকে আপডেট বসানো যাবে না", Toast.LENGTH_LONG).show();
             return;
         }
         super.onActivityResult(requestCode, resultCode, data);
@@ -175,15 +191,16 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
-    /* ---------- update check: a newer build on GitHub → offer to download it ---------- */
-    private void checkForUpdate() {
+    /* ---------- update check: a newer build on GitHub → download it inside the app and open the installer ---------- */
+    private void checkForUpdate(final boolean manual) {
+        if (updating) return;
         new Thread(() -> {
             try {
                 HttpURLConnection c = (HttpURLConnection) new URL("https://api.github.com/repos/" + REPO + "/releases/latest").openConnection();
                 c.setConnectTimeout(8000);
                 c.setReadTimeout(8000);
                 c.setRequestProperty("Accept", "application/vnd.github+json");
-                if (c.getResponseCode() != 200) return;
+                if (c.getResponseCode() != 200) { if (manual) toastUi("আপডেট দেখা যায়নি, ইন্টারনেট দেখুন"); return; }
                 InputStream in = c.getInputStream();
                 ByteArrayOutputStream bo = new ByteArrayOutputStream();
                 byte[] buf = new byte[8192];
@@ -193,7 +210,7 @@ public class MainActivity extends Activity {
                 JSONObject j = new JSONObject(bo.toString("UTF-8"));
                 String tag = j.optString("tag_name", "");          // v1.0.<build>
                 int latest = Integer.parseInt(tag.substring(tag.lastIndexOf('.') + 1));
-                if (latest <= BuildConfig.VERSION_CODE) return;
+                if (latest <= BuildConfig.VERSION_CODE) { if (manual) toastUi("আপনার অ্যাপ সর্বশেষ ভার্সনেই আছে (" + BuildConfig.VERSION_NAME + ")"); return; }
                 String url = APK_URL;
                 JSONArray assets = j.optJSONArray("assets");
                 if (assets != null) for (int k = 0; k < assets.length(); k++) {
@@ -205,15 +222,101 @@ public class MainActivity extends Activity {
                     if (isFinishing()) return;
                     new AlertDialog.Builder(this)
                             .setTitle("নতুন ভার্সন এসেছে")
-                            .setMessage("ভার্সন " + ver + " এসেছে। আপনার ফোনে আছে " + BuildConfig.VERSION_NAME + "।\n\nনামানোর পর ফাইলটা খুলে \"আপডেট\" চাপুন। আপনার কাজ, গান আর ব্যাকগ্রাউন্ড যেমন আছে তেমনই থাকবে।")
-                            .setPositiveButton("নামাও", (d, w) -> {
-                                try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(dl))); } catch (Exception ignored) { }
-                            })
+                            .setMessage("ভার্সন " + ver + " এসেছে। আপনার ফোনে আছে " + BuildConfig.VERSION_NAME + "।\n\nঅ্যাপের ভেতরেই নেমে বসে যাবে। আপনার কাজ, গান আর ব্যাকগ্রাউন্ড যেমন আছে তেমনই থাকবে।")
+                            .setPositiveButton("আপডেট করুন", (d, w) -> downloadAndInstall(dl, ver))
                             .setNegativeButton("পরে", null)
                             .show();
                 });
-            } catch (Exception ignored) { }
+            } catch (Exception e) { if (manual) toastUi("আপডেট দেখা যায়নি, ইন্টারনেট দেখুন"); }
         }).start();
+    }
+
+    private void toastUi(String m) { runOnUiThread(() -> Toast.makeText(MainActivity.this, m, Toast.LENGTH_LONG).show()); }
+
+    private void downloadAndInstall(String url, String ver) {
+        updating = true;
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (22 * getResources().getDisplayMetrics().density);
+        box.setPadding(pad, pad / 2, pad, 0);
+        final ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        bar.setMax(100);
+        final TextView tv = new TextView(this);
+        tv.setText("নামানো শুরু হচ্ছে…");
+        box.addView(bar);
+        box.addView(tv);
+        final AlertDialog dlg = new AlertDialog.Builder(this).setTitle("আপডেট নামছে · " + ver).setView(box).setCancelable(false).show();
+        new Thread(() -> {
+            File dir = new File(getCacheDir(), "updates");
+            File f = new File(dir, "prosantir-barta.apk");
+            try {
+                if (!dir.exists()) dir.mkdirs();
+                HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                c.setInstanceFollowRedirects(true);
+                c.setConnectTimeout(15000);
+                c.setReadTimeout(30000);
+                int code = c.getResponseCode();
+                for (int hop = 0; hop < 5 && code >= 300 && code < 400; hop++) {   // GitHub sends the file from another address
+                    String loc = c.getHeaderField("Location");
+                    c.disconnect();
+                    c = (HttpURLConnection) new URL(new URL(url), loc).openConnection();
+                    c.setConnectTimeout(15000);
+                    c.setReadTimeout(30000);
+                    code = c.getResponseCode();
+                }
+                if (code != 200) throw new Exception("HTTP " + code);
+                long total = c.getContentLengthLong(), got = 0;
+                InputStream in = c.getInputStream();
+                OutputStream o = new FileOutputStream(f);
+                byte[] buf = new byte[65536];
+                int r, last = -1;
+                while ((r = in.read(buf)) > 0) {
+                    o.write(buf, 0, r);
+                    got += r;
+                    final int pct = total > 0 ? (int) (got * 100 / total) : 0;
+                    final long mb10 = got * 10 / 1048576;
+                    if (pct != last) {
+                        last = pct;
+                        runOnUiThread(() -> { bar.setProgress(pct); tv.setText(pct + "% · " + (mb10 / 10.0) + " MB"); });
+                    }
+                }
+                o.close();
+                in.close();
+                runOnUiThread(() -> { try { dlg.dismiss(); } catch (Exception ignored) { } updating = false; install(f); });
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    try { dlg.dismiss(); } catch (Exception ignored) { }
+                    updating = false;
+                    Toast.makeText(MainActivity.this, "আপডেট নামানো যায়নি, ইন্টারনেট দেখে আবার চেষ্টা করুন", Toast.LENGTH_LONG).show();
+                });
+            }
+        }).start();
+    }
+
+    private void install(File f) {
+        if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+            pendingApk = f;
+            new AlertDialog.Builder(this)
+                    .setTitle("একবার অনুমতি দিন")
+                    .setMessage("অ্যাপের ভেতর থেকে আপডেট বসাতে একবার অনুমতি লাগবে। পরের পাতায় \"অনুমতি দিন\" চালু করে ফিরে আসুন।")
+                    .setPositiveButton("ঠিক আছে", (d, w) -> {
+                        try { startActivityForResult(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())), REQ_UNKNOWN); }
+                        catch (Exception e) { startActivityForResult(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES), REQ_UNKNOWN); }
+                    })
+                    .setNegativeButton("পরে", null)
+                    .show();
+            return;
+        }
+        pendingApk = null;
+        try {
+            Uri u = FileProvider.getUriForFile(this, getPackageName() + ".files", f);
+            Intent i = new Intent(Intent.ACTION_VIEW);
+            i.setDataAndType(u, "application/vnd.android.package-archive");
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(i);
+        } catch (Exception e) {
+            Toast.makeText(this, "আপডেট বসানো যায়নি", Toast.LENGTH_LONG).show();
+        }
     }
 
     /* ---------- saving into the phone's gallery / downloads ---------- */
@@ -279,12 +382,50 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public int versionCode() { return BuildConfig.VERSION_CODE; }
 
+        // while a video is made: a small notification keeps the app (and the phone's processor) working, even with the screen off
         @JavascriptInterface
         public void keepAwake(boolean on) {
             exporting = on;
             runOnUiThread(() -> {
                 if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                try {
+                    if (on) {
+                        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED)
+                            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 8);
+                        Intent i = new Intent(MainActivity.this, ExportService.class);
+                        if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
+                    } else stopService(new Intent(MainActivity.this, ExportService.class));
+                } catch (Exception ignored) { }
+            });
+        }
+
+        @JavascriptInterface
+        public void exportProgress(int pct) { ExportService.progress(MainActivity.this, pct); }
+
+        @JavascriptInterface
+        public void checkUpdate() { runOnUiThread(() -> checkForUpdate(true)); }
+
+        // share the last video straight to one app (Facebook, YouTube…); the caption is copied first, the title goes with it
+        @JavascriptInterface
+        public void shareTo(String pkg, String text, String subject) {
+            final Uri u = lastVideo != null ? lastVideo : lastSaved;
+            if (u == null) return;
+            copyText(text);
+            runOnUiThread(() -> {
+                Toast.makeText(MainActivity.this, "ক্যাপশন কপি হয়েছে, পোস্টে পেস্ট করুন", Toast.LENGTH_LONG).show();
+                Intent i = new Intent(Intent.ACTION_SEND);
+                i.setType("video/mp4");
+                i.putExtra(Intent.EXTRA_STREAM, u);
+                if (text != null && !text.isEmpty()) i.putExtra(Intent.EXTRA_TEXT, text);
+                if (subject != null && !subject.isEmpty()) { i.putExtra(Intent.EXTRA_SUBJECT, subject); i.putExtra(Intent.EXTRA_TITLE, subject); }
+                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                if (pkg != null && !pkg.isEmpty()) {
+                    for (String p : pkg.split(",")) {
+                        try { Intent k = new Intent(i); k.setPackage(p.trim()); startActivity(k); return; } catch (ActivityNotFoundException ignored) { } catch (Exception ignored) { }
+                    }
+                }
+                try { startActivity(Intent.createChooser(i, "শেয়ার করুন")); } catch (Exception ignored) { }
             });
         }
 

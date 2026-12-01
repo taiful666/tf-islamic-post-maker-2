@@ -1,6 +1,6 @@
 # TFCMMV: কাজের হস্তান্তর নোট (নতুন চ্যাটের জন্য)
 
-**শেষ আপডেট:** ১ ডিসেম্বর ২০২৬ (রাত, v17)
+**শেষ আপডেট:** ১ ডিসেম্বর ২০২৬ (রাত, v18)
 **মালিক:** taiful666, চ্যানেল **প্রশান্তির বার্তা**
 **রিপো (এখনকার):** https://github.com/taiful666/tf-islamic-post-maker-2 · ওয়েব: https://taiful666.github.io/tf-islamic-post-maker-2/ · অ্যাপ: Releases → `prosantir-barta.apk`
 **পুরোনো রিপো:** https://github.com/taiful666/TFCMMV
@@ -52,7 +52,7 @@
   - `backgrounds/<slug>.js` (base64 mp4) আর `backgrounds/<slug>.jpg` (থাম্বনেইল)
   - `brand/logo.js`: লোগো (data URI)
 - `fonts/offline-fonts.css`: Hind Siliguri আর Galada (বাংলা) ফন্ট data URI হিসেবে, তাই ইন্টারনেট ছাড়াও ফন্ট ঠিক থাকে।
-- `sw.js`: সার্ভিস ওয়ার্কার, শুধু ওয়েবসাইটে চলে। নতুন রিলিজে `VERSION` বাড়াতে হবে (এখন `tfcm-v17`)।
+- `sw.js`: সার্ভিস ওয়ার্কার, শুধু ওয়েবসাইটে চলে। নতুন রিলিজে `VERSION` বাড়াতে হবে (এখন `tfcm-v18`)।
 - **index.html-এর ভেতরে মূল কোড ব্লক:**
   - `built-in data files`
   - `Library: Quran`
@@ -124,6 +124,32 @@
   - ধাপ ৩-এ সুইচ (`tfcm_ez` → voice)। চালু থাকলে ভয়েস তৈরি হয় শুধু ভিডিও বানানোর সময়।
   - ভয়েস পড়ে: শানে নুযূল → আয়াত → রেফারেন্স → শিক্ষা।
 - পছন্দগুলো (শিক্ষা, শানে নুযূল, ভয়েস) মনে থাকে `localStorage tfcm_ez`-এ। পরের ভিডিওতে AI নিজে থেকেই লিখে দেয়।
+
+## ১ ডিসেম্বর ২০২৬ (রাত): v18 — অ্যাপের ভেতরে আপডেট, সেটিংস, শেয়ার, স্ক্রিন বন্ধে এক্সপোর্ট
+- **অ্যাপের ভেতরেই আপডেট:** `MainActivity.checkForUpdate(manual)` → `downloadAndInstall()` APK নামায `cacheDir/updates`-এ, তারপর `FileProvider` (`${applicationId}.files`, `res/xml/file_paths.xml`) দিয়ে ইনস্টলার খোলে।
+  - প্রথমবার "অজানা অ্যাপ বসানোর অনুমতি" চায় (`REQUEST_INSTALL_PACKAGES`, `REQ_UNKNOWN`)।
+  - সেটিংসে "নতুন আপডেট আছে কিনা দেখুন" বোতাম আছে (`TFAndroid.checkUpdate()`)।
+  - নতুন dependency: `androidx.core:core:1.12.0`।
+- **স্ক্রিন বন্ধেও এক্সপোর্ট:** `ExportService.java` চালু হয় `keepAwake(true)` দিয়ে।
+  - এটা ফোরগ্রাউন্ড সার্ভিস (dataSync), সঙ্গে নোটিফিকেশন আর % দেখায় (`TFAndroid.exportProgress(pct)`)।
+  - `PARTIAL_WAKE_LOCK` ধরে রাখে, আর পেজের প্রসেসকে জরুরি রাখা হয় (`RENDERER_PRIORITY_IMPORTANT`)।
+  - এক্সপোর্টের প্রতি ফ্রেমের মাঝে একটু বিরতি নেয় (`yieldNow`, MessageChannel), যাতে ফোন আটকে না যায়।
+  - এনকোডারের সারির জন্য অপেক্ষা হয় `dequeue` ইভেন্টে।
+  - **আসল ফোনে স্ক্রিন বন্ধ করে এখনো পরীক্ষা হয়নি।**
+- **সেটিংস** (উপরে ⚙ বোতাম, `btnSetTop`; সব একসাথে):
+  - চ্যানেলের নাম আর লোগো (`tfcm_brand`; লোগো ৪০০px গোল PNG, `applyBrand()`)।
+  - AI: Gemini বা Claude (`tfcm_ai`: provider, gmModel, clKey, clModel; Gemini key আগের মতো `tfcmm_gmkey`-এ)।
+  - "মডেল লিস্ট আনো" (মডেলের ঘরে datalist দিয়ে খোঁজা যায়), "key পরীক্ষা"।
+  - Cartesia ভয়েস।
+  - "সংরক্ষণ করুন" বোতাম।
+  - AI-এর সব কাজ যায় `aiJSON(prompt)` দিয়ে। Claude ডাকা হয় ব্রাউজার থেকে সরাসরি (`anthropic-dangerous-direct-browser-access`)।
+- **আয়াত ধাপ:** উপরে সূরা আর আয়াতের নম্বর, নিচে খোঁজা। কিবোর্ড খুললে `body.ez-kb` প্রিভিউ ছোট করে আর ধাপের সারি ও নিচের বোতাম লুকায়।
+- **ভিডিও ধাপ** (`ezStep4UI`: pre → run → done):
+  - আগে জিজ্ঞেস করে "ভয়েস নেবেন?" (শুধু মিউজিক / ভয়েস + মিউজিক), তারপর "ভিডিও এক্সপোর্ট করো"।
+  - তৈরি হলে এক্সপোর্ট বোতাম লুকিয়ে যায়, আর শেয়ার প্যানেল আসে: Facebook / YouTube / অন্য অ্যাপ (`TFAndroid.shareTo(pkg, text, subject)`)।
+  - প্ল্যাটফর্ম অনুযায়ী আলাদা ক্যাপশন: YouTube-এ শিরোনাম আর #Shorts (`ezCaption(plat)`)।
+  - শেয়ার প্যানেলে "ক্যাপশন কপি" আর "থাম্বনেইল সেভ" বোতামও আছে।
+  - একই জিনিস আবার না বদলালে "তৈরি হয়েছে" অবস্থাটাই থাকে (`ezSig`)।
 
 ## অ্যান্ড্রয়েড অ্যাপ (v15 থেকে)
 - `android/`: Java WebView অ্যাপ, প্যাকেজ `com.taiful666.prosantirbarta`। ওয়েব ফাইলগুলো বিল্ডের সময় `assets/www`-তে কপি হয়।
