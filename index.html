@@ -3748,7 +3748,7 @@ async function cardBuild() {
   const c = S.card; if (!c.ayahs.length) return toast('আগে আয়াত বাছাই করুন');
   cardReadUI(); const btn = $('cardBuild'); btn.disabled = true;
   try {
-    if (!S.vis) useBg(BUILTIN_BGS[(c.s + c.a) % BUILTIN_BGS.length]);   // loads in the background; the card does not need to wait for it
+    if (!S.vis) useBg(defaultBg());   // loads in the background; the card does not need to wait for it
     if (c.voice) await cardMakeVoice(c);
     else { if (S.audio.tracks[0].clips.some(cl => cl.cardVoice)) { pushHist(); S.audio.tracks[0].clips = S.audio.tracks[0].clips.filter(cl => !cl.cardVoice); } c.spans = null; cardTiming(c); }
     c.on = true; CARD.key = '';
@@ -3805,12 +3805,13 @@ $('cardPng').onclick = () => {
 };
 
 /* ================= background library: built-in 9:16 clips + the user's own ================= */
-/* five built-in clips, already slowed down (motion-interpolated, so they stay smooth) and made to loop without a seam */
+/* one built-in clip (already slowed down and made to loop without a seam); the user's own uploads sit beside it */
 const BUILTIN_BGS = [
-  ['muhabbat-madrasasi', 'চাঁদের সাগর'], ['love-of-nature', 'চাঁদনি গ্রাম'], ['morning-view', 'কুয়াশার ভোর'],
-  ['name-necklace', 'বৃষ্টির রাত'], ['new-video', 'সবুজ মাঠ']
+  ['morning-view', 'কুয়াশার ভোর']
 ].map(([slug, name]) => ({ id: 'bg-' + slug, name, builtin: true, url: 'backgrounds/' + slug + '.js', thumb: 'backgrounds/' + slug + '.jpg', type: 'video/mp4' }));
 const BGLIB = { p: null, user: [], cur: null };
+/* the background to start with: the last one chosen (often the user's own upload), else the built-in one */
+const defaultBg = () => [...BGLIB.user, ...BUILTIN_BGS].find(b => b.id === BGLIB.cur) || BGLIB.user[0] || BUILTIN_BGS[0];
 function libDb() {   // separate database, so "reset project" never deletes the user's backgrounds
   if (BGLIB.p) return BGLIB.p;
   BGLIB.p = new Promise((res, rej) => { if (!window.indexedDB) return rej(new Error('IndexedDB unavailable'));
@@ -3872,7 +3873,7 @@ function renderBgGrid() {
   if (window.ezRenderBgs) ezRenderBgs();
 }
 $('bgAddInput').addEventListener('change', e => { addUserBgs([...e.target.files]); e.target.value = ''; });
-renderBgGrid(); loadUserBgs();
+renderBgGrid(); BGLIB.ready = loadUserBgs();
 
 /* ================= music: the built-in song + the user's own songs (kept on this device, like backgrounds) ================= */
 const BIM = { id: 'builtin-sufi-ney', url: 'music/sufi-ney-sleep-meditation.js', name: 'Sufi Ney · Sleep Meditation', type: 'audio/mpeg', dur: 169.7, builtin: true };
@@ -4257,7 +4258,7 @@ function ezFail(msg) { ezStep4UI('pre'); $('ezPreNote').textContent = msg; }
 async function ezExport() {
   ezStep4UI('run'); $('ezPT').textContent = 'ভিডিও তৈরি হচ্ছে…'; $('ezPS').textContent = ''; $('ezBar').style.width = '0'; $('exResult').innerHTML = ''; EZ.busy = true;
   try {
-    if (!S.vis) await useBg(BUILTIN_BGS[0]);
+    if (!S.vis) { await BGLIB.ready; if (!S.vis) await useBg(defaultBg()); }
     if (!S.card.on || !S.card.verses || !S.card.verses.length) await ezFillAyah();
     const c = S.card, P = ezPrefs();
     if ((c.useLessons || c.useNuzul) && c.aiKey !== `${c.s}:${c.a}-${c.b}` && aiReady()) { $('ezPT').textContent = 'AI লেখা আসছে…'; try { await ezAiFetch(); } catch (e) { console.warn(e); } await ezRebuild(); }
@@ -4289,7 +4290,7 @@ async function ezGo(n) {
   for (let i = 1; i <= 4; i++) $('ez' + i).classList.toggle('on', i === n);
   document.querySelectorAll('#ezSteps button').forEach(b => { const k = +b.dataset.ez; b.classList.toggle('on', k === n); b.classList.toggle('done', k < n); });
   $('ezBack').style.visibility = n === 1 ? 'hidden' : ''; $('ezBack').textContent = '←'; $('ezNext').style.display = ''; $('ezNext').textContent = EZ_NEXT[n]; $('ezBody').scrollTop = 0;
-  if (n === 1) { ezRenderBgs(); if (!S.vis) { await useBg(BUILTIN_BGS[0]); if (S.vis) { setTime(0); play(); } } }
+  if (n === 1) { ezRenderBgs(); if (!S.vis) { await BGLIB.ready; if (!S.vis) await useBg(defaultBg()); if (S.vis) { setTime(0); play(); } } }
   else if (n === 2) { const nx = EZ.next; EZ.next = false; await ezFillAyah(nx); }
   else if (n === 3) { if (!S.card.verses || !S.card.verses.length) await ezFillAyah(); ezStyleUI(); $('ezAiNote').textContent = '';
     const c = S.card; if ((c.useLessons || c.useNuzul) && c.aiKey !== `${c.s}:${c.a}-${c.b}` && aiReady()) ezAi(); }
@@ -4322,7 +4323,7 @@ function ezSetMode(on) {
 $('btnEasyD').onclick = () => ezSetMode(!EZ.on);
 function ezInit() { ezSetMode(EZ.on); }
 
-const APP_VER = '18';
+const APP_VER = '19';
 (function showVersion() { let t = 'ওয়েব ভার্সন ' + APP_VER;
   try { if (window.TFAndroid && TFAndroid.appVersion) t = 'অ্যাপ ভার্সন ' + TFAndroid.appVersion() + ' · ওয়েব ' + APP_VER; } catch (e) {}
   $('appVer').textContent = $('appVer2').textContent = t; })();
