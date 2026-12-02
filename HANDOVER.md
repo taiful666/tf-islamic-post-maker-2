@@ -52,7 +52,7 @@
   - `backgrounds/<slug>.js` (base64 mp4) আর `backgrounds/<slug>.jpg` (থাম্বনেইল)
   - `brand/logo.js`: লোগো (data URI)
 - `fonts/offline-fonts.css`: Hind Siliguri আর Galada (বাংলা) ফন্ট data URI হিসেবে, তাই ইন্টারনেট ছাড়াও ফন্ট ঠিক থাকে।
-- `sw.js`: সার্ভিস ওয়ার্কার, শুধু ওয়েবসাইটে চলে। নতুন রিলিজে `VERSION` বাড়াতে হবে (এখন `tfcm-v32`)।
+- `sw.js`: সার্ভিস ওয়ার্কার, শুধু ওয়েবসাইটে চলে। নতুন রিলিজে `VERSION` বাড়াতে হবে (এখন `tfcm-v33`)।
 - **index.html-এর ভেতরে মূল কোড ব্লক:**
   - `built-in data files`
   - `Library: Quran`

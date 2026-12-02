@@ -3709,7 +3709,7 @@ function lyricLayout(G, toks, F, short) {
     for (let j = 0; j < p.length - 1; j++) { acc += gl[j]; if (j >= 1 && j <= p.length - 3 && CLAUSE_END.test(bare(toks[p[j]].w))) { const d = Math.abs(acc - tot / 2); if (d < bd) { bd = d; best = j; } } }
     const cut = best >= 0 ? best + 1 : mid; place(p.slice(0, cut)); place(p.slice(cut)); };
   sent.forEach(place);
-  const yC = G.boxTop + (G.boxBot - G.boxTop) * 0.4; let fsMax = 0;   // a little above the middle
+  const yC = G.boxTop + (G.boxBot - G.boxTop) * (short ? 0.32 : 0.4); let fsMax = 0;   // a little above the middle (short phrases a bit higher still, where a long sentence's first lines sit)
   const phrases = pieces.map(p => { const f = fit(p) || { k: KMIN, ls: (ctx.font = F(KMIN * u), wrapP(p)) }, fs = f.k * u, lh = fs * 1.42; fsMax = Math.max(fsMax, fs);
     ctx.font = F(fs); const sp = ctx.measureText(' ').width; let top = yC - (f.ls.length - 1) * lh / 2;
     top = Math.max(G.boxTop + lh * 0.5, Math.min(top, G.boxBot - lh * 0.5 - (f.ls.length - 1) * lh));
@@ -4946,7 +4946,7 @@ function ezSetMode(on) {
 $('btnEasyD').onclick = () => ezSetMode(!EZ.on);
 function ezInit() { ezSetMode(EZ.on); }
 
-const APP_VER = '32';
+const APP_VER = '33';
 (function showVersion() { let t = 'ওয়েব ভার্সন ' + APP_VER;
   try { if (window.TFAndroid && TFAndroid.appVersion) t = 'অ্যাপ ভার্সন ' + TFAndroid.appVersion() + ' · ওয়েব ' + APP_VER; } catch (e) {}
   $('appVer').textContent = $('appVer2').textContent = t; })();
