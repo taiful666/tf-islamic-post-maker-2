@@ -440,6 +440,8 @@ body.easy .brand .bname{display:inline}
 .ez-opts button b{font-size:15px}
 .ez-opts button small{font-size:11.5px;color:var(--muted);text-align:center}
 .ez-opts button.on{border-color:var(--accent);background:rgba(139,92,246,.18)}
+#ezAudOpts button:not(.on){opacity:.6}
+#ezAudOpts button:not(.on) b{text-decoration:line-through;text-decoration-thickness:2px}
 .ez-tip{display:block;margin-top:10px;font-size:12px;color:#a7f3d0}
 .ez-ok{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);margin:4px 0 2px}
 .ez-ok b{font-size:16px;color:#6ee7b7}
@@ -518,7 +520,8 @@ body.easy.ez-kb .ez-body{padding-bottom:40px}
 .ez-sw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .ez-okrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
 .ez-okchip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:14px;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;font:700 12.5px "Hind Siliguri","Noto Sans Bengali",sans-serif}
-.ez-okrow small{font-size:11.5px;color:var(--dim)}
+.ez-redo{height:28px;padding:0 11px;border-radius:14px;border:1.5px solid var(--line2);background:var(--field);color:#d6d8de;font:700 12px "Hind Siliguri","Noto Sans Bengali",sans-serif;cursor:pointer}
+.ez-okrow small{flex-basis:100%;font-size:11.5px;color:var(--dim)}
 .ez-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .ez-acts button{height:44px;border-radius:12px;border:1.5px solid var(--line2);background:var(--field);color:#e6e7ec;font:700 13px "Hind Siliguri","Noto Sans Bengali",sans-serif;cursor:pointer;padding:0 3px}
 .ez-acts button.sv{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -703,13 +706,13 @@ body.easy:not(.has-vis) .ez-seek,body.easy.ez-kb .ez-seek,body.exporting .ez-see
         </div>
         <div class="ez-pg" id="ez4">
           <div id="ezPre">
-            <div class="ez-h">ভয়েস নেবেন?</div>
-            <div class="ez-opts" id="ezVoiceOpts"><button type="button" data-v="0"><b>🎵 শুধু মিউজিক</b><small>ভয়েস ছাড়া</small></button><button type="button" data-v="1"><b>🎙 ভয়েস + মিউজিক</b><small id="ezVoiceSub">আয়াত পড়ে শোনাবে</small></button></div>
+            <div class="ez-h">ভিডিওতে কী থাকবে? <small>চাপলে চালু / বন্ধ</small></div>
+            <div class="ez-opts" id="ezAudOpts"><button type="button" data-k="music"><b>🎵 মিউজিক</b><small id="ezMusSub">চালু</small></button><button type="button" data-k="voice"><b>🎙 ভয়েস</b><small id="ezVoiceSub">আয়াত পড়ে শোনাবে</small></button></div>
             <p class="ez-note" id="ezPreNote"></p>
           </div>
           <div class="ez-prog" id="ezRun" hidden><b id="ezPT">ভিডিও তৈরি হচ্ছে…</b><div class="prog"><i id="ezBar"></i></div><span id="ezPS"></span><span class="ez-tip">স্ক্রিন বন্ধ করলেও ভিডিও তৈরি চলতে থাকবে</span></div>
           <div id="ezDone" hidden>
-            <div class="ez-okrow"><span class="ez-okchip">✓ ভিডিও তৈরি হয়েছে</span><small id="ezSaved"></small></div>
+            <div class="ez-okrow"><span class="ez-okchip">✓ ভিডিও তৈরি হয়েছে</span><button type="button" class="ez-redo" id="ezRedo">🔁 আবার বানাও</button><small id="ezSaved"></small></div>
             <div class="ez-acts" id="ezShareBar"><button type="button" data-p="fb">Facebook</button><button type="button" data-p="yt">YouTube</button><button type="button" data-p="other">অন্য অ্যাপ</button><button type="button" data-p="save" class="sv">ফোনে সেভ</button><button type="button" id="ezThumb2">থাম্বনেইল সেভ</button><button type="button" id="ezCopy">ক্যাপশন কপি</button></div>
             <button type="button" class="ez-more" id="ezCapBtn">ক্যাপশন দেখুন <span id="ezCapArr">▾</span></button>
             <textarea id="ezCap" class="ez-ta" rows="6" hidden></textarea>
@@ -3961,6 +3964,27 @@ function voicePauses(d, sr, t0) {
     if (quiet && run < 0) run = i; else if (!quiet && run >= 0) { if ((i - run) * 0.01 >= 0.17 && run > 5 && i < n - 5) out.push([+(t0 + run * 0.01 + 0.02).toFixed(3), +(t0 + i * 0.01 - 0.02).toFixed(3)]); run = -1; } }
   return out;
 }
+/* a sentence at a time (at the dari, ! and ?), so each one can end calmly */
+const splitSentences = t => { const o = String(t).split(/(?<=[।!?])\s+/).map(x => x.trim()).filter(Boolean); return o.length ? o : [String(t)]; };
+/* the spoken invitation at the end: said a different way each time (never the same one twice in a row) */
+const CTA_LINES = [
+  'আয়াতটি যদি হৃদয় ছুঁয়ে যায়, একটি লাইক দিন, আর প্রিয়জনদের সাথে শেয়ার করুন। হতে পারে আপনার একটি শেয়ার কারো হৃদয়ে প্রশান্তি এনে দেবে।',
+  'রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন, যে ব্যক্তি কোনো ভালো কাজের পথ দেখায়, সে ওই কাজ সম্পাদনকারীর সমান সওয়াব পায়। তাই ভিডিওটি শেয়ার করে অন্যকেও কুরআনের পথে ডাকুন।',
+  'এই আয়াত থেকে আপনি কী শিখলেন? কমেন্টে লিখে জানান। আর হৃদয় ছুঁয়ে গেলে লিখুন, আমিন।',
+  'প্রতিদিন একটি আয়াত, হৃদয়ে একটু প্রশান্তি। নিয়মিত কুরআনের বাণী পেতে {name} ফলো করুন, আর লাইক দিয়ে পাশে থাকুন।',
+  'আপনার জীবনে এই আয়াতের কোন কথাটি সবচেয়ে বেশি দরকার? কমেন্টে জানান। ভালো লাগলে লাইক দিন, আর শেয়ার করুন।',
+  'জাযাকাল্লাহু খাইরান, শেষ পর্যন্ত শোনার জন্য। এমন আরও আয়াত শুনতে {name} সাবস্ক্রাইব করুন, আর প্রিয়জনদের কাছে পাঠিয়ে দিন।',
+  'আসুন, আজকের আয়াতটি নিজের জীবনে মেনে চলার নিয়ত করি। নিয়ত করলে কমেন্টে লিখুন, ইনশাআল্লাহ। আর শেয়ার করে অন্যদেরও মনে করিয়ে দিন।',
+  'আল্লাহর বাণী মানুষের কাছে পৌঁছে দেওয়া এক সুন্দর আমল। ভিডিওটি শেয়ার করুন, আর এমন আরও ভিডিও পেতে {name} ফলো করুন।',
+  'আজকের আয়াতটি কাকে পাঠাতে চান? যার কথা মনে পড়ছে, তার সাথে এখনই শেয়ার করুন। ভালো লাগলে লাইক দিতে ভুলবেন না।',
+  'কুরআনের প্রতিটি আয়াত আমাদের জন্য আল্লাহর পক্ষ থেকে এক উপহার। আপনার একটি লাইক আর শেয়ারে এই উপহার আরও মানুষের কাছে পৌঁছাবে। নিয়মিত পেতে {name} ফলো করুন।'
+];
+function ctaLine(c) {
+  let last = -1; try { last = +(localStorage.getItem('tfcm_cta_last') ?? -1); } catch (e) {}
+  let i = Math.floor(Math.random() * CTA_LINES.length); if (i === last) i = (i + 1 + Math.floor(Math.random() * (CTA_LINES.length - 1))) % CTA_LINES.length;
+  try { localStorage.setItem('tfcm_cta_last', String(i)); } catch (e) {}
+  return CTA_LINES[i].replace(/\{name\}/g, (c.footer || brandCfg().name || 'প্রশান্তির বার্তা').trim());
+}
 async function cardMakeVoice(c) {
   const cfg = ctCfg(); if (!cfg.key || !cfg.voice) { openSettings(); throw new Error('সেটিংসে API key আর ভয়েস দিন'); }
   // what is read: the occasion, the ayahs, the reference (right after the ayahs), the lessons; each part is announced once
@@ -3970,15 +3994,26 @@ async function cardMakeVoice(c) {
     if (i === lA && c.readRef && c.showRef) { parts.push(`সূরা ${c.sname}, আয়াত ${bnNum(c.a)}${c.b > c.a ? ' থেকে ' + bnNum(c.b) : ''}।`); idx.push(-1); } });
   const key = JSON.stringify([parts, cfg.voice, cfg.model, cfg.speed, c.cover, c.cta, c.hold]);
   // always made fresh: an old voice is never reused (it got mixed up with new ayahs)
-  const bufs = [];
-  for (let i = 0; i < parts.length; i++) { $('cardStatus').textContent = $('ezPS').textContent = `ভয়েস তৈরি হচ্ছে… ${bnNum(i + 1)}/${bnNum(parts.length)}`; bufs.push(await ctTTS(parts[i], cfg)); }
-  const sr = bufs[0].sampleRate, gap = Math.round(sr * 0.45);
-  const trim = b => { const d = b.getChannelData(0); let s0 = 0, s1 = d.length - 1; while (s0 < s1 && Math.abs(d[s0]) < 0.004) s0++; while (s1 > s0 && Math.abs(d[s1]) < 0.004) s1--; return d.subarray(Math.max(0, s0 - sr * 0.03 | 0), Math.min(d.length, s1 + sr * 0.12 | 0)); };
-  const pcs = bufs.map(trim), total = pcs.reduce((a, p) => a + p.length + gap, 0), pcm = new Float32Array(total);
+  // each sentence is read on its own and joined with a calm breath, so a line ends softly before the next begins
+  const sents = parts.map(splitSentences), cta = ctaLine(c), jobs = sents.reduce((a, x) => a + x.length, 0) + 1;
+  let done = 0; const tts = async t => { done++; $('cardStatus').textContent = $('ezPS').textContent = `ভয়েস তৈরি হচ্ছে… ${bnNum(done)}/${bnNum(jobs)}`; return ctTTS(t, cfg); };
+  const bufs = []; for (const ss of sents) { const row = []; for (const t of ss) row.push(await tts(t)); bufs.push(row); }
+  const ctaBuf = await tts(cta);
+  const sr = ctaBuf.sampleRate, SENT_GAP = Math.round(sr * 0.75), PART_GAP = Math.round(sr * 1.35);
+  const trim = b => { const d = b.getChannelData(0); let s0 = 0, s1 = d.length - 1; while (s0 < s1 && Math.abs(d[s0]) < 0.004) s0++; while (s1 > s0 && Math.abs(d[s1]) < 0.004) s1--;
+    const o = d.slice(Math.max(0, s0 - sr * 0.04 | 0), Math.min(d.length, s1 + sr * 0.28 | 0)), fi = Math.min(o.length, sr * 0.02 | 0), fo = Math.min(o.length, sr * 0.18 | 0);
+    for (let i = 0; i < fi; i++) o[i] *= i / fi; for (let i = 0; i < fo; i++) o[o.length - 1 - i] *= i / fo; return o; };   // soft start, gentle fade at the end
+  const joinS = row => { const ps = row.map(trim), len = ps.reduce((a, p) => a + p.length, 0) + SENT_GAP * (ps.length - 1), o = new Float32Array(len); let q = 0; ps.forEach((p, i) => { o.set(p, q); q += p.length + (i < ps.length - 1 ? SENT_GAP : 0); }); return o; };
+  const pcs = bufs.map(joinS), ctaPcm = trim(ctaBuf);
   const T0 = cardT0(c); let pos = 0; c.spans = []; c.refSpan = null;
-  pcs.forEach((p, i) => { pcm.set(p, pos); const sp = { st: T0 + pos / sr, en: T0 + (pos + p.length) / sr, pauses: voicePauses(p, sr, T0 + pos / sr) }; if (idx[i] >= 0) c.spans.push(sp); else c.refSpan = sp; pos += p.length + gap; });
+  const places = pcs.map(p => { const at = pos; pos += p.length + PART_GAP; return at; });
+  const mainEnd = T0 + (pos - PART_GAP) / sr, ctaSt = +(mainEnd + 1.4).toFixed(2), ctaAt = Math.round((ctaSt - T0) * sr);
+  const pcm = new Float32Array(ctaAt + ctaPcm.length + Math.round(sr * 0.3));
+  pcs.forEach((p, i) => { const at = places[i]; pcm.set(p, at); const sp = { st: T0 + at / sr, en: T0 + (at + p.length) / sr, pauses: voicePauses(p, sr, T0 + at / sr) }; if (idx[i] >= 0) c.spans.push(sp); else c.refSpan = sp; });
+  pcm.set(ctaPcm, ctaAt);
   if (!c.refSpan && c.showRef) { const e = c.spans[Math.max(0, lA)].en; c.refSpan = { st: e + 0.3, en: e + 1.2 }; }
-  cardFinish(c, T0 + pos / sr);
+  // the closing card comes with the spoken invitation, and stays until it is said
+  c.ctaSt = ctaSt; c.total = +(ctaSt + Math.max(c.cta ? CTA_DUR : 0, ctaPcm.length / sr + 1.2)).toFixed(2);
   const blob = wavBlob(pcm, sr), a = registerAsset(blob, `ভয়েস · ${cardRefText(c)}.wav`, 'audio/wav'); a.buffer = await decodeBlob(blob); analyzeBuffer(a);
   pushHist(); S.audio.tracks[0].clips = S.audio.tracks[0].clips.filter(cl => !cl.cardVoice);
   S.audio.tracks[0].clips.push({ id: uid(), asset: a.id, start: T0, offset: 0, dur: +a.buffer.duration.toFixed(3), fi: 0, fo: 0, gain: 1, cardVoice: true });
@@ -4050,7 +4085,12 @@ const BUILTIN_BGS = [
   ['morning-view', 'কুয়াশার ভোর'],
   ['moon-mosque', 'চাঁদনি রাতের মসজিদ'],
   ['golden-light', 'সোনালি আলো'],
-  ['emerald-pattern', 'সবুজ নকশা']
+  ['emerald-pattern', 'সবুজ নকশা'],
+  ['dua-hill', 'দোয়ার মুহূর্ত'],
+  ['quran-window', 'জানালার পাশে তিলাওয়াত'],
+  ['lanterns', 'ঝুলন্ত লণ্ঠন'],
+  ['desert-night', 'মরুভূমির রাত'],
+  ['dawn-minarets', 'ভোরের মিনার']
 ].map(([slug, name]) => ({ id: 'bg-' + slug, name, builtin: true, url: 'backgrounds/' + slug + '.js', thumb: 'backgrounds/' + slug + '.jpg', type: 'video/mp4' }));
 const BGLIB = { p: null, user: [], cur: null };
 /* the background to start with: the last one chosen (often the user's own upload), else the built-in one */
@@ -4328,7 +4368,7 @@ $('ezQ').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDe
 function ezShowInfo() {
   const c = S.card;
   const T = Math.round(c.total || S.len);
-  $('ezLen').textContent = `ভিডিও হবে ${bnNum(T)} সেকেন্ড · মিউজিকসহ` + (T > 90 ? ' · লম্বা ভিডিও, বানাতে একটু বেশি সময় লাগবে' : '');
+  $('ezLen').textContent = `ভিডিও হবে ${bnNum(T)} সেকেন্ড · ${ezMusicOn() ? 'মিউজিকসহ' : 'মিউজিক ছাড়া'}` + (T > 90 ? ' · লম্বা ভিডিও, বানাতে একটু বেশি সময় লাগবে' : '');
 }
 async function ezApply() {
   if (!LIB.data) return; const s = +$('ezSurah').value, su = LIB.data.surahs[s - 1];
@@ -4343,7 +4383,8 @@ async function ezApply() {
 async function ezRebuild() {
   const c = S.card; if (!c.verses || !c.verses.length) return;
   const P = ezPrefs(); c.speed = clamp(+P.tsp || 0.8, 0.4, 1.6);
-  if (P.mus != null) S.audio.tracks[1].vol = clamp(+P.mus, 0, 1);   // the remembered music volume and darkness
+  if (P.mus != null) S.audio.tracks[1].vol = clamp(+P.mus, 0, 1);
+  S.audio.tracks[1].mute = P.music === false;   // the remembered music volume and darkness
   if (P.dark != null) { c.panel = clamp(+P.dark, 0, 1); S.fx.vignette = +(0.5 * c.panel).toFixed(2); }
   if (P.ink) c.ink = P.ink; if (P.hl) c.hl = P.hl;   // the remembered colours
   if (P.band != null) c.band = !!P.band; if (P.bandA != null) c.bandA = +P.bandA; if (P.bandW != null) c.bandW = +P.bandW;
@@ -4465,7 +4506,7 @@ function ezStyleUI() {
     box.querySelectorAll('button').forEach(b => b.onclick = () => set(b.dataset.c));
     box.querySelector('input').addEventListener('input', e => set(e.target.value));
   }
-  $('ezMus').addEventListener('input', () => { const v = +$('ezMus').value; S.audio.tracks[1].vol = v; ezSetPref('mus', v); S.audio.tracks[1].mute = false; liveMix(); $('ezMusV').textContent = bnNum(Math.round(v * 100)) + '%'; saveSoon(); });
+  $('ezMus').addEventListener('input', () => { const v = +$('ezMus').value; S.audio.tracks[1].vol = v; ezSetPref('mus', v); if (v > 0 && !ezMusicOn()) { ezSetPref('music', true); } S.audio.tracks[1].mute = false; liveMix(); $('ezMusV').textContent = bnNum(Math.round(v * 100)) + '%'; saveSoon(); });
   $('ezMus').addEventListener('change', () => { try { syncAll(); } catch (e) {} });
 })();
 $('ezDark').addEventListener('input', () => { const v = +$('ezDark').value; S.card.panel = v; ezSetPref('dark', v); $('cardPanel').value = v; S.fx.vignette = +(0.5 * v).toFixed(2); $('ezDarkV').textContent = bnNum(Math.round(v * 100)) + '%'; saveSoon(); });
@@ -4545,6 +4586,7 @@ $('ezCap').addEventListener('input', () => { EZ.capEdited = true; });
 /* the caption for a platform (YouTube gets a title and #Shorts); once edited by hand, the edited text is used everywhere */
 function ezCapFor(p) { if (!EZ.capEdited) $('ezCap').value = ezCaption(p === 'yt' ? 'yt' : 'fb'); return $('ezCap').value; }
 $('ezCopy').onclick = async () => { ezCapFor('fb'); const ok = await ezCopyCap(true); if (ok) { $('ezCopy').textContent = '✓ কপি হয়েছে'; setTimeout(() => { $('ezCopy').textContent = 'ক্যাপশন কপি'; }, 1800); } };
+$('ezRedo').onclick = async () => { EZ.doneSig = ''; await ezDropVoice(); ezStep4UI('pre'); };   // make it again, e.g. with music or voice switched
 $('ezCapBtn').onclick = () => { const open = $('ezCap').hidden; $('ezCap').hidden = !open; $('ezCapArr').textContent = open ? '▴' : '▾'; $('ezCapBtn').classList.toggle('on', open); };
 /* save the finished video to the phone once (gallery in the app, Downloads on the web); later taps reuse it */
 function ezSaveVideo() {
@@ -4585,12 +4627,21 @@ async function ezShareAct(p) {
   } finally { EZ.shareBusy = false; bs.forEach(b => b.disabled = false); }
 }
 document.querySelectorAll('#ezShareBar button[data-p]').forEach(b => b.onclick = () => ezShareAct(b.dataset.p));
-const ezSig = () => { const c = S.card; return JSON.stringify([c.s, c.a, c.b, c.ayahs, c.hook, c.font, c.color, c.ink, c.hl, c.band, c.bandA, c.bandW, c.panel, c.anim, c.cta, BGLIB.cur, S.visAsset, ezPrefs().voice]); };
+const ezSig = () => { const c = S.card; return JSON.stringify([c.s, c.a, c.b, c.ayahs, c.hook, c.font, c.color, c.ink, c.hl, c.band, c.bandA, c.bandW, c.panel, c.anim, c.cta, BGLIB.cur, S.visAsset, ezPrefs().voice, ezMusicOn()]); };
+const ezMusicOn = P => (P || ezPrefs()).music !== false;
+/* what will be heard in the video: music and voice are switched on or off on their own */
+const ezAudTxt = P => { const m = ezMusicOn(P), v = !!P.voice; return m && v ? 'ভয়েস + মিউজিক' : v ? 'শুধু ভয়েস' : m ? 'শুধু মিউজিক' : 'কোনো শব্দ ছাড়া'; };
+function ezApplyMusic() { const on = ezMusicOn(); S.audio.tracks[1].mute = !on; try { liveMix(); } catch (e) {} }
 function ezVoiceUI() {
-  const v = ezPrefs().voice; document.querySelectorAll('#ezVoiceOpts button').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === v));
-  $('ezVoiceSub').textContent = voiceReady() ? 'আয়াত পড়ে শোনাবে' : 'সেটিংসে Cartesia key লাগবে';
+  const P = ezPrefs(), v = !!P.voice, m = ezMusicOn(P);
+  document.querySelectorAll('#ezAudOpts button').forEach(b => b.classList.toggle('on', b.dataset.k === 'voice' ? v : m));
+  $('ezMusSub').textContent = m ? 'চালু' : 'বন্ধ';
+  $('ezVoiceSub').textContent = !v ? 'বন্ধ' : voiceReady() ? 'চালু · আয়াত পড়ে শোনাবে' : 'সেটিংসে Cartesia key লাগবে';
+  if (EZ.s4 === 'pre') { const T = Math.round(S.card.total || S.len); $('ezPreNote').textContent = `ভিডিও হবে ${bnNum(T)} সেকেন্ড · ${ezAudTxt(P)}` + (T > 90 ? ' · লম্বা ভিডিও, একটু বেশি সময় লাগবে' : ''); }
 }
-document.querySelectorAll('#ezVoiceOpts button').forEach(b => b.onclick = () => { const v = b.dataset.v === '1'; ezSetPref('voice', v); if (v && !voiceReady()) openSettings(); ezVoiceUI(); });
+document.querySelectorAll('#ezAudOpts button').forEach(b => b.onclick = () => { const P = ezPrefs();
+  if (b.dataset.k === 'voice') { ezSetPref('voice', !P.voice); if (!P.voice && !voiceReady()) openSettings(); } else { ezSetPref('music', !ezMusicOn(P)); ezApplyMusic(); }
+  ezVoiceUI(); });
 /* what step 4 shows: before (voice choice + export button), while exporting (progress), after (share panel; the export button is gone) */
 function ezStep4UI(state) {
   state = state || (EZ.doneSig && EZ.doneSig === ezSig() ? 'done' : 'pre'); EZ.s4 = state;
@@ -4598,7 +4649,7 @@ function ezStep4UI(state) {
   $('ezNext').style.display = state === 'run' ? 'none' : ''; $('ezBack').textContent = state === 'run' ? 'বাতিল' : '← পেছনে';
   $('ezNext').textContent = state === 'pre' ? 'ভিডিও এক্সপোর্ট করো' : '＋ নতুন ভিডিও';
   if (state === 'done') { $('ezCap').hidden = true; $('ezCapArr').textContent = '▾'; $('ezCapBtn').classList.remove('on'); }
-  if (state === 'pre') { ezVoiceUI(); const T = Math.round(S.card.total || S.len); $('ezPreNote').textContent = `ভিডিও হবে ${bnNum(T)} সেকেন্ড · 720p` + (T > 90 ? ' · লম্বা ভিডিও, একটু বেশি সময় লাগবে' : ''); }
+  if (state === 'pre') { ezApplyMusic(); ezVoiceUI(); }
 }
 function ezFail(msg) { ezStep4UI('pre'); $('ezPreNote').textContent = msg; }
 async function ezExport() {
@@ -4609,13 +4660,14 @@ async function ezExport() {
     const c = S.card, P = ezPrefs();
     if ((c.useLessons || c.useNuzul) && c.aiKey !== `${c.s}:${c.a}-${c.b}` && aiReady()) { $('ezPT').textContent = 'AI লেখা আসছে…'; try { await ezAiFetch(); } catch (e) { console.warn(e); } await ezRebuild(); }
     if (P.voice) {
-      if (!voiceReady()) { openSettings(); return ezFail('ভয়েসের জন্য সেটিংসে Cartesia key আর ভয়েস দিন, অথবা “শুধু মিউজিক” বাছুন'); }
+      if (!voiceReady()) { openSettings(); return ezFail('ভয়েসের জন্য সেটিংসে Cartesia key আর ভয়েস দিন, অথবা ভয়েস বন্ধ করুন'); }
       $('ezPT').textContent = 'ভয়েস তৈরি হচ্ছে…'; c.voice = true; cardSyncUI(); await cardBuild(); pause();
       if (!S.audio.tracks[0].clips.some(cl => cl.cardVoice)) return ezFail('ভয়েস তৈরি হয়নি: ' + ($('cardStatus').textContent || 'আবার চেষ্টা করুন'));
       $('ezPT').textContent = 'ভিডিও তৈরি হচ্ছে…';
     } else if (S.audio.tracks[0].clips.some(cl => cl.cardVoice) || c.voice) { c.voice = false; cardSyncUI(); await cardBuild(); pause(); }
     // quick and smooth on a phone: 720p, 30 fps, every frame rendered exactly
-    $('res').value = '720'; $('fps').value = '30'; $('exMode').value = 'fast'; $('exLoopOnly').checked = false; $('exCaps').checked = true; $('exAudio').checked = true; $('exFade').checked = true; setOutputSize();
+    $('res').value = '720'; $('fps').value = '30'; $('exMode').value = 'fast'; $('exLoopOnly').checked = false; $('exCaps').checked = true; $('exFade').checked = true; setOutputSize();
+    ezApplyMusic(); $('exAudio').checked = ezMusicOn(P) || !!P.voice;   // no sound at all when both are off
     S.lastExport = null; S.cancelExport = false;
     await startFastExport();
     while (S.exporting) await new Promise(r => setTimeout(r, 300));   // the real-time fallback finishes on its own
@@ -4684,7 +4736,7 @@ function ezSetMode(on) {
 $('btnEasyD').onclick = () => ezSetMode(!EZ.on);
 function ezInit() { ezSetMode(EZ.on); }
 
-const APP_VER = '27';
+const APP_VER = '28';
 (function showVersion() { let t = 'ওয়েব ভার্সন ' + APP_VER;
   try { if (window.TFAndroid && TFAndroid.appVersion) t = 'অ্যাপ ভার্সন ' + TFAndroid.appVersion() + ' · ওয়েব ' + APP_VER; } catch (e) {}
   $('appVer').textContent = $('appVer2').textContent = t; })();

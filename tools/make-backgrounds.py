@@ -284,6 +284,7 @@ def make_pattern():
     encode('emerald-pattern', frame)
 
 
-which = sys.argv[1:] or ['mosque', 'golden', 'pattern']
-for w in which:
+if __name__ == '__main__':
+  which = sys.argv[1:] or ['mosque', 'golden', 'pattern']
+  for w in which:
     {'mosque': make_mosque, 'golden': make_golden, 'pattern': make_pattern}[w]()
