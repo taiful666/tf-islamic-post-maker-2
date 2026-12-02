@@ -1183,7 +1183,8 @@ const MOTIONS = [
   { k: 'none', em: '⏸', name: 'নড়াচড়া নেই', d: 'ছবি স্থির থাকবে' },
   { k: 'push', em: '🔍', name: 'ধীরে কাছে আসা', d: 'আস্তে আস্তে জুম' },
   { k: 'float', em: '🌙', name: 'হালকা ভাসমান', d: 'নরম দোলা' },
-  { k: 'pan', em: '⇆', name: 'ধীরে পাশে সরা', d: 'বাঁ থেকে ডানে' }
+  { k: 'pan', em: '⇆', name: 'ধীরে পাশে সরা', d: 'বাঁ থেকে ডানে' },
+  { k: 'live', em: '✨', name: 'জীবন্ত ছবি', d: 'জুম, প্যান আর হালকা দোলা একসাথে' }
 ];
 const defAtmo = () => Object.fromEntries(ATMO.map(a => [a.k, { on: false, vis: true, snd: true, vol: 0.6, den: 1, op: 1, spd: 1, style: a.styles ? a.styles[0][0] : '' }]));
 const defMotion = () => ({ speed: 1, intensity: 1, cam: 'none', panDir: 1 });
@@ -1558,11 +1559,14 @@ function camXform(t) {
   const M = S.motion, W = out.width, I = M.intensity, T = S.mT, L = curLen();
   let s = 1, tx = 0, ty = 0, rot = 0;
   if (!motionOn() || !S.vis) return { s, tx, ty, rot };
-  const p = clamp(T / L);
+  // every move goes out and comes back in whole cycles over the video, so the last frame meets the first and the loop has no jump
+  const span = L * (S.exporting ? M.speed : (CLK.motion ? CLK.motion.sp : M.speed)) || L, n = Math.max(1, Math.round(span / 18)), a = 2 * Math.PI * n * T / Math.max(0.5, span), e = 0.5 - 0.5 * Math.cos(a);
   switch (M.cam) {
-    case 'push': s = 1 + 0.16 * I * easeInOut(p); break;
-    case 'pan': { s = 1 + 0.14 * Math.max(0.3, I); const r = (s - 1) * W / 2 * 0.92; tx = M.panDir * (r - 2 * r * easeInOut(p)); break; }
-    case 'float': { const a = 2 * Math.PI * T; tx = Math.sin(a / 9) * 0.018 * I * W; ty = Math.cos(a / 7) * 0.014 * I * out.height; rot = Math.sin(a / 11) * 0.008 * I; s = 1.04 + 0.025 * I + 0.012 * I * Math.sin(a / 6); break; }
+    case 'push': s = 1 + 0.16 * I * e; break;
+    case 'pan': { s = 1 + 0.14 * Math.max(0.3, I); const r = (s - 1) * W / 2 * 0.92; tx = M.panDir * r * Math.cos(a); break; }
+    case 'float': { tx = Math.sin(a * 2) * 0.018 * I * W; ty = Math.cos(a * 3) * 0.014 * I * out.height; rot = Math.sin(a) * 0.008 * I; s = 1.04 + 0.025 * I + 0.012 * I * Math.sin(a * 4); break; }
+    case 'live': { // a still photo that feels alive: breathes in and out, drifts along a soft figure-eight, tilts a hair
+      s = 1.07 + 0.09 * I * e; tx = Math.sin(a) * 0.028 * I * W; ty = Math.sin(2 * a) * 0.012 * I * out.height; rot = Math.sin(a) * 0.005 * I; break; }
   }
   const need = 1 + Math.max(Math.abs(tx) * 2 / W, Math.abs(ty) * 2 / out.height) + Math.abs(rot) * 1.9;
   return { s: Math.max(s, need), tx, ty, rot };
@@ -3567,6 +3571,17 @@ const cardFont = fs => { const f = reelFont(S.card.font); return `${f[1]} ${fs}p
 const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
 const CV = { dur: 1.8 }, CTA_DUR = 4.2;   // the cover (first frame / thumbnail) and the closing "like · comment · share · follow" card
 /* what the reel shows, in order: occasion of revelation (optional) → the ayahs → lessons (optional) */
+/* short honorifics written in full, on screen and in the voice: (আঃ) → (আলাইহিস সালাম), (সাঃ) → (সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম) … */
+const HONOR = [[/আঃ|আ[.:]|আলাইহিস\s*সালাম/, 'আলাইহিস সালাম'], [/সাঃ|সা[.:]|দঃ|দ[.:]|স[.:]|সঃ|সাল্লাল্লাহু\s*আলাইহি\s*ওয়া\s*সাল্লাম/, 'সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম'],
+  [/রাঃ|রা[.:]|রাদিয়াল্লাহু\s*আনহু/, 'রাদিয়াল্লাহু আনহু'], [/রহঃ|রহ[.:]|রাহিমাহুল্লাহ/, 'রাহিমাহুল্লাহ'], [/সুবঃ|সুবহানাহু\s*ওয়া\s*তাআলা/, 'সুবহানাহু ওয়া তাআলা']];
+function bnHonor(t) {
+  t = String(t || '').normalize('NFC');
+  for (const [re, full] of HONOR) {
+    t = t.replace(new RegExp(`[(\\[]\\s*(?:${re.source})\\s*[)\\]]`, 'g'), `(${full})`);                     // in brackets
+    t = t.replace(new RegExp(`(^|\\s)(?:${re.source.split('|').filter(x => /[ঃ.:]/.test(x)).join('|')})(?=$|[\\s,;।!?)])`, 'g'), `$1(${full})`);   // standing alone: নবী সাঃ বলেছেন
+  }
+  return t.replace(/খ্রিঃ|খৃঃ|খ্রি\.(?=\s)/g, 'খ্রিস্টাব্দ').replace(/(\d|[০-৯])\s*হিঃ/g, '$1 হিজরি');
+}
 function cardCompose(c) {
   if (!c.verses || !c.verses.length) c.verses = (c.kinds && c.kinds.length === c.ayahs.length) ? c.ayahs.filter((_, i) => c.kinds[i] === 'ayah') : c.ayahs.slice();
   const items = [], kinds = [];
@@ -3575,7 +3590,7 @@ function cardCompose(c) {
   if (c.useLessons) c.lessons.filter(l => l.trim()).forEach(l => { items.push(l.trim().replace(/^[০-৯\d]+[।.)]\s*/, '')); kinds.push('lesson'); });   // whole sentences only, no ১। ২।
   if (c.useLessons && (c.dua || '').trim()) { items.push(c.dua.trim().replace(/[।.!]+$/, '') + ' — আমিন।'); kinds.push('dua'); }   // a short dua at the end, so viewers answer "আমিন"
 
-  c.ayahs = items; c.kinds = kinds;
+  c.ayahs = items.map(bnHonor); c.kinds = kinds;
 }
 const cardKinds = c => (c.kinds && c.kinds.length === c.ayahs.length) ? c.kinds : c.ayahs.map(() => 'ayah');
 const cardT0 = c => c.cover ? CV.dur + 0.5 : 1.1;
@@ -3675,7 +3690,7 @@ function lyricLayout(G, toks, F) {
     for (let j = 0; j < p.length - 1; j++) { acc += gl[j]; if (j >= 1 && j <= p.length - 3 && CLAUSE_END.test(bare(toks[p[j]].w))) { const d = Math.abs(acc - tot / 2); if (d < bd) { bd = d; best = j; } } }
     const cut = best >= 0 ? best + 1 : mid; place(p.slice(0, cut)); place(p.slice(cut)); };
   sent.forEach(place);
-  const yC = G.boxTop + (G.boxBot - G.boxTop) * 0.47; let fsMax = 0;
+  const yC = G.boxTop + (G.boxBot - G.boxTop) * 0.4; let fsMax = 0;   // a little above the middle
   const phrases = pieces.map(p => { const f = fit(p) || { k: KMIN, ls: (ctx.font = F(KMIN * u), wrapP(p)) }, fs = f.k * u, lh = fs * 1.42; fsMax = Math.max(fsMax, fs);
     ctx.font = F(fs); const sp = ctx.measureText(' ').width; let top = yC - (f.ls.length - 1) * lh / 2;
     top = Math.max(G.boxTop + lh * 0.5, Math.min(top, G.boxBot - lh * 0.5 - (f.ls.length - 1) * lh));
@@ -3939,7 +3954,9 @@ const pronRe = (k) => new RegExp(`(^|[^${BN_CH}])(${k.replace(/[.*+?^${}()|[\]\\
 let PRON_RE = null;
 function pronUser() { try { return (localStorage.getItem('tfcm_pron') || '').split('\n').map(l => l.split(/\s*[=＝→]\s*/)).filter(x => x.length === 2 && x[0].trim() && x[1].trim()).map(x => [x[0].trim().normalize('NFC'), x[1].trim().normalize('NFC')]); } catch (e) { return []; } }
 function ttsText(t) {
-  t = String(t || '').normalize('NFC');
+  t = bnHonor(t).replace(/\((আলাইহিস সালাম|সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম|রাদিয়াল্লাহু আনহু|রাহিমাহুল্লাহ|সুবহানাহু ওয়া তাআলা)\)/g, '$1');
+  // "ঃ" at the end of a word is a colon here (বললঃ, বলুনঃ) — said as a pause, not an "h"; in বস্তুতঃ / সম্ভবতঃ / পুনঃ it is silent
+  t = t.replace(new RegExp(`([${BN_CH}]+?)ঃ(?=$|[^${BN_CH}])`, 'g'), (m, w) => w === 'পুন' ? 'পুনো' : /ত$/.test(w) ? w : w + ':');
   for (const [a, b] of pronUser()) t = t.replace(pronRe(a), (m, p) => p + b);   // the owner's own fixes (Settings) come first
   if (!PRON_RE) { const M = {}; for (const [k, v] of Object.entries(PRON_WORDS)) M[k.normalize('NFC')] = v.normalize('NFC'); PRON_RE = { M, re: new RegExp(`(^|[^${BN_CH}\\-])(${Object.keys(M).sort((a, b) => b.length - a.length).join('|')})(?=$|[^${BN_CH}])(?!-দেবী)`, 'g') }; }   // not the second half of a pair (হাঁক-ডাক, দল-বল) nor দেব-দেবী
   t = t.replace(PRON_RE.re, (m, p, w) => p + (PRON_RE.M[w] || w));
@@ -4232,7 +4249,7 @@ async function useBg(b, el) {
     // always fill the frame (crop to the chosen shape); built-in clips play as they are, the user's own clips play in slow motion with a soft loop
     S.fit = 'cover'; S.zoom = 1; S.panX = 0; S.panY = 0;
     V.preset = vid ? (b.builtin || b.baked ? { mode: 'cut', speed: 1 } : { mode: 'smart', speed: 0.6, xfade: 1, maxLen: 20 }) : null;
-    if (!vid && S.motion.cam === 'none') { S.motion.cam = 'push'; S.motion.base = 0.6; S.motion.speed = +(0.6 * bgMul()).toFixed(3); }   // a still photo drifts in slowly
+    if (!vid) { S.motion.cam = 'live'; S.motion.intensity = Math.max(1, S.motion.intensity); S.motion.base = 1; S.motion.speed = +(1 * bgMul()).toFixed(3); }   // a still photo always moves (zoom, drift, tilt), so it never looks frozen
     if (vid && (b.builtin || b.baked)) S.motion.cam = 'none';
     await loadVisual(new File([blob], b.name + '.' + ext, { type }));
     V.preset = null; BGLIB.cur = b.id; try { localStorage.setItem('tfcm_bg_cur', b.id); } catch (e) {}
@@ -4708,7 +4725,7 @@ function ezCaption(plat) {
   const nums = `${bnNum(c.s)}:${bnNum(c.a)}${c.b > c.a ? '–' + bnNum(c.b) : ''}`;
   if (yt) { let t = `${coverHook(c)} | সূরা ${c.sname} ${nums}`; if (t.length > 88) t = t.slice(0, 87) + '…'; L.push(t + ' #Shorts'); }
   else L.push('🌙 ' + coverHook(c));
-  L.push(''); L.push('📖 “' + c.verses.join(' ') + '”'); L.push('— ' + cardRefText(c));
+  L.push(''); L.push('📖 “' + bnHonor(c.verses.join(' ')) + '”'); L.push('— ' + cardRefText(c));
   if (c.useNuzul && c.nuzul) { L.push(''); L.push('📜 শানে নুযূল: ' + c.nuzul + (c.nuzulSrc ? ` (${c.nuzulSrc})` : '')); }
   if (c.useLessons && c.lessons.length) { L.push(''); L.push('🌿 এই আয়াত থেকে আমাদের শিক্ষা:'); c.lessons.forEach(l => L.push('✅ ' + l)); }
   if (c.dua) { L.push(''); L.push('🤲 ' + c.dua); L.push('— কমেন্টে লিখুন “আমিন”।'); }
@@ -4884,7 +4901,7 @@ function ezSetMode(on) {
 $('btnEasyD').onclick = () => ezSetMode(!EZ.on);
 function ezInit() { ezSetMode(EZ.on); }
 
-const APP_VER = '30';
+const APP_VER = '31';
 (function showVersion() { let t = 'ওয়েব ভার্সন ' + APP_VER;
   try { if (window.TFAndroid && TFAndroid.appVersion) t = 'অ্যাপ ভার্সন ' + TFAndroid.appVersion() + ' · ওয়েব ' + APP_VER; } catch (e) {}
   $('appVer').textContent = $('appVer2').textContent = t; })();
