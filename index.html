@@ -471,6 +471,14 @@ body.easy .brand .bname{display:inline}
 .ez-r span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#cfd2db}
 .ez-r mark{background:rgba(251,191,36,.3);color:#fff;border-radius:3px}
 .ez-r.ai{text-align:center;color:#ddd2ff;font-weight:600}
+.ez-r.used{opacity:.6;border-style:dashed}
+.ez-r b i{font-style:normal;float:right;font-size:11.5px;font-weight:600;padding:0 7px;border-radius:9px;background:rgba(34,197,94,.16);color:#86efac}
+.ez-r.used b i{background:rgba(148,163,184,.18);color:#cbd5e1}
+.ez-sec{display:flex;justify-content:space-between;align-items:center;margin:10px 2px 6px;font:700 13.5px "Hind Siliguri",sans-serif;color:#e9e3ff}
+.ez-sec.used{width:100%;border:1px solid var(--line2);background:transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:#cbd5e1}
+.ez-rnd{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.ez-rnd .ez-chip{margin:0;height:40px;justify-content:center}
+.ez-rnd #ezMode.on{border-color:#a78bfa;color:#ede9fe;background:rgba(139,92,246,.22)}
 .ez-fonts{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .ez-fonts::-webkit-scrollbar{display:none}
 .ez-fonts button{flex:none;min-width:84px;height:54px;border-radius:10px;border:1.5px solid var(--line2);background:var(--field);color:#e8eaef;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0 10px}
@@ -665,6 +673,7 @@ body.easy:not(.has-vis) .ez-seek,body.easy.ez-kb .ez-seek,body.exporting .ez-see
         <div class="ez-pg" id="ez2">
           <div class="ez-pick"><select id="ezSurah" class="ez-sel" aria-label="সূরা"></select><select id="ezA" class="ez-sel ez-n" aria-label="আয়াত"></select><select id="ezB" class="ez-sel ez-n" aria-label="পর্যন্ত"></select></div>
           <div class="ez-find"><select id="ezTopic" class="ez-sel" aria-label="বিষয়"></select><input type="search" id="ezQ" class="ez-in" placeholder="খুঁজুন: ২:২৫৫ বা শব্দ" autocomplete="off" enterkeyhint="search"></div>
+          <div class="ez-rnd"><button type="button" class="ez-chip" id="ezRnd">🎲 র‍্যান্ডম আয়াত</button><button type="button" class="ez-chip" id="ezMode"></button></div>
           <div class="ez-h">লেখার গতি <b id="ezTSpV"></b></div>
           <input type="range" id="ezTSp" class="ez-range" min="0.4" max="1.6" step="0.05" aria-label="লেখার গতি">
           <p class="ez-note" id="ezLen"></p>
@@ -797,7 +806,7 @@ body.easy:not(.has-vis) .ez-seek,body.easy.ez-kb .ez-seek,body.exporting .ez-see
         <div id="cardBody" style="display:none">
           <div class="cardref" id="cardRef"></div>
           <div class="field wide"><label>শিরোনাম</label><input type="text" id="cardTitle" placeholder="শিরোনাম (ঐচ্ছিক)"></div>
-          <div class="field wide"><label>অ্যানিমেশন</label><select id="cardAnim"><option value="scroll">নিচ থেকে উপরে চলবে</option><option value="rise">শব্দে শব্দে বসবে</option><option value="lyric">লিরিক্স স্টাইল</option><option value="fade">লাইনে লাইনে ভেসে ওঠা</option><option value="karaoke">কারাওকে (পড়া শব্দ রঙিন)</option><option value="type">টাইপরাইটার</option><option value="spot">আলো পড়া লাইন</option><option value="glow">শান্ত ভাসমান</option></select></div>
+          <div class="field wide"><label>অ্যানিমেশন</label><select id="cardAnim"></select></div>
           <div class="field"><label>পেছনে ছায়া</label><input type="range" id="cardPanel" min="0" max="1" step="0.02"><span class="val" id="cardPanelV"></span></div>
           <div class="field"><label>গতি</label><input type="range" id="cardSpeed" min="0.5" max="2" step="0.05"><span class="val" id="cardSpeedV"></span></div>
           <div class="field"><label>শেষে থামা</label><input type="range" id="cardHold" min="1" max="10" step="0.5"><span class="val" id="cardHoldV"></span></div>
@@ -3243,7 +3252,7 @@ function applyProject(d) {
   const A = defAudio();
   if (d.audio) { Object.assign(A.duck, d.audio.duck || {}); if (d.audio.fx && d.audio.fx.on != null) A.fx.on = !!d.audio.fx.on;
     (d.audio.tracks || []).slice(0, 2).forEach((t, i) => { if (!t) return; if (t.vol != null) A.tracks[i].vol = clamp(+t.vol, 0, 8); A.tracks[i].mute = !!t.mute; if (t.norm != null) A.tracks[i].norm = !!t.norm;
-      A.tracks[i].clips = (t.clips || []).filter(c => c && c.asset).map(c => ({ id: c.id || uid(), asset: c.asset, start: Math.max(0, +c.start || 0), offset: Math.max(0, +c.offset || 0), dur: Math.max(0.05, +c.dur || 1), fi: +c.fi || 0, fo: +c.fo || 0, gain: c.gain == null ? 1 : clamp(+c.gain, 0, 4) })); }); }
+      A.tracks[i].clips = (t.clips || []).filter(c => c && c.asset).map(c => ({ id: c.id || uid(), asset: c.asset, start: Math.max(0, +c.start || 0), offset: Math.max(0, +c.offset || 0), dur: Math.max(0.05, +c.dur || 1), fi: +c.fi || 0, fo: +c.fo || 0, gain: c.gain == null ? 1 : clamp(+c.gain, 0, 4), cardVoice: !!c.cardVoice })); }); }
   S.audio = A; S.selClip = null; S.selCue = -1;
   if (d.m) for (const k of MKEYS) if (d.m[k] != null) S[k] = d.m[k];
   if (d.v) { for (const k of ['mode', 'xfade', 'speed']) if (d.v[k] != null) V[k] = d.v[k]; pendingTrim = d.v.trimIn != null ? { a: d.v.trimIn, b: d.v.trimOut } : null; }
@@ -3530,9 +3539,9 @@ document.querySelectorAll('.libseg [data-lib]').forEach(b => b.onclick = () => {
 document.querySelectorAll('[data-tab="library"]').forEach(b => b.addEventListener('click', () => libLoad().then(() => { if (!$('libList').children.length) renderLibList(); renderLibCont(); }).catch(e => console.warn(e))));
 
 /* ================= Ayah reel / post card (Library → রিল / পোস্ট) ================= */
-const defCard = () => ({ on: false, s: 0, a: 0, b: 0, ayahs: [], arabic: [], title: '', anim: 'scroll', panel: 0.6, speed: 1, hold: 3.5, logo: true, showRef: true, showArabic: false,
+const defCard = () => ({ on: false, s: 0, a: 0, b: 0, ayahs: [], arabic: [], title: '', anim: 'calm', panel: 0.6, speed: 1, hold: 3.5, logo: true, showRef: true, showArabic: false,
   footer: 'প্রশান্তির বার্তা', voice: false, readRef: true, spans: null, refSpan: null, voiceKey: '', total: 0,
-  verses: [], kinds: [], lessons: [], nuzul: '', nuzulSrc: '', useLessons: false, useNuzul: false, hook: '', aiKey: '', cover: true, cta: true, ctaSt: 0,
+  verses: [], kinds: [], lessons: [], nuzul: '', nuzulSrc: '', useLessons: false, useNuzul: false, hook: '', aiKey: '', question: '', dua: '', tags: [], cover: true, cta: true, ctaSt: 0,
   font: 'Hind Siliguri', fontPicked: false, color: 'white' });
 /* fonts and text colours for the reel; all fonts are inside fonts/offline-fonts.css, so they work without internet */
 const REEL_FONTS = [['Hind Siliguri', 700, 'সাধারণ'], ['Galada', 400, 'ক্যালিগ্রাফি'], ['Atma', 700, 'হাতের লেখা'], ['Tiro Bangla', 400, 'ক্লাসিক'],
@@ -3544,8 +3553,12 @@ const cardCol = c => { const b = REEL_COLORS[c.color] || REEL_COLORS.white; retu
 const REEL_COLORS = { white: ['#ffffff', '#f8dc92', 'সাদা'], gold: ['#ffe6a6', '#ffffff', 'সোনালি'], green: ['#e2fbe9', '#86e0a8', 'সবুজ'],
   sky: ['#e6f3ff', '#8fd0ff', 'আকাশি'], rose: ['#ffe6ef', '#ff9ec4', 'গোলাপি'], amber: ['#fff0da', '#ffb45e', 'কমলা'] };
 /* how the text comes in: [name, layout it uses] */
-const CARD_ANIMS = { scroll: ['নিচ থেকে উপরে', 'scroll'], rise: ['শব্দে শব্দে', 'rise'], lyric: ['লিরিক্স', 'lyric'], glow: ['শান্ত ভাসমান', 'lyric'],
-  fade: ['লাইনে লাইনে', 'rise'], karaoke: ['কারাওকে', 'rise'], type: ['টাইপরাইটার', 'rise'], spot: ['আলো পড়া লাইন', 'scroll'] };
+/* the "lyric" layout always shows one whole sentence at a time (never half a sentence), so any frame of the video can be read on its own */
+const CARD_ANIMS = { calm: ['পূর্ণ বাক্য · কোমল ভেসে ওঠা', 'lyric'], zoom: ['পূর্ণ বাক্য · ধীরে কাছে আসা', 'lyric'], slide: ['পূর্ণ বাক্য · পাশ থেকে আসা', 'lyric'],
+  bloom: ['পূর্ণ বাক্য · আলোয় ফুটে ওঠা', 'lyric'], lyric: ['লিরিক্স · পড়া শব্দ রঙিন', 'lyric'], glow: ['শান্ত ভাসমান', 'lyric'],
+  scroll: ['নিচ থেকে উপরে', 'scroll'], rise: ['শব্দে শব্দে', 'rise'], fade: ['লাইনে লাইনে', 'rise'], karaoke: ['কারাওকে', 'rise'], type: ['টাইপরাইটার', 'rise'], spot: ['আলো পড়া লাইন', 'scroll'] };
+const isLyricAnim = a => CARD_ANIMS[a] && CARD_ANIMS[a][1] === 'lyric';
+$('cardAnim').innerHTML = Object.entries(CARD_ANIMS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
 const reelFont = f => REEL_FONTS.find(x => x[0] === f) || REEL_FONTS[0];
 const cardFont = fs => { const f = reelFont(S.card.font); return `${f[1]} ${fs}px ${fontStack(f[0])}`; };
 const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
@@ -3556,13 +3569,15 @@ function cardCompose(c) {
   const items = [], kinds = [];
   if (c.useNuzul && (c.nuzul || '').trim()) { items.push(c.nuzul.trim()); kinds.push('nuzul'); }
   c.verses.forEach(v => { items.push(v); kinds.push('ayah'); });
-  if (c.useLessons) c.lessons.filter(l => l.trim()).forEach((l, i) => { items.push(bnNum(i + 1) + '। ' + l.trim()); kinds.push('lesson'); });
+  if (c.useLessons) c.lessons.filter(l => l.trim()).forEach(l => { items.push(l.trim().replace(/^[০-৯\d]+[।.)]\s*/, '')); kinds.push('lesson'); });   // whole sentences only, no ১। ২।
+  if (c.useLessons && (c.dua || '').trim()) { items.push(c.dua.trim().replace(/[।.!]+$/, '') + ' — আমিন।'); kinds.push('dua'); }   // a short dua at the end, so viewers answer "আমিন"
+
   c.ayahs = items; c.kinds = kinds;
 }
 const cardKinds = c => (c.kinds && c.kinds.length === c.ayahs.length) ? c.kinds : c.ayahs.map(() => 'ayah');
 const cardT0 = c => c.cover ? CV.dur + 0.5 : 1.1;
 function cardFinish(c, tEnd) { c.ctaSt = +(tEnd + (c.hold || 3)).toFixed(2); c.total = +(c.ctaSt + (c.cta ? CTA_DUR : 0)).toFixed(2); }
-const SEC_LABEL = { nuzul: 'শানে নুযূল', ayah: 'পবিত্র কুরআনের বাণী', lesson: 'আয়াতের শিক্ষা' };
+const SEC_LABEL = { nuzul: 'শানে নুযূল', ayah: 'পবিত্র কুরআনের বাণী', lesson: 'আয়াতের শিক্ষা', dua: 'আসুন দোয়া করি' };
 function cardSection(c, t) {
   const k = cardKinds(c); if (!k.some(x => x !== 'ayah') || !c.spans) return null;
   let i = 0; for (let j = 0; j < k.length; j++) if (t >= c.spans[j].st - 0.5) i = j;
@@ -3634,24 +3649,36 @@ function cardLayout(W, H, mode) {
       ln.y = top + lh * (li + 0.5); ln.xs = ln.map((k, j) => { const xx = x; x += wd[j] + sp; return xx; }); }); }
   CARD.L = { G, toks, pages, lines, fs, lh, arLines, arH, mode }; CARD.key = key; return CARD.L;
 }
-/* lyrics style: the ayah is cut into short phrases (at commas / dari or every few words); each phrase is shown on its own, big and centred */
+/* lyrics style: one whole sentence at a time, never half a sentence — the text is cut only at a full stop (দাঁড়ি, ?, !) or where an ayah /
+   lesson ends. Each sentence gets the biggest size that fits; a sentence too long for the screen even when small is cut at the comma
+   nearest its middle, so every piece is still a complete clause that can be read on its own. */
+const SENT_END = /[।!?](["”“'’)]*)$/, CLAUSE_END = /[,;:—–](["”“'’)]*)$/;
+const bare = w => w.replace(/[”“"]/g, '');
 function lyricLayout(G, toks, F) {
-  const u = G.u, phr = []; let cur = [];
-  toks.forEach((t, i) => { cur.push(i); const nx = toks[i + 1], w = t.w.replace(/[”“"]/g, '');
-    if (!nx || nx.ai !== t.ai || (/[,;।!?:—]$/.test(w) && cur.length >= 3) || cur.length >= 5) { phr.push(cur); cur = []; } });
-  // a very short tail (1–2 words) joins the phrase before it, if that one is short enough
-  for (let i = phr.length - 1; i > 0; i--) if (phr[i].length <= 2 && toks[phr[i][0]].ai === toks[phr[i - 1][0]].ai && phr[i - 1].length <= 5) { phr[i - 1] = phr[i - 1].concat(phr[i]); phr.splice(i, 1); }
-  const maxW = G.maxW * 0.96, maxLines = 3; let k = G.r > 1.5 ? 84 : G.r > 1.1 ? 74 : 66;
+  const u = G.u, sent = []; let cur = [];
+  toks.forEach((t, i) => { cur.push(i); const nx = toks[i + 1], w = bare(t.w);
+    if (!nx || nx.ai !== t.ai || (SENT_END.test(w) && !/^[০-৯\d]+[।.]$/.test(w))) { sent.push(cur); cur = []; } });
+  const boxH = (G.boxBot - G.boxTop) * 0.96, maxW = G.maxW * 0.96, K0 = G.r > 1.5 ? 80 : G.r > 1.1 ? 70 : 62, KMIN = G.r > 1.1 ? 42 : 36;
   // wrap, then even the lines out (no single word left alone on the last line)
   const wrapP = p => { const tk = p.map(i => toks[i]); let ls = wrapToks(tk, maxW); if (ls.length > 1) { let lo = maxW * 0.4, hi = maxW;
       for (let it = 0; it < 12; it++) { const mid = (lo + hi) / 2; if (wrapToks(tk, mid).length <= ls.length) hi = mid; else lo = mid; } ls = wrapToks(tk, hi); }
     return ls.map(ln => ln.map(j => p[j])); };
-  for (; k > 46; k -= 2) { ctx.font = F(k * u); if (phr.every(p => wrapP(p).length <= maxLines)) break; }
-  const fs = k * u, lh = fs * 1.42; ctx.font = F(fs); const sp = ctx.measureText(' ').width, yC = G.boxTop + (G.boxBot - G.boxTop) * 0.47;
-  const phrases = phr.map(p => { const ls = wrapP(p), top = yC - (ls.length - 1) * lh / 2;
-    return { toks: p, lines: ls.map((ln, li) => { const wd = ln.map(i => ctx.measureText(toks[i].w).width), lw = wd.reduce((a, b) => a + b, 0) + sp * (ln.length - 1); let x = G.cx - lw / 2;
+  // the biggest size at which the sentence fits: up to 4 lines when big, up to 7 when small
+  const fit = p => { for (let k = K0; k >= KMIN; k -= 2) { ctx.font = F(k * u); const ls = wrapP(p), lh = k * u * 1.42;
+      if (ls.length <= (k >= 56 ? 4 : 7) && ls.length * lh <= boxH) return { k, ls }; } return null; };
+  // a sentence that does not fit even small: cut at the comma nearest its middle (or, with no comma, at the middle word)
+  const pieces = []; const place = p => { const f = fit(p); if (f || p.length < 4) { pieces.push(p); return; }
+    const gl = p.map(i => gLen(toks[i].w)), tot = gl.reduce((a, b) => a + b, 0); let acc = 0, best = -1, bd = 1e9, mid = Math.floor(p.length / 2);
+    for (let j = 0; j < p.length - 1; j++) { acc += gl[j]; if (j >= 1 && j <= p.length - 3 && CLAUSE_END.test(bare(toks[p[j]].w))) { const d = Math.abs(acc - tot / 2); if (d < bd) { bd = d; best = j; } } }
+    const cut = best >= 0 ? best + 1 : mid; place(p.slice(0, cut)); place(p.slice(cut)); };
+  sent.forEach(place);
+  const yC = G.boxTop + (G.boxBot - G.boxTop) * 0.47; let fsMax = 0;
+  const phrases = pieces.map(p => { const f = fit(p) || { k: KMIN, ls: (ctx.font = F(KMIN * u), wrapP(p)) }, fs = f.k * u, lh = fs * 1.42; fsMax = Math.max(fsMax, fs);
+    ctx.font = F(fs); const sp = ctx.measureText(' ').width; let top = yC - (f.ls.length - 1) * lh / 2;
+    top = Math.max(G.boxTop + lh * 0.5, Math.min(top, G.boxBot - lh * 0.5 - (f.ls.length - 1) * lh));
+    return { toks: p, fs, lh, lines: f.ls.map((ln, li) => { const wd = ln.map(i => ctx.measureText(toks[i].w).width), lw = wd.reduce((a, b) => a + b, 0) + sp * (ln.length - 1); let x = G.cx - lw / 2;
       return { ks: ln, wd, xs: ln.map((_, j) => { const xx = x; x += wd[j] + sp; return xx; }), y: top + li * lh }; }) }; });
-  return { G, toks, phrases, fs, lh, mode: 'lyric', arLines: [], arH: 0, pages: [], lines: [] };
+  return { G, toks, phrases, fs: fsMax || KMIN * u, lh: (fsMax || KMIN * u) * 1.42, mode: 'lyric', arLines: [], arH: 0, pages: [], lines: [] };
 }
 /* wrap each part (occasion / ayahs / lessons) on its own lines, so a line never mixes two parts */
 function wrapBlocks(toks, maxW) { const out = []; let i = 0;
@@ -3684,7 +3711,7 @@ function toneLight(t, G, H) {
 function drawCard(t) {
   const c = S.card; if (!c || !c.on || !c.ayahs || !c.ayahs.length) return;
   cardTiming(c);
-  const W = out.width, H = out.height, all = CARD.force, anim = all ? 'rise' : (CARD_ANIMS[c.anim] ? c.anim : 'scroll'), mode = all ? 'rise' : CARD_ANIMS[anim][1];
+  const W = out.width, H = out.height, all = CARD.force, anim = all ? 'rise' : (CARD_ANIMS[c.anim] ? c.anim : 'calm'), mode = all ? 'rise' : CARD_ANIMS[anim][1];
   const lt0 = toneLight(t, cardGeom(W, H), H), light = (c.ink || c.hl) ? false : lt0, L = cardLayout(W, H, mode), G = L.G, u = G.u, col = cardCol(c);   // chosen colours are used as they are
   const P = light ? { ink: '#0d2a1b', dim: 'rgba(13,42,27,.58)', gold: '#6b4410', sh: 'rgba(255,255,255,.9)', scrim: '255,255,255', ol: 'rgba(255,255,255,.55)' }
                   : { ink: col[0], dim: hexA(col[0], 0.62), gold: col[1], sh: 'rgba(0,0,0,.9)', scrim: '0,0,0', ol: 'rgba(0,0,0,.5)' };
@@ -3700,7 +3727,7 @@ function drawCard(t) {
       ctx.fillStyle = bg; ctx.fillRect(0, a0, W, a1 - a0); } }
   const sh = (on, b) => { if (on) { ctx.shadowColor = P.sh; ctx.shadowBlur = (b || 16) * u; ctx.shadowOffsetY = (light ? 0 : 3) * u; } else { ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; } };
   ctx.lineJoin = 'round'; ctx.miterLimit = 2;
-  const word = (w, x, y) => { ctx.save(); ctx.shadowColor = 'transparent'; ctx.strokeStyle = P.ol; ctx.lineWidth = Math.max(2, L.fs * 0.07); ctx.strokeText(w, x, y); ctx.restore(); ctx.fillText(w, x, y); };
+  let curFs = 0; const word = (w, x, y) => { ctx.save(); ctx.shadowColor = 'transparent'; ctx.strokeStyle = P.ol; ctx.lineWidth = Math.max(2, (curFs || L.fs) * 0.07); ctx.strokeText(w, x, y); ctx.restore(); ctx.fillText(w, x, y); };
   if (c.logo && CARD.logo) { const a = all ? 1 : easeOut(clamp((ti - 0.1) / 0.8)), s = 0.85 + 0.15 * easeOutBack(a), r = G.logoR * s;
     ctx.globalAlpha = a; ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 22 * u; ctx.drawImage(CARD.logo, G.cx - r, G.logoY - r, r * 2, r * 2); ctx.restore(); }
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -3719,26 +3746,33 @@ function drawCard(t) {
   const lastEnd = c.spans[c.spans.length - 1].en;
   ctx.font = cardFont(L.fs); ctx.textAlign = 'left';
   if (mode === 'lyric') {
-    // lyrics: one phrase at a time, calm. "lyric": the words come in one after another as they are read and the word being read glows;
-    // "glow": the whole phrase rises softly into view and each word brightens as it is read. The old phrase drifts up and fades before the new one settles.
+    // one whole sentence at a time: it comes in as a whole, stays while it is read, then leaves before the next one comes.
+    // calm: rises softly · zoom: slowly comes closer while it is shown · slide: comes in from the side · bloom: opens out of a soft light
+    // lyric: like calm, the word being read glows · glow: like calm, each word brightens as it is read
     const ph = L.phrases, pst = ph.map(p => tokT(p.toks[0]) - 0.6); let pi = 0; for (let i = 0; i < ph.length; i++) if (t >= pst[i]) pi = i;
-    const nextT = k => k + 1 < L.toks.length ? tokT(k + 1) : lastEnd, glow = anim === 'glow', EXIT = 0.6;
-    { const ys = ph[pi].lines.map(l => l.y); band(Math.min(...ys) - L.lh * 0.3, Math.max(...ys) + L.lh * 0.3, inA); }
+    const nextT = k => k + 1 < L.toks.length ? tokT(k + 1) : lastEnd, EXIT = 0.6, hlOn = anim === 'lyric' || anim === 'glow', endT = (c.ctaSt || lastEnd + 2);
+    { const p = ph[pi], ys = p.lines.map(l => l.y); band(Math.min(...ys) - p.lh * 0.3, Math.max(...ys) + p.lh * 0.3, inA); }
     ctx.textAlign = 'center';
     for (const j of [pi - 1, pi]) { if (j < 0) continue; const p = ph[j], exiting = j < pi, ex = exiting ? easeInOut(clamp((t - pst[pi]) / EXIT)) : 0; if (ex >= 1) continue;
-      const pin = glow ? easeOut(clamp((t - pst[j] - EXIT * 0.55) / 1.1)) : 1; let n = 0;
+      const ain = exiting ? 1 : clamp((t - pst[j] - EXIT * 0.55) / (anim === 'bloom' ? 1.3 : 1.0)); if (ain <= 0) continue;
+      const ea = easeOut(ain), fs = p.fs, y0 = p.lines[0].y, y1 = p.lines[p.lines.length - 1].y, pcY = (y0 + y1) / 2;
+      let dx = 0, dy = 0, sc = 1, glowB = 0;
+      if (anim === 'zoom') { const until = j + 1 < ph.length ? pst[j + 1] : endT, pr = clamp((t - pst[j]) / Math.max(1, until - pst[j])); sc = 0.94 + 0.08 * easeInOut(pr) + 0.03 * ex; }
+      else if (anim === 'slide') { dx = (1 - ea) * W * 0.16 - ex * W * 0.16; }
+      else if (anim === 'bloom') { sc = 1.07 - 0.07 * ea + 0.02 * ex; glowB = (1 - ea) * 46; }
+      else { dy = (1 - ea) * fs * (anim === 'glow' ? 0.25 : 0.35) - ex * fs * 0.45; sc = anim === 'lyric' ? 0.94 + 0.06 * easeOutBack(ain) : 0.97 + 0.03 * ea; }
+      const A0 = ea * (1 - ex) * inA; if (A0 <= 0.003) continue;
+      ctx.save(); ctx.translate(G.cx + dx, pcY + dy); ctx.scale(sc, sc); ctx.translate(-G.cx, -pcY); ctx.font = cardFont(fs); curFs = fs;
       for (const ln of p.lines) ln.ks.forEach((k, m) => {
-        const a = exiting ? 1 : glow ? pin : clamp((t - pst[j] - EXIT * 0.55 - 0.11 * n++) / 0.75); if (a <= 0) return;
-        const wt = tokT(k), ea = easeOut(a), nt = nextT(k), sc = exiting ? 1 - 0.03 * ex : glow ? 0.96 + 0.04 * ea : 0.9 + 0.1 * easeOutBack(a);
-        const rd = exiting ? 1 : clamp((t - wt + 0.1) / 0.45), hlA = exiting ? 0 : t < wt - 0.1 ? 0 : t < nt ? clamp((t - wt + 0.1) / 0.3) : clamp(1 - (t - nt) / 0.6);
-        const cx = ln.xs[m] + ln.wd[m] / 2, cy = ln.y + (1 - ea) * L.fs * (glow ? 0.25 : 0.35) - ex * L.fs * 0.45;
-        const A0 = ea * (1 - ex) * inA; ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc);
-        sh(true, 18); ctx.fillStyle = P.ink; ctx.globalAlpha = A0 * (0.62 + 0.38 * rd); word(L.toks[k].w, 0, 0);
-        if (hlA > 0.01) { ctx.globalAlpha = A0 * hlA * (glow ? 0.75 : 1); ctx.shadowColor = light ? 'rgba(255,255,255,.9)' : 'rgba(248,200,100,.7)'; ctx.shadowBlur = 26 * u; ctx.shadowOffsetY = 0; ctx.fillStyle = P.gold; ctx.fillText(L.toks[k].w, 0, 0); }
-        ctx.restore(); }); }
-    // a thin gold line under the phrase grows with the reading
+        const wt = tokT(k), nt = nextT(k), cx = ln.xs[m] + ln.wd[m] / 2;
+        const rd = !hlOn || exiting ? 1 : clamp((t - wt + 0.1) / 0.45), hlA = !hlOn || exiting ? 0 : t < wt - 0.1 ? 0 : t < nt ? clamp((t - wt + 0.1) / 0.3) : clamp(1 - (t - nt) / 0.6);
+        sh(true, 18); if (glowB > 0.5) { ctx.shadowColor = light ? 'rgba(255,255,255,.95)' : hexA(col[1], 0.9); ctx.shadowBlur = (18 + glowB) * u; ctx.shadowOffsetY = 0; }
+        ctx.fillStyle = P.ink; ctx.globalAlpha = A0 * (hlOn ? 0.62 + 0.38 * rd : 1); word(L.toks[k].w, cx, ln.y);
+        if (hlA > 0.01) { ctx.globalAlpha = A0 * hlA * (anim === 'glow' ? 0.75 : 1); ctx.shadowColor = light ? 'rgba(255,255,255,.9)' : 'rgba(248,200,100,.7)'; ctx.shadowBlur = 26 * u; ctx.shadowOffsetY = 0; ctx.fillStyle = P.gold; ctx.fillText(L.toks[k].w, cx, ln.y); } });
+      ctx.restore(); curFs = 0; }
+    // a thin line under the sentence grows with the reading
     const cp = ph[pi], last = cp.lines[cp.lines.length - 1], pr = clamp((t - tokT(cp.toks[0])) / Math.max(0.3, nextT(cp.toks[cp.toks.length - 1]) - tokT(cp.toks[0])));
-    if (t >= pst[pi] + EXIT * 0.55) { const hw = 110 * u * easeInOut(pr), y = last.y + L.lh * 0.62; ctx.globalAlpha = 0.8 * inA * clamp((t - pst[pi] - EXIT * 0.55) / 0.6); ctx.strokeStyle = P.gold; ctx.lineWidth = 2.4 * u; ctx.lineCap = 'round';
+    if (anim !== 'slide' && t >= pst[pi] + EXIT * 0.55) { const hw = 110 * u * easeInOut(pr), y = last.y + cp.lh * 0.62; ctx.globalAlpha = 0.8 * inA * clamp((t - pst[pi] - EXIT * 0.55) / 0.6); ctx.strokeStyle = P.gold; ctx.lineWidth = 2.4 * u; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(G.cx - hw, y); ctx.lineTo(G.cx + hw, y); ctx.stroke(); }
     ctx.textAlign = 'left';
   } else if (mode === 'rise') {
@@ -3845,9 +3879,16 @@ function drawCta(dt, c, W, H, u, col) {
   const A = easeOut(clamp(dt / 0.5)), cx = W / 2; ctx.save(); ctx.textBaseline = 'middle';
   ctx.globalAlpha = 0.42 * A; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   ctx.globalAlpha = A; ctx.textAlign = 'center'; ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 18 * u;
-  ctx.font = `${70 * u}px ${fontStack('Galada')}`; ctx.fillStyle = col[1]; ctx.fillText('ভালো লাগলে…', cx, H * 0.3); ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
-  const rows = [['heart', 'লাইক দিন', '#ff4f74'], ['chat', 'কমেন্টে লিখুন “আমিন”', '#3fa9f5'], ['share', 'শেয়ার করে সবাইকে জানান', '#2fbf71'], ['plus', `ফলো করুন · ${(c.footer || 'প্রশান্তির বার্তা').trim()}`, '#e0a526']];
-  const rw = W * 0.8, rh = 112 * u, gap = 30 * u, y0 = H * 0.39;
+  const q = (c.question || '').trim(), qy = H * (W / H > 0.7 ? 0.2 : 0.24);
+  ctx.font = `${70 * u}px ${fontStack('Galada')}`; ctx.fillStyle = col[1]; ctx.fillText(q ? 'আপনার কাছে প্রশ্ন' : 'ভালো লাগলে…', cx, q ? qy : H * 0.3);
+  // the comment question (from the AI), big and readable, so people answer it
+  let rowsY = H * 0.39;
+  if (q) { const qa = clamp((dt - 0.15) / 0.5); ctx.globalAlpha = A * qa; ctx.fillStyle = '#ffffff'; let fq = 54; ctx.font = `700 ${fq * u}px ${fontStack('Hind Siliguri')}`;
+    let ql = wrapWords(q.split(/\s+/), W * 0.82); while (ql.length > 3 && fq > 36) { fq -= 2; ctx.font = `700 ${fq * u}px ${fontStack('Hind Siliguri')}`; ql = wrapWords(q.split(/\s+/), W * 0.82); }
+    ql.forEach((ln, i) => ctx.fillText(ln, cx, qy + 90 * u + i * fq * u * 1.45)); rowsY = Math.max(H * 0.39, qy + 90 * u + ql.length * fq * u * 1.45 + 40 * u); ctx.globalAlpha = A; }
+  ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
+  const rows = [['heart', 'ভালো লাগলে লাইক দিন', '#ff4f74'], ['chat', q ? 'উত্তর লিখুন কমেন্টে' : 'কমেন্টে লিখুন “আমিন”', '#3fa9f5'], ['share', 'যার কথা মনে পড়ছে, তাকে শেয়ার করুন', '#2fbf71'], ['plus', `ফলো করুন · ${(c.footer || 'প্রশান্তির বার্তা').trim()}`, '#e0a526']];
+  const rw = W * 0.8, rh = 112 * u, gap = 30 * u, y0 = rowsY;
   rows.forEach(([ic, tx, cl], i) => {
     const a = clamp((dt - 0.3 - i * 0.22) / 0.45); if (a <= 0) return; const e = easeOutBack(a), y = y0 + i * (rh + gap), x = cx - rw / 2 + (1 - e) * 60 * u;
     ctx.globalAlpha = A * clamp(a * 1.4); rrect(x, y, rw, rh, rh / 2); ctx.fillStyle = 'rgba(10,12,16,.62)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 2 * u; ctx.stroke();
@@ -3980,11 +4021,14 @@ const CTA_LINES = [
   'কুরআনের প্রতিটি আয়াত আমাদের জন্য আল্লাহর পক্ষ থেকে এক উপহার। আপনার একটি লাইক আর শেয়ারে এই উপহার আরও মানুষের কাছে পৌঁছাবে। নিয়মিত পেতে {name} ফলো করুন।'
 ];
 function ctaLine(c) {
+  if ((c.question || '').trim() && Math.random() < 0.5) return `${c.question.trim().replace(/[?？]?$/, '?')} কমেন্টে লিখে জানান। আর ভালো লাগলে লাইক দিন, যার কথা মনে পড়ছে তার সাথে শেয়ার করুন।`;
   let last = -1; try { last = +(localStorage.getItem('tfcm_cta_last') ?? -1); } catch (e) {}
   let i = Math.floor(Math.random() * CTA_LINES.length); if (i === last) i = (i + 1 + Math.floor(Math.random() * (CTA_LINES.length - 1))) % CTA_LINES.length;
   try { localStorage.setItem('tfcm_cta_last', String(i)); } catch (e) {}
   return CTA_LINES[i].replace(/\{name\}/g, (c.footer || brandCfg().name || 'প্রশান্তির বার্তা').trim());
 }
+/* a reel's own voice clip: flagged, or (saves made before v29 lost the flag after the app was reopened) its file is named "ভয়েস · …" */
+const isCardVoice = cl => !!cl && (cl.cardVoice || /^ভয়েস · /.test(((ASSETS.get(cl.asset) || {}).name) || ''));
 async function cardMakeVoice(c) {
   const cfg = ctCfg(); if (!cfg.key || !cfg.voice) { openSettings(); throw new Error('সেটিংসে API key আর ভয়েস দিন'); }
   // what is read: the occasion, the ayahs, the reference (right after the ayahs), the lessons; each part is announced once
@@ -4015,7 +4059,7 @@ async function cardMakeVoice(c) {
   // the closing card comes with the spoken invitation, and stays until it is said
   c.ctaSt = ctaSt; c.total = +(ctaSt + Math.max(c.cta ? CTA_DUR : 0, ctaPcm.length / sr + 1.2)).toFixed(2);
   const blob = wavBlob(pcm, sr), a = registerAsset(blob, `ভয়েস · ${cardRefText(c)}.wav`, 'audio/wav'); a.buffer = await decodeBlob(blob); analyzeBuffer(a);
-  pushHist(); S.audio.tracks[0].clips = S.audio.tracks[0].clips.filter(cl => !cl.cardVoice);
+  pushHist(); S.audio.tracks[0].clips = S.audio.tracks[0].clips.filter(cl => !isCardVoice(cl));
   S.audio.tracks[0].clips.push({ id: uid(), asset: a.id, start: T0, offset: 0, dur: +a.buffer.duration.toFixed(3), fi: 0, fo: 0, gain: 1, cardVoice: true });
   S.audio.duck.on = true; c.voiceKey = key; gcAssets();
 }
@@ -4025,7 +4069,7 @@ async function cardBuild() {
   try {
     if (!S.vis) useBg(defaultBg());   // loads in the background; the card does not need to wait for it
     if (c.voice) await cardMakeVoice(c);
-    else { if (S.audio.tracks[0].clips.some(cl => cl.cardVoice)) { pushHist(); S.audio.tracks[0].clips = S.audio.tracks[0].clips.filter(cl => !cl.cardVoice); } c.spans = null; cardTiming(c); }
+    else { if (S.audio.tracks[0].clips.some(cl => isCardVoice(cl))) { pushHist(); S.audio.tracks[0].clips = S.audio.tracks[0].clips.filter(cl => !isCardVoice(cl)); } c.spans = null; cardTiming(c); }
     c.on = true; CARD.key = '';
     const m = S.audio.tracks[1];
     if (!m.clips.length && (bimAutoOn() || EZ.on)) await useMusicPart(musSel(), 0, c.total, true);
@@ -4052,7 +4096,7 @@ function cardFromSelection() {
 function cardSyncUI() {
   const c = S.card, has = c.ayahs.length > 0; $('cardEmpty').style.display = has ? 'none' : ''; $('cardBody').style.display = has ? '' : 'none'; if (!has) return;
   $('cardRef').innerHTML = `<b>${esc(cardRefText(c))}</b><span>${esc((c.verses && c.verses[0]) || c.ayahs[0])}</span>`;
-  $('cardTitle').value = c.title; $('cardAnim').value = CARD_ANIMS[c.anim] ? c.anim : 'scroll'; $('cardPanel').value = c.panel; $('cardSpeed').value = c.speed; $('cardHold').value = c.hold;
+  $('cardTitle').value = c.title; $('cardAnim').value = CARD_ANIMS[c.anim] ? c.anim : 'calm'; $('cardPanel').value = c.panel; $('cardSpeed').value = c.speed; $('cardHold').value = c.hold;
   $('cardLogo').checked = c.logo; $('cardShowRef').checked = c.showRef; $('cardArabic').checked = c.showArabic; $('cardFooter').value = c.footer;
   $('cardVoice').checked = c.voice; $('ctReadRef').checked = c.readRef; $('readRefRow').style.display = c.voice ? '' : 'none';
   cardVals(); $('cardOff').textContent = c.on ? 'কার্ড সরাও' : 'কার্ড দেখাও';
@@ -4066,6 +4110,7 @@ function cardReadUI() {
   $('readRefRow').style.display = c.voice ? '' : 'none'; CARD.key = ''; cardVals(); saveSoon();
 }
 ['cardTitle', 'cardAnim', 'cardPanel', 'cardSpeed', 'cardHold', 'cardLogo', 'cardShowRef', 'cardArabic', 'cardFooter', 'cardVoice', 'ctReadRef'].forEach(id => $(id).addEventListener(/range|text/.test($(id).type) ? 'input' : 'change', cardReadUI));
+$('cardAnim').addEventListener('change', () => { try { ezSetPref('anim', $('cardAnim').value); } catch (e) {} });
 $('cardVoice').addEventListener('change', () => { const f = ctCfg(); if ($('cardVoice').checked && (!f.key || !f.voice)) openSettings(); });
 $('cardPickAyah').onclick = () => document.querySelector('.libseg [data-lib="quran"]').click();
 $('libToCard').onclick = cardFromSelection; $('cardBuild').onclick = cardBuild;
@@ -4339,12 +4384,30 @@ function ezSetSel(s, a, b) {
   const su = LIB.data.surahs[s - 1]; a = clamp(a, 1, su.count); b = clamp(b || a, a, Math.min(su.count, a + 9));
   $('ezSurah').value = s; ezOpts($('ezA'), 1, su.count, 'আয়াত ', a); ezOpts($('ezB'), a, Math.min(su.count, a + 9), 'পর্যন্ত ', b);
 }
-function ezRow(s, a, b, q) {
-  const r = document.createElement('button'); r.type = 'button'; r.className = 'ez-r';
+/* ayahs already made into a video: remembered per ayah ("s:a" → when), so a topic list shows what is new and what is used */
+function ezUsed() { try { return JSON.parse(localStorage.getItem('tfcm_used') || '{}') || {}; } catch (e) { return {}; } }
+const ezIsUsed = (s, a, b, U) => { U = U || ezUsed(); for (let i = a; i <= (b || a); i++) if (U[s + ':' + i]) return true; return false; };
+function ezMarkUsed(s, a, b) { const U = ezUsed(), now = Date.now(); for (let i = a; i <= b; i++) U[s + ':' + i] = now; try { localStorage.setItem('tfcm_used', JSON.stringify(U)); } catch (e) {} }
+function ezRow(s, a, b, q, U) {
+  const r = document.createElement('button'); r.type = 'button'; const used = ezIsUsed(s, a, b, U); r.className = 'ez-r' + (used ? ' used' : '');
   const tx = getAyahs(s, a, b).map(x => x.bn).join(' ');
-  r.innerHTML = `<b>${esc(refText(s, a, b))}</b><span>${q ? hl(tx, q) : esc(tx)}</span>`;
+  r.innerHTML = `<b>${esc(refText(s, a, b))}<i>${used ? '✓ ব্যবহৃত' : 'নতুন'}</i></b><span>${q ? hl(tx, q) : esc(tx)}</span>`;
   r.onclick = () => { ezSetSel(s, a, b); $('ezQ').value = ''; $('ezRes').innerHTML = ''; $('ezTopic').value = ''; $('ezBody').scrollTop = 0; ezApply(); };
   return r;
+}
+/* the ayahs of a topic (or of a search word): every match, in the Quran's order */
+function ezTopicRefs(kws, lim) { const d = LIB.data, out = [];
+  for (let si = 0; si < 114 && out.length < lim; si++) d.ayat[si].forEach((v, i) => { if (out.length < lim) { const k = kws.find(k => v[1].normalize('NFD').includes(k)); if (k) out.push({ s: si + 1, a: i + 1, b: i + 1, k }); } });
+  return out; }
+/* a list: the new ones first, then (folded) the ones already made into a video */
+function ezShowList(R, refs, q, head) {
+  const U = ezUsed(), fresh = refs.filter(r => !ezIsUsed(r.s, r.a, r.b, U)), used = refs.filter(r => ezIsUsed(r.s, r.a, r.b, U));
+  if (head) { const h = document.createElement('div'); h.className = 'ez-sec'; h.innerHTML = `<span>${esc(head)}</span><span>নতুন ${bnNum(fresh.length)} · ব্যবহৃত ${bnNum(used.length)}</span>`; R.appendChild(h); }
+  fresh.forEach(r => R.appendChild(ezRow(r.s, r.a, r.b, r.k || q, U)));
+  if (!fresh.length && refs.length) { const p = document.createElement('p'); p.className = 'ez-note'; p.textContent = 'এই তালিকার সব আয়াত দিয়ে ভিডিও হয়ে গেছে'; R.appendChild(p); }
+  if (used.length) { const t = document.createElement('button'); t.type = 'button'; t.className = 'ez-sec used'; const box = document.createElement('div'); box.className = 'ez-res'; box.hidden = !!fresh.length;
+    t.innerHTML = `<span>✓ ব্যবহৃত (${bnNum(used.length)})</span><span>${box.hidden ? '▾' : '▴'}</span>`; t.onclick = () => { box.hidden = !box.hidden; t.lastChild.textContent = box.hidden ? '▾' : '▴'; };
+    used.forEach(r => box.appendChild(ezRow(r.s, r.a, r.b, r.k || q, U))); R.appendChild(t); R.appendChild(box); }
 }
 function ezSearch(raw) {
   const R = $('ezRes'); R.innerHTML = ''; if (!LIB.data) return; const q = (raw || '').trim().normalize('NFD'); if (!q) return;
@@ -4352,15 +4415,32 @@ function ezSearch(raw) {
   if (m) { const s = +m[1], a = +m[2]; if (s >= 1 && s <= 114 && a >= 1 && a <= d.surahs[s - 1].count) { const b = m[3] ? clamp(+m[3], a, Math.min(d.surahs[s - 1].count, a + 9)) : a; R.appendChild(ezRow(s, a, b)); }
     else R.innerHTML = '<p class="ez-note">এই নম্বরে আয়াত নেই</p>'; return; }
   if (/^\d{1,3}$/.test(enNum(q))) { const s = +enNum(q); if (s >= 1 && s <= 114) R.appendChild(ezRow(s, 1, 1)); return; }
+  if (q === EZ_USED_OPT.normalize('NFD')) { const U = ezUsed(), refs = Object.entries(U).sort((x, y) => y[1] - x[1]).map(([k]) => { const [s, a] = k.split(':').map(Number); return { s, a, b: a }; }).filter(r => d.surahs[r.s - 1] && r.a <= d.surahs[r.s - 1].count);
+    if (!refs.length) { R.innerHTML = '<p class="ez-note">এখনো কোনো আয়াত দিয়ে ভিডিও হয়নি</p>'; return; }
+    const h = document.createElement('div'); h.className = 'ez-sec'; h.innerHTML = `<span>✓ ব্যবহৃত আয়াত</span><span>${bnNum(refs.length)}টি</span>`; R.appendChild(h);
+    const U2 = ezUsed(); refs.forEach(r => R.appendChild(ezRow(r.s, r.a, r.b, '', U2))); return; }
   const tp = EZ_TOPICS.find(x => x[0].normalize('NFD') === q), kws = (tp ? tp[1] : [q]).map(k => k.normalize('NFD'));
   for (const su of d.surahs.filter(x => !tp && (x.bn.includes(q) || x.meaning.includes(q))).slice(0, 4)) R.appendChild(ezRow(su.n, 1, 1));
-  let n = 0;
-  for (let si = 0; si < 114 && n < 30; si++) d.ayat[si].forEach((v, i) => { if (n < 30) { const k = kws.find(k => v[1].includes(k)); if (k) { R.appendChild(ezRow(si + 1, i + 1, i + 1, k)); n++; } } });
+  ezShowList(R, ezTopicRefs(kws, tp ? 120 : 40), q, tp ? `বিষয়: ${tp[0]}` : '');
   if (!R.children.length) R.innerHTML = '<p class="ez-note">কিছু পাওয়া যায়নি</p>';
   if (q.length >= 2) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ez-r ai'; b.textContent = `✨ AI দিয়ে “${raw.trim()}” বিষয়ে আয়াত খুঁজুন`; b.onclick = () => ezAiSearch(raw.trim(), b); R.appendChild(b); }
 }
+const EZ_USED_OPT = '✓ ব্যবহৃত আয়াত';
+/* random: a random topic, then a random ayah of it that has not been made into a video yet */
+function ezRandomRef() {
+  const U = ezUsed(), order = EZ_TOPICS.map(t => t).sort(() => Math.random() - 0.5);
+  for (const tp of order) { const refs = ezTopicRefs(tp[1].map(k => k.normalize('NFD')), 400).filter(r => !ezIsUsed(r.s, r.a, r.b, U)); if (refs.length) return Object.assign(refs[Math.floor(Math.random() * refs.length)], { topic: tp[0] }); }
+  for (let n = 0; n < 200; n++) { const s = 1 + Math.floor(Math.random() * 114), a = 1 + Math.floor(Math.random() * LIB.data.surahs[s - 1].count); if (!U[s + ':' + a]) return { s, a, b: a, topic: '' }; }
+  return Object.assign(libNextRef(), { topic: '' });
+}
+const ezRandOn = () => ezPrefs().pick !== 'seq';   // what "next" picks when nothing is chosen: a random topic (default) or the next ayah in order
+function ezModeUI() { const on = ezRandOn(); $('ezMode').textContent = on ? 'পরের ভিডিও: 🎲 র‍্যান্ডম' : 'পরের ভিডিও: ধারাবাহিক'; $('ezMode').classList.toggle('on', on); }
+$('ezMode').onclick = () => { ezSetPref('pick', ezRandOn() ? 'seq' : 'rand'); ezModeUI(); };
+async function ezPickRandom() { await libLoad(); const r = ezRandomRef(); ezSetSel(r.s, r.a, r.b); $('ezQ').value = '';
+  $('ezTopic').value = r.topic || ''; if (r.topic) ezSearch(r.topic); else $('ezRes').innerHTML = ''; await ezApply(); }
+$('ezRnd').onclick = () => ezPickRandom();
 (function ezTopics() {
-  const sel = $('ezTopic'); sel.innerHTML = '<option value="">বিষয় বাছুন</option>' + EZ_TOPICS.map(([lab]) => `<option>${esc(lab)}</option>`).join('');
+  const sel = $('ezTopic'); sel.innerHTML = '<option value="">বিষয় বাছুন</option>' + EZ_TOPICS.map(([lab]) => `<option>${esc(lab)}</option>`).join('') + `<option>${esc(EZ_USED_OPT)}</option>`;
   sel.onchange = () => { const v = sel.value; $('ezQ').value = ''; libLoad().then(() => ezSearch(v)); };
 })();
 let ezQT = null; $('ezQ').addEventListener('input', () => { $('ezTopic').value = ''; clearTimeout(ezQT); ezQT = setTimeout(() => libLoad().then(() => ezSearch($('ezQ').value)), 250); });
@@ -4376,7 +4456,7 @@ async function ezApply() {
   ezSetSel(s, a, b);
   const ay = getAyahs(s, a, b), c = S.card, same = c.s === s && c.a === a && c.b === b && c.verses && c.verses.length;
   Object.assign(c, { s, a, b, sname: su.bn.normalize('NFC'), verses: ay.map(x => x.bn.normalize('NFC').replace(/\s+/g, ' ').trim()), arabic: ay.map(x => x.ar) });
-  if (!same) { const P = ezPrefs(); Object.assign(c, { lessons: [], nuzul: '', nuzulSrc: '', hook: '', aiKey: '', title: '', useLessons: P.lessons, useNuzul: P.nuzul }); }
+  if (!same) { const P = ezPrefs(); Object.assign(c, { lessons: [], nuzul: '', nuzulSrc: '', hook: '', aiKey: '', question: '', dua: '', tags: [], title: '', useLessons: P.lessons, useNuzul: P.nuzul }); }
   await ezRebuild();
 }
 /* rebuild the reel without voice (the voice is made only when the video is made) */
@@ -4388,6 +4468,9 @@ async function ezRebuild() {
   if (P.dark != null) { c.panel = clamp(+P.dark, 0, 1); S.fx.vignette = +(0.5 * c.panel).toFixed(2); }
   if (P.ink) c.ink = P.ink; if (P.hl) c.hl = P.hl;   // the remembered colours
   if (P.band != null) c.band = !!P.band; if (P.bandA != null) c.bandA = +P.bandA; if (P.bandW != null) c.bandW = +P.bandW;
+  if (P.anim && CARD_ANIMS[P.anim]) c.anim = P.anim;   // the last chosen text style, font and closing card stay until changed
+  if (P.font && REEL_FONTS.some(f => f[0] === P.font)) { c.font = P.font; c.fontPicked = true; } else if (!c.fontPicked) c.font = isLyricAnim(c.anim) ? 'Galada' : 'Hind Siliguri';
+  if (P.cta != null) c.cta = !!P.cta;
   cardCompose(c); c.spans = null; c.voiceKey = ''; c.voice = false; c.cover = true; CARD.key = ''; cardSyncUI();
   $('ezLen').textContent = 'তৈরি হচ্ছে…'; pause(); await cardBuild(); ezShowInfo(); ezStyleUI();
 }
@@ -4396,8 +4479,10 @@ async function ezFillAyah(next) {
   try { await libLoad(); } catch (e) { $('ezLen').textContent = 'কুরআন লোড হয়নি'; return; }
   if (!EZ.filled) { $('ezSurah').innerHTML = LIB.data.surahs.map(x => `<option value="${x.n}">${bnNum(x.n)}. ${esc(x.bn)}</option>`).join(''); EZ.filled = true; }
   const c = S.card; let r;
-  if (!next && c.verses && c.verses.length && c.s) r = { s: c.s, a: c.a, b: c.b }; else { const n = libNextRef(); r = { s: n.s, a: n.a, b: n.a }; }
-  ezSetSel(r.s, r.a, r.b);
+  if (!next && c.verses && c.verses.length && c.s) r = { s: c.s, a: c.a, b: c.b };
+  else if (ezRandOn()) { r = ezRandomRef(); $('ezTopic').value = r.topic || ''; if (r.topic) ezSearch(r.topic); }
+  else { const n = libNextRef(); r = { s: n.s, a: n.a, b: n.a }; }
+  ezSetSel(r.s, r.a, r.b); ezModeUI();
   if (next || !c.on || !c.verses || !c.verses.length) await ezApply(); else { ezShowInfo(); setTime(0); play(); }
 }
 $('ezSurah').addEventListener('change', () => { ezSetSel(+$('ezSurah').value, 1, 1); ezApply(); });
@@ -4417,7 +4502,7 @@ async function aiJSON(prompt, o) {
   try {
     if (prov === 'gemini') { const model = (o.model || A.gmModel || $('gmModel').value.trim() || AI_DEF.gmModel).replace(/^models\//, '');
       r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': gk },
-        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3, response_mime_type: 'application/json' } }) }); }
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.55, response_mime_type: 'application/json' } }) }); }
     else r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': ck, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
       body: JSON.stringify({ model: o.model || A.clModel || AI_DEF.clModel, max_tokens: 1500, messages: [{ role: 'user', content: prompt + '\n\nReply with the JSON only, nothing else.' }] }) });
   } catch (e) { throw new Error('AI-তে পৌঁছানো যায়নি, ইন্টারনেট দেখুন'); }
@@ -4439,12 +4524,15 @@ function ezAiFetch() {
 /* the request to the AI: the passage (Arabic + Bangla) and what to write back, as JSON */
 function ezAiPrompt(c) {
   const ay = getAyahs(c.s, c.a, c.b);
-  return `You help a Bangladeshi Islamic short-video channel named "প্রশান্তির বার্তা". Quran passage: Surah ${LIB.data.surahs[c.s - 1].en} (${c.s}:${c.a}${c.b > c.a ? '-' + c.b : ''}).
+  return `You write for a Bangladeshi Islamic short-video (Facebook Reels / YouTube Shorts) channel named "প্রশান্তির বার্তা". Its viewers are ordinary Bangladeshi Muslims scrolling on their phones; the goal is that a viewer stops, feels the ayah speak to their own life, and then likes, comments and shares it with someone they love. Quran passage: Surah ${LIB.data.surahs[c.s - 1].en} (${c.s}:${c.a}${c.b > c.a ? '-' + c.b : ''}).
 Arabic: ${ay.map(x => x.ar).join(' ')}
 Bangla translation (Muhiuddin Khan): ${ay.map(x => x.bn).join(' ')}
-Return ONLY JSON: {"hook": "...", "lessons": ["...", "...", "..."], "nuzul": "...", "nuzul_source": "..."}
-- hook: one short, touching line in standard Bangla (at most 8 words) for the video thumbnail, telling viewers what this passage is about. Faithful to the passage; no exaggeration, no clickbait, no emoji, no quotation marks.
-- lessons: exactly 3 practical lessons from this passage in simple standard Bangla, each one sentence of at most 16 words, faithful to mainstream Sunni tafsir (such as Ibn Kathir). No numbering, no emoji.
+Return ONLY JSON: {"hook": "...", "lessons": ["...", "...", "..."], "question": "...", "dua": "...", "tags": ["...", "...", "..."], "nuzul": "...", "nuzul_source": "..."}
+- hook: the big line on the thumbnail, in warm standard Bangla, at most 8 words. It must make a viewer stop scrolling: speak to a feeling or a need they have (worry, sadness, hope, sin, family, rizq, death), for example as a gentle question or a promise that is really in the passage. Faithful to the passage; no exaggeration, no false promise, no clickbait words, no emoji, no quotation marks.
+- lessons: exactly 3 lessons that a viewer can feel and act on today, in simple, warm standard Bangla, each ONE complete sentence of at most 14 words that makes sense when read alone on a screen. Speak to the viewer (আপনি / আমরা), tie the lesson to everyday life (prayer, family, work, hardship, hope), and keep each one faithful to mainstream Sunni tafsir (such as Ibn Kathir). The three must not repeat each other. No numbering, no emoji.
+- question: one short, easy question in Bangla (at most 12 words) that invites viewers to answer in the comments from their own life, related to this passage. Not yes/no, not about controversy.
+- dua: one short dua in Bangla (at most 14 words) drawn from the passage's meaning, starting with "হে আল্লাহ", so viewers reply "আমিন".
+- tags: exactly 3 short Bangla hashtag words about the passage's topic (no # sign, words joined with _), for example "ধৈর্য" or "আল্লাহর_রহমত".
 - nuzul: the occasion of revelation (শানে নুযূল) in 2-3 simple Bangla sentences, at most 55 words, ONLY if an authentic, well-known report exists in hadith collections or classical tafsir; put a short source name in Bangla in nuzul_source (for example "সহিহ বুখারি" or "তাফসীরে ইবনে কাসীর"). If there is no well-known specific occasion for this passage, return "" for both. Never invent or guess.`;
 }
 /* put an AI answer on the card (from the built-in AI, or pasted by hand: then the thumbnail line is taken too) */
@@ -4452,6 +4540,8 @@ function ezAiApply(c, o, pasted) {
   c.lessons = (Array.isArray(o.lessons) ? o.lessons : []).map(x => String(x).replace(/^[\d০-৯]+[.।)]\s*/, '').trim()).filter(Boolean).slice(0, 4);
   c.nuzul = String(o.nuzul || '').trim(); c.nuzulSrc = String(o.nuzul_source || '').trim();
   const hk = String(o.hook || '').replace(/["“”]/g, '').trim(); if (hk && (pasted || !(c.hook || '').trim())) c.hook = hk;
+  c.question = String(o.question || '').replace(/["“”]/g, '').trim(); c.dua = String(o.dua || '').replace(/["“”]/g, '').trim();
+  c.tags = (Array.isArray(o.tags) ? o.tags : []).map(x => String(x).replace(/^#/, '').trim().replace(/\s+/g, '_')).filter(x => x && x.length < 30).slice(0, 4);
   c.aiKey = `${c.s}:${c.a}-${c.b}`;
 }
 async function ezAi(force) {
@@ -4481,7 +4571,7 @@ function ezSwUI() {
 }
 function ezStyleUI() {
   const c = S.card;
-  $('ezAnimSel').value = CARD_ANIMS[c.anim] ? c.anim : 'scroll'; $('ezFontSel').value = reelFont(c.font)[0]; ezSwUI();
+  $('ezAnimSel').value = CARD_ANIMS[c.anim] ? c.anim : 'calm'; $('ezFontSel').value = reelFont(c.font)[0]; ezSwUI();
   const mv = S.audio.tracks[1].vol; $('ezMus').value = Math.min(1, mv); $('ezMusV').textContent = bnNum(Math.round(Math.min(1, mv) * 100)) + '%';
   $('ezDark').value = c.panel; $('ezDarkV').textContent = bnNum(Math.round(c.panel * 100)) + '%';
   const has = c.lessons && c.lessons.length; $('ezLesRow').hidden = !has; $('ezLesOn').checked = !!c.useLessons; $('ezLes').hidden = !(has && c.useLessons);
@@ -4496,10 +4586,10 @@ function ezStyleUI() {
 }
 (function ezStyleInit() {
   const A = $('ezAnimSel'); A.innerHTML = Object.entries(CARD_ANIMS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
-  A.onchange = () => { const c = S.card, v = A.value; c.anim = v; $('cardAnim').value = v;
-    if (!c.fontPicked) c.font = (v === 'lyric' || v === 'glow') ? 'Galada' : 'Hind Siliguri'; CARD.key = ''; ezStyleUI(); saveSoon(); setTime(0); play(); };
+  A.onchange = () => { const c = S.card, v = A.value; c.anim = v; $('cardAnim').value = v; ezSetPref('anim', v);
+    if (!c.fontPicked) c.font = isLyricAnim(v) ? 'Galada' : 'Hind Siliguri'; CARD.key = ''; ezStyleUI(); saveSoon(); setTime(0); play(); };
   const F = $('ezFontSel'); F.innerHTML = REEL_FONTS.map(([f, w, lab]) => `<option value="${f}" style="font-family:${fontStack(f).replace(/"/g, "'")}">${lab}</option>`).join('');
-  F.onchange = () => { S.card.font = F.value; S.card.fontPicked = true; CARD.key = ''; ezStyleUI(); saveSoon(); if (!S.playing) { setTime(Math.min(S.t, S.len)); play(); } };
+  F.onchange = () => { S.card.font = F.value; S.card.fontPicked = true; ezSetPref('font', F.value); CARD.key = ''; ezStyleUI(); saveSoon(); if (!S.playing) { setTime(Math.min(S.t, S.len)); play(); } };
   for (const [id, key, list] of [['ezInk', 'ink', INK_SW], ['ezHl', 'hl', HL_SW]]) {
     const box = $(id); box.innerHTML = list.map(h => `<button type="button" data-c="${h}" style="background:${h}" aria-label="${h}"></button>`).join('') + '<label title="নিজের রং">+<input type="color"></label>';
     const set = h => { S.card[key] = h; ezSetPref(key, h); ezSwUI(); saveSoon(); };
@@ -4511,7 +4601,7 @@ function ezStyleUI() {
 })();
 $('ezDark').addEventListener('input', () => { const v = +$('ezDark').value; S.card.panel = v; ezSetPref('dark', v); $('cardPanel').value = v; S.fx.vignette = +(0.5 * v).toFixed(2); $('ezDarkV').textContent = bnNum(Math.round(v * 100)) + '%'; saveSoon(); });
 $('ezDark').addEventListener('change', syncAll);
-$('ezCta').addEventListener('change', () => { S.card.cta = $('ezCta').checked; ezRebuild(); });
+$('ezCta').addEventListener('change', () => { S.card.cta = $('ezCta').checked; ezSetPref('cta', S.card.cta); ezRebuild(); });
 $('ezAiBtn').onclick = () => { S.card.useLessons = true; ezSetPref('lessons', true); S.card.aiKey = ''; S.card.hook = ''; ezAi(true); };
 $('ezLesOn').addEventListener('change', () => { S.card.useLessons = $('ezLesOn').checked; ezSetPref('lessons', S.card.useLessons); ezRebuild(); });
 $('ezLes').addEventListener('change', () => { S.card.lessons = $('ezLes').value.split('\n').map(x => x.trim()).filter(Boolean); ezRebuild(); });
@@ -4566,13 +4656,16 @@ function ezCaption(plat) {
   const nums = `${bnNum(c.s)}:${bnNum(c.a)}${c.b > c.a ? '–' + bnNum(c.b) : ''}`;
   if (yt) { let t = `${coverHook(c)} | সূরা ${c.sname} ${nums}`; if (t.length > 88) t = t.slice(0, 87) + '…'; L.push(t + ' #Shorts'); }
   else L.push('🌙 ' + coverHook(c));
-  L.push(''); L.push('“' + c.verses.join(' ') + '”'); L.push('— ' + cardRefText(c));
+  L.push(''); L.push('📖 “' + c.verses.join(' ') + '”'); L.push('— ' + cardRefText(c));
   if (c.useNuzul && c.nuzul) { L.push(''); L.push('📜 শানে নুযূল: ' + c.nuzul + (c.nuzulSrc ? ` (${c.nuzulSrc})` : '')); }
-  if (c.useLessons && c.lessons.length) { L.push(''); L.push('🌿 এই আয়াতের শিক্ষা:'); c.lessons.forEach((l, i) => L.push(`${bnNum(i + 1)}. ${l}`)); }
-  L.push(''); L.push('💬 এই আয়াত থেকে আপনি কী শিখলেন? কমেন্টে লিখুন, আর হৃদয় ছুঁয়ে গেলে লিখুন “আমিন”।');
-  L.push(yt ? '👍 লাইক দিন, 🔁 শেয়ার করে প্রিয়জনদের কাছে পৌঁছে দিন।' : '❤️ লাইক দিন, 🔁 শেয়ার করে প্রিয়জনদের কাছে পৌঁছে দিন। হতে পারে আপনার একটি শেয়ারে কারো হৃদয়ে প্রশান্তি আসবে।');
-  L.push(yt ? `🔔 প্রতিদিন নতুন আয়াত পেতে সাবস্ক্রাইব করুন “${name}”।` : `➕ এমন আরও বার্তা পেতে ফলো করুন “${name}”।`);
-  L.push(''); L.push(['#কুরআন', '#আল_কুরআন', '#কুরআনের_বাণী', '#সূরা_' + c.sname.replace(/[\s\-–]+/g, '_'), '#' + name.replace(/\s+/g, '_'), '#ইসলামিক_ভিডিও', '#Quran', '#Islam', yt ? '#Shorts' : '#QuranReels', yt ? '#QuranShorts' : '#reels'].join(' '));
+  if (c.useLessons && c.lessons.length) { L.push(''); L.push('🌿 এই আয়াত থেকে আমাদের শিক্ষা:'); c.lessons.forEach(l => L.push('✅ ' + l)); }
+  if (c.dua) { L.push(''); L.push('🤲 ' + c.dua); L.push('— কমেন্টে লিখুন “আমিন”।'); }
+  L.push('');
+  L.push('💬 ' + (c.question || 'এই আয়াতের কোন কথাটি আজ আপনার হৃদয় ছুঁয়ে গেল?') + ' কমেন্টে লিখুন।');
+  L.push(yt ? '👍 ভালো লাগলে লাইক দিন, 🔁 যার কথা মনে পড়ছে তাকে পাঠিয়ে দিন।' : '❤️ ভালো লাগলে লাইক দিন। 🔁 যার কথা মনে পড়ছে, তার সাথে শেয়ার করুন — হতে পারে আপনার একটি শেয়ারে কারো হৃদয়ে প্রশান্তি আসবে, আর আপনিও সওয়াবের ভাগীদার হবেন।');
+  L.push(yt ? `🔔 প্রতিদিন একটি আয়াত পেতে সাবস্ক্রাইব করুন “${name}”।` : `➕ প্রতিদিন একটি আয়াত পেতে ফলো করুন “${name}”।`);
+  const topic = (c.tags || []).map(x => '#' + x);
+  L.push(''); L.push([...topic, '#কুরআন', '#কুরআনের_বাণী', '#সূরা_' + c.sname.replace(/[\s\-–]+/g, '_'), '#' + name.replace(/\s+/g, '_'), '#ইসলামিক_ভিডিও', '#Quran', '#Islam', yt ? '#Shorts' : '#QuranReels', yt ? '#QuranShorts' : '#reels'].join(' '));
   return L.join('\n');
 }
 async function ezCopyCap(quiet) {
@@ -4658,13 +4751,14 @@ async function ezExport() {
     if (!S.vis) { await BGLIB.ready; if (!S.vis) await useBg(defaultBg()); }
     if (!S.card.on || !S.card.verses || !S.card.verses.length) await ezFillAyah();
     const c = S.card, P = ezPrefs();
+    if (S.audio.tracks[0].clips.some(cl => !isCardVoice(cl))) { S.audio.tracks[0].clips = S.audio.tracks[0].clips.filter(isCardVoice); invalidateDuck(); }
     if ((c.useLessons || c.useNuzul) && c.aiKey !== `${c.s}:${c.a}-${c.b}` && aiReady()) { $('ezPT').textContent = 'AI লেখা আসছে…'; try { await ezAiFetch(); } catch (e) { console.warn(e); } await ezRebuild(); }
     if (P.voice) {
       if (!voiceReady()) { openSettings(); return ezFail('ভয়েসের জন্য সেটিংসে Cartesia key আর ভয়েস দিন, অথবা ভয়েস বন্ধ করুন'); }
       $('ezPT').textContent = 'ভয়েস তৈরি হচ্ছে…'; c.voice = true; cardSyncUI(); await cardBuild(); pause();
-      if (!S.audio.tracks[0].clips.some(cl => cl.cardVoice)) return ezFail('ভয়েস তৈরি হয়নি: ' + ($('cardStatus').textContent || 'আবার চেষ্টা করুন'));
+      if (!S.audio.tracks[0].clips.some(cl => isCardVoice(cl))) return ezFail('ভয়েস তৈরি হয়নি: ' + ($('cardStatus').textContent || 'আবার চেষ্টা করুন'));
       $('ezPT').textContent = 'ভিডিও তৈরি হচ্ছে…';
-    } else if (S.audio.tracks[0].clips.some(cl => cl.cardVoice) || c.voice) { c.voice = false; cardSyncUI(); await cardBuild(); pause(); }
+    } else if (S.audio.tracks[0].clips.some(cl => isCardVoice(cl)) || c.voice) { c.voice = false; cardSyncUI(); await cardBuild(); pause(); }
     // quick and smooth on a phone: 720p, 30 fps, every frame rendered exactly
     $('res').value = '720'; $('fps').value = '30'; $('exMode').value = 'fast'; $('exLoopOnly').checked = false; $('exCaps').checked = true; $('exFade').checked = true; setOutputSize();
     ezApplyMusic(); $('exAudio').checked = ezMusicOn(P) || !!P.voice;   // no sound at all when both are off
@@ -4672,7 +4766,7 @@ async function ezExport() {
     await startFastExport();
     while (S.exporting) await new Promise(r => setTimeout(r, 300));   // the real-time fallback finishes on its own
     if (S.lastExport && !S.cancelExport) {
-      libSetLast(c.s, c.b); EZ.doneSig = ezSig();
+      libSetLast(c.s, c.b); ezMarkUsed(c.s, c.a, c.b); EZ.doneSig = ezSig();
       $('ezSaved').textContent = 'শেয়ার বা সেভ করলে ক্যাপশন কপি হবে';
       EZ.capEdited = false; $('ezCap').value = ezCaption('fb'); ezStep4UI('done'); $('ezBody').scrollTop = 0;
     } else ezFail(S.cancelExport ? 'বাতিল করা হয়েছে' : 'ভিডিও বানানো যায়নি, আবার চেষ্টা করুন');
@@ -4705,9 +4799,11 @@ $('ezBack').onclick = () => { if (S.exporting) { S.cancelExport = true; if (rec 
 document.querySelectorAll('#ezSteps button').forEach(b => b.onclick = () => ezGo(+b.dataset.ez));
 /* no voice is kept: once the video is made (or step 4 is left) the voice is removed; the next video makes a fresh one */
 async function ezDropVoice() {
-  const c = S.card; if (!S.audio.tracks[0].clips.some(cl => cl.cardVoice) && !c.voice) return;
+  const c = S.card;
+  // the easy page's voice track holds only the reel's own voice, so nothing old can ever play together with a new one
+  if (EZ.on && S.audio.tracks[0].clips.some(cl => !isCardVoice(cl))) { S.audio.tracks[0].clips = S.audio.tracks[0].clips.filter(isCardVoice); invalidateDuck(); audioDirty(); } if (!S.audio.tracks[0].clips.some(cl => isCardVoice(cl)) && !c.voice) return;
   c.voice = false; c.voiceKey = ''; cardSyncUI(); if (c.verses && c.verses.length) { await cardBuild(); if (EZ.step === 4) pause(); }
-  else S.audio.tracks[0].clips = S.audio.tracks[0].clips.filter(cl => !cl.cardVoice);
+  else S.audio.tracks[0].clips = S.audio.tracks[0].clips.filter(cl => !isCardVoice(cl));
 }
 /* step 3: music volume and darkness stay folded away behind a small button; what is set there is remembered */
 function ezFold(b, open) { const box = $(b.dataset.fold); box.hidden = !open; b.classList.toggle('on', open); b.querySelector('span').textContent = open ? '▴' : '▾'; if (open) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
@@ -4736,7 +4832,7 @@ function ezSetMode(on) {
 $('btnEasyD').onclick = () => ezSetMode(!EZ.on);
 function ezInit() { ezSetMode(EZ.on); }
 
-const APP_VER = '28';
+const APP_VER = '29';
 (function showVersion() { let t = 'ওয়েব ভার্সন ' + APP_VER;
   try { if (window.TFAndroid && TFAndroid.appVersion) t = 'অ্যাপ ভার্সন ' + TFAndroid.appVersion() + ' · ওয়েব ' + APP_VER; } catch (e) {}
   $('appVer').textContent = $('appVer2').textContent = t; })();
