@@ -1,7 +1,7 @@
 /* TF CineMotion service worker: makes the app installable and lets it open offline.
    The page itself is fetched fresh whenever there is internet (so updates arrive at once);
    icons, fonts and the small export library are cached after first use. */
-const VERSION = 'tfcm-v29';
+const VERSION = 'tfcm-v30';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './music/sufi-ney-sleep-meditation.js', './library/quran-bn.js', './brand/prosantir-barta-logo.png', './brand/logo.js', './fonts/offline-fonts.css', './vendor/mp4-muxer.js'];
 const CACHE_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];
 

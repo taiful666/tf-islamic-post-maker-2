@@ -1081,6 +1081,9 @@ body.easy:not(.has-vis) .ez-seek,body.easy.ez-kb .ez-seek,body.exporting .ez-see
     <div class="field wide"><label>ভয়েস</label><select id="ctVoiceSel"></select></div>
     <div class="field wide"><label>মডেল</label><select id="ctModel"><option value="sonic-3.6">Sonic 3.6</option><option value="sonic-3.5">Sonic 3.5</option><option value="sonic-3">Sonic 3</option></select></div>
     <div class="field"><label>পড়ার গতি</label><input type="range" id="ctSpeed" min="0.6" max="1.5" step="0.05"><span class="val" id="ctSpeedV"></span></div>
+    <div class="field wide"><label>এই লেখাটা শুনে দেখুন</label><textarea id="ctTry" class="ez-ta" rows="2">আর তুমি চল সে অনুযায়ী যেমন নির্দেশ আসে তোমার প্রতি এবং সবর কর, যতক্ষণ না ফয়সালা করেন আল্লাহ।</textarea></div>
+    <p class="hint" id="ctTryOut" style="margin:2px 0 6px"></p>
+    <div class="field wide"><label>নিজের উচ্চারণ ঠিক করা (প্রতি লাইনে: লেখা = যেভাবে পড়বে)</label><textarea id="ctPron" class="ez-ta" rows="3" placeholder="যেমন:&#10;সবর = সবোর&#10;যতক্ষণ = যতোক্ষণ"></textarea></div>
     <div class="ez-two"><button class="btn sm" id="ctLoadVoices">ভয়েস লিস্ট আনো</button><button class="btn sm" id="ctTest">▶ শুনি</button></div>
     <p class="hint" id="ctStatus" style="min-height:18px;margin:2px 0 0"></p>
   </div>
@@ -3907,7 +3910,51 @@ function ctSaveCfg(o) { try { localStorage.setItem('tfcm_ct', JSON.stringify(Obj
 const ctKey = () => ctCfg().key;
 function ctHeaders(json, key) { const h = { 'Authorization': 'Bearer ' + (key || ctKey()), 'Cartesia-Version': CT.ver }; if (json) h['Content-Type'] = 'application/json'; return h; }
 async function ctErr(r) { let m = ''; try { m = await r.text(); } catch (e) {} if (r.status === 401 || r.status === 403) return 'API key ঠিক নেই'; if (r.status === 402) return 'Cartesia অ্যাকাউন্টে ক্রেডিট শেষ'; if (r.status === 429) return 'একটু পরে আবার চেষ্টা করুন'; return 'Cartesia ত্রুটি ' + r.status + (m ? ': ' + m.slice(0, 120) : ''); }
+/* ---- pronunciation for the voice only (the text on screen stays as written) ----
+   The translation writes many verbs without their final "o" sound (কর, চল, বলল, করব, হত…), so a TTS reads them cut short
+   ("kor" for "koro"). Before each sentence goes to Cartesia, these words are written the way they are said. */
+const PRON_WORDS = {
+  // tumi / tomra: do, say, go, see, hear …
+  'কর': 'করো', 'বল': 'বলো', 'চল': 'চলো', 'দেখ': 'দেখো', 'শোন': 'শোনো', 'শুন': 'শোনো', 'পড়': 'পড়ো', 'ধর': 'ধরো', 'রাখ': 'রাখো', 'ফেল': 'ফেলো',
+  'তোল': 'তোলো', 'ডাক': 'ডাকো', 'আন': 'আনো', 'এস': 'এসো', 'থাক': 'থাকো', 'ছাড়': 'ছাড়ো', 'বুঝ': 'বোঝো', 'উঠ': 'ওঠো', 'ফের': 'ফেরো',
+  'করিও': 'করো', 'বলিও': 'বলো',
+  // simple past
+  'হল': 'হলো', 'বলল': 'বললো', 'করল': 'করলো', 'গেল': 'গেলো', 'দিল': 'দিলো', 'লাগল': 'লাগলো', 'এল': 'এলো', 'নিল': 'নিলো', 'দেখল': 'দেখলো',
+  'রইল': 'রইলো', 'পড়ল': 'পড়লো', 'পেল': 'পেলো', 'পারল': 'পারলো', 'ফেলল': 'ফেললো', 'চাইল': 'চাইলো', 'পৌঁছাল': 'পৌঁছালো', 'পৌছাল': 'পৌঁছালো',
+  'পৌঁছল': 'পৌঁছলো', 'পৌছল': 'পৌঁছলো', 'চলল': 'চললো', 'থাকল': 'থাকলো', 'রাখল': 'রাখলো', 'আনল': 'আনলো', 'বসল': 'বসলো', 'উঠল': 'উঠলো',
+  'দেখাল': 'দেখালো', 'ডাকল': 'ডাকলো', 'চিনল': 'চিনলো', 'জানাল': 'জানালো', 'শোনাল': 'শোনালো', 'বানাল': 'বানালো', 'ফিরল': 'ফিরলো', 'শুনল': 'শুনলো', 'ধরল': 'ধরলো',
+  // habitual past
+  'করত': 'করতো', 'হত': 'হতো', 'থাকত': 'থাকতো', 'যেত': 'যেতো', 'বলত': 'বলতো', 'দিত': 'দিতো', 'জানত': 'জানতো', 'পারত': 'পারতো', 'নিত': 'নিতো',
+  'পেত': 'পেতো', 'আসত': 'আসতো', 'রাখত': 'রাখতো', 'দেখত': 'দেখতো', 'পড়ত': 'পড়তো', 'চাইত': 'চাইতো', 'ফেলত': 'ফেলতো', 'চলত': 'চলতো', 'ফিরত': 'ফিরতো', 'শুনত': 'শুনতো',
+  // future (I / we)
+  'করব': 'করবো', 'দেব': 'দেবো', 'হব': 'হবো', 'যাব': 'যাবো', 'নেব': 'নেবো', 'দিব': 'দিবো', 'বলব': 'বলবো', 'আনব': 'আনবো', 'পাব': 'পাবো', 'থাকব': 'থাকবো',
+  'পারব': 'পারবো', 'রাখব': 'রাখবো', 'দেখাব': 'দেখাবো', 'আসব': 'আসবো', 'দেখব': 'দেখবো', 'করাব': 'করাবো', 'চড়াব': 'চড়াবো', 'শুনব': 'শুনবো',
+  // other words said with a final "o"
+  'মত': 'মতো', 'ইচ্ছামত': 'ইচ্ছামতো', 'কথামত': 'কথামতো', 'হয়ত': 'হয়তো', 'ভাল': 'ভালো', 'কত': 'কতো', 'যত': 'যতো', 'এত': 'এতো', 'তত': 'ততো',
+  'ছিল': 'ছিলো'
+};
+const PRON_CTX = ['জান', 'পার', 'মান'];   // also nouns (life, across, honour): changed only before "না" or at the end of a sentence (তোমরা জান না → জানো না)
+const BN_CH = 'ঀ-৿‌‍';
+const pronRe = (k) => new RegExp(`(^|[^${BN_CH}])(${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=$|[^${BN_CH}])`, 'g');
+let PRON_RE = null;
+function pronUser() { try { return (localStorage.getItem('tfcm_pron') || '').split('\n').map(l => l.split(/\s*[=＝→]\s*/)).filter(x => x.length === 2 && x[0].trim() && x[1].trim()).map(x => [x[0].trim().normalize('NFC'), x[1].trim().normalize('NFC')]); } catch (e) { return []; } }
+function ttsText(t) {
+  t = String(t || '').normalize('NFC');
+  for (const [a, b] of pronUser()) t = t.replace(pronRe(a), (m, p) => p + b);   // the owner's own fixes (Settings) come first
+  if (!PRON_RE) { const M = {}; for (const [k, v] of Object.entries(PRON_WORDS)) M[k.normalize('NFC')] = v.normalize('NFC'); PRON_RE = { M, re: new RegExp(`(^|[^${BN_CH}\\-])(${Object.keys(M).sort((a, b) => b.length - a.length).join('|')})(?=$|[^${BN_CH}])(?!-দেবী)`, 'g') }; }   // not the second half of a pair (হাঁক-ডাক, দল-বল) nor দেব-দেবী
+  t = t.replace(PRON_RE.re, (m, p, w) => p + (PRON_RE.M[w] || w));
+  // any word ending in "ছিল" (করেছিল, হয়েছিল, যাচ্ছিল …) is said "-ছিলো"
+  t = t.replace(new RegExp(`([${BN_CH}]+ছিল)(?=$|[^${BN_CH}])`, 'g'), '$1ো');
+  // old forms: তোমাদিগকে → তোমাদেরকে
+  t = t.replace(/দিগকে/g, 'দেরকে').replace(/দিগের/g, 'দের');
+  for (const w of PRON_CTX) t = t.replace(new RegExp(`(^|[^${BN_CH}])${w}(?=\\s+না(?=$|[^${BN_CH}])|\\s*[।!?,]|\\s*$)`, 'g'), `$1${w}ো`);
+  // "কোন" means "any" (kono) except in a question, where "কোন" (which) is kept unless it is "কোন কিছু / একটি …"
+  const q = /[?？]/.test(t);
+  t = t.replace(new RegExp(`(^|[^${BN_CH}])কোন(?=$|[^${BN_CH}])(\\s*)(কিছু|একটি|একজন|প্রকার|বস্তু)?`, 'g'), (m, p, sp, nx) => p + (!q || nx ? 'কোনো' : 'কোন') + sp + (nx || ''));
+  return t;
+}
 async function ctTTS(text, cfg) {
+  text = ttsText(text);
   cfg = cfg || ctCfg(); if (!cfg.key) throw new Error('সেটিংসে Cartesia API key দিন'); if (!cfg.voice) throw new Error('সেটিংসে একটা ভয়েস বেছে নিন');
   const body = { model_id: cfg.model, transcript: text, voice: { id: cfg.voice }, language: 'bn', output_format: { container: 'wav', encoding: 'pcm_s16le', sample_rate: 44100 }, generation_config: { speed: +cfg.speed || 1, volume: 1 } };
   let r; try { r = await fetch(CT.base + '/tts/bytes', { method: 'POST', headers: ctHeaders(true, cfg.key), body: JSON.stringify(body) });
@@ -3931,8 +3978,13 @@ async function ctLoadVoices() {
   } catch (e) { console.warn(e); $('ctStatus').textContent = e.message; }
 }
 let ctTestEl = null;
+/* the owner's own pronunciation fixes, and a preview of how the test sentence will be read */
+function ctPronSave() { try { localStorage.setItem('tfcm_pron', $('ctPron').value); } catch (e) {} ctTryShow(); }
+function ctTryShow() { const t = ($('ctTry').value || '').trim(); $('ctTryOut').textContent = t ? 'যেভাবে পড়বে: ' + ttsText(t) : ''; }
+try { $('ctPron').value = localStorage.getItem('tfcm_pron') || ''; } catch (e) {}
+$('ctPron').addEventListener('input', ctPronSave); $('ctTry').addEventListener('input', ctTryShow); ctTryShow();
 async function ctTest() {
-  try { $('ctStatus').textContent = 'ভয়েস তৈরি হচ্ছে…'; const b = await ctTTS('আসসালামু আলাইকুম। প্রশান্তির বার্তায় আপনাকে স্বাগতম।', setFormCfg());
+  try { $('ctStatus').textContent = 'ভয়েস তৈরি হচ্ছে…'; ctPronSave(); const b = await ctTTS(($('ctTry').value || '').trim() || 'আসসালামু আলাইকুম। প্রশান্তির বার্তায় আপনাকে স্বাগতম।', setFormCfg());
     if (ctTestEl) ctTestEl.pause(); ctTestEl = new Audio(URL.createObjectURL(wavBlob(b.getChannelData(0), b.sampleRate))); if (S.playing) pause(); await ctTestEl.play(); $('ctStatus').textContent = '▶ বাজছে'; }
   catch (e) { $('ctStatus').textContent = e.message; }
 }
@@ -4832,7 +4884,7 @@ function ezSetMode(on) {
 $('btnEasyD').onclick = () => ezSetMode(!EZ.on);
 function ezInit() { ezSetMode(EZ.on); }
 
-const APP_VER = '29';
+const APP_VER = '30';
 (function showVersion() { let t = 'ওয়েব ভার্সন ' + APP_VER;
   try { if (window.TFAndroid && TFAndroid.appVersion) t = 'অ্যাপ ভার্সন ' + TFAndroid.appVersion() + ' · ওয়েব ' + APP_VER; } catch (e) {}
   $('appVer').textContent = $('appVer2').textContent = t; })();
