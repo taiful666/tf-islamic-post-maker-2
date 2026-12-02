@@ -523,10 +523,16 @@ body.easy.ez-kb .ez-body{padding-bottom:40px}
 .ez-acts button{height:44px;border-radius:12px;border:1.5px solid var(--line2);background:var(--field);color:#e6e7ec;font:700 13px "Hind Siliguri","Noto Sans Bengali",sans-serif;cursor:pointer;padding:0 3px}
 .ez-acts button.sv{background:var(--accent);border-color:var(--accent);color:#fff}
 .ez-acts button:disabled{opacity:.55}
+.ez-aib{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 4px}
+.ez-chip{height:36px;border-radius:18px;border:1.5px solid var(--line2);background:var(--field);color:#e6e7ec;font:700 12px "Hind Siliguri","Noto Sans Bengali",sans-serif;cursor:pointer;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ez-chip:disabled{opacity:.55}
+.ez-fold[hidden]{display:none}
+.ez-fold{padding:2px 0 4px}
+.ez-foot #ezBack,.ez-foot #ezNext{flex:1 1 0;min-width:0}
 .ez-copy{height:28px;padding:0 14px;border-radius:14px;border:1.5px solid var(--accent);background:rgba(139,92,246,.18);color:#fff;font:700 12.5px "Hind Siliguri","Noto Sans Bengali",sans-serif;cursor:pointer}
 .ez-more{display:flex;align-items:center;gap:6px;height:32px;padding:0 14px;margin:14px 0 4px;border-radius:16px;border:1.5px solid var(--line2);background:var(--field);color:#c3c6d0;font:600 12.5px "Hind Siliguri","Noto Sans Bengali",sans-serif;cursor:pointer}
 .ez-more.on{border-color:var(--accent);color:#fff}
-#ezMoreBox[hidden]{display:none}
+
 .ez-play{display:none;position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;align-items:center;justify-content:center;pointer-events:none;z-index:3}
 .ez-play svg{width:28px;height:28px;fill:#fff;stroke:none;margin-left:4px}
 body.easy.ez-paused .ez-play{display:flex}
@@ -662,27 +668,36 @@ body.easy:not(.has-vis) .ez-seek,body.easy.ez-kb .ez-seek,body.exporting .ez-see
           <div class="ez-res" id="ezRes"></div>
         </div>
         <div class="ez-pg" id="ez3">
-          <div class="ez-h">আয়াতের শিক্ষা</div>
-          <button class="btn sm ez-wide" id="ezAiBtn">✨ AI দিয়ে আয়াতের শিক্ষা যোগ করো</button>
+          <div class="ez-aib"><button type="button" class="ez-chip" id="ezAiBtn">✨ AI দিয়ে শিক্ষা</button><button type="button" class="ez-chip" id="ezPromptBtn">📋 প্রম্পট কপি</button><button type="button" class="ez-chip" id="ezPasteBtn">📥 উত্তর পেস্ট</button></div>
+          <textarea id="ezPaste" class="ez-ta" rows="3" hidden placeholder="Gemini-র উত্তর (JSON) এখানে পেস্ট করুন"></textarea>
+          <p class="ez-note" id="ezAiNote"></p>
           <label class="sw" id="ezLesRow" hidden>শিক্ষা ভিডিওতে দেখাও<input type="checkbox" id="ezLesOn"></label>
           <textarea id="ezLes" class="ez-ta" rows="3" hidden placeholder="প্রতি লাইনে একটা শিক্ষা"></textarea>
           <label class="sw">শানে নুযূল যোগ করো<input type="checkbox" id="ezNuz"></label>
           <textarea id="ezNuzTx" class="ez-ta" rows="3" hidden></textarea>
-          <p class="ez-note" id="ezAiNote"></p>
-          <div class="ez-h">থাম্বনেইলের বড় লেখা</div>
-          <input type="text" id="ezHook" class="ez-in" placeholder="থাম্বনেইলের বড় লেখা">
           <div class="ez-h">লেখার ধরন · ফন্ট</div>
           <div class="ez-tri ez-duo"><select id="ezAnimSel" class="ez-sel" aria-label="লেখা যেভাবে আসবে"></select><select id="ezFontSel" class="ez-sel" aria-label="ফন্ট"></select></div>
-          <div class="ez-h">লেখার রং</div>
-          <div class="ez-sw" id="ezInk"></div>
-          <div class="ez-h">পড়ার সময় শব্দের রং</div>
-          <div class="ez-sw" id="ezHl"></div>
-          <button type="button" class="ez-more" id="ezMoreBtn">⚙ আওয়াজ ও অন্ধকার <span id="ezMoreArr">▾</span></button>
-          <div id="ezMoreBox" hidden>
-          <div class="ez-h">মিউজিকের আওয়াজ <b id="ezMusV"></b></div>
-          <input type="range" id="ezMus" class="ez-range" min="0" max="1" step="0.05">
-          <div class="ez-h">পেছনের অন্ধকার <b id="ezDarkV"></b></div>
-          <input type="range" id="ezDark" class="ez-range" min="0" max="1" step="0.05">
+          <button type="button" class="ez-more" data-fold="ezHookBox">🖼 থাম্বনেইলের লেখা <span>▾</span></button>
+          <div class="ez-fold" id="ezHookBox" hidden>
+            <input type="text" id="ezHook" class="ez-in" placeholder="থাম্বনেইলের বড় লেখা">
+          </div>
+          <button type="button" class="ez-more" data-fold="ezMoreBox" id="ezMoreBtn">🎨 রং, পট্টি, আওয়াজ ও অন্ধকার <span>▾</span></button>
+          <div class="ez-fold" id="ezMoreBox" hidden>
+            <div class="ez-h">লেখার রং</div>
+            <div class="ez-sw" id="ezInk"></div>
+            <div class="ez-h">পড়ার সময় শব্দের রং</div>
+            <div class="ez-sw" id="ezHl"></div>
+            <label class="sw">লেখার নিচে কালো পট্টি<input type="checkbox" id="ezBand"></label>
+            <div id="ezBandBox" hidden>
+              <div class="ez-h">পট্টি কতটা গাঢ় <b id="ezBandAV"></b></div>
+              <input type="range" id="ezBandA" class="ez-range" min="0.1" max="0.95" step="0.05">
+              <div class="ez-h">পট্টি কতটা চওড়া <b id="ezBandWV"></b></div>
+              <input type="range" id="ezBandW" class="ez-range" min="0.4" max="1" step="0.05">
+            </div>
+            <div class="ez-h">মিউজিকের আওয়াজ <b id="ezMusV"></b></div>
+            <input type="range" id="ezMus" class="ez-range" min="0" max="1" step="0.05">
+            <div class="ez-h">পেছনের অন্ধকার <b id="ezDarkV"></b></div>
+            <input type="range" id="ezDark" class="ez-range" min="0" max="1" step="0.05">
           </div>
           <label class="sw">শেষে লাইক · কমেন্ট · শেয়ার · ফলো কার্ড<input type="checkbox" id="ezCta"></label>
         </div>
@@ -3694,6 +3709,10 @@ function drawCard(t) {
     ctx.beginPath(); ctx.moveTo(G.cx - 16 * u - hw, G.divY); ctx.lineTo(G.cx - 16 * u, G.divY); ctx.moveTo(G.cx + 16 * u, G.divY); ctx.lineTo(G.cx + 16 * u + hw, G.divY); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(G.cx, G.divY - 8 * u); ctx.lineTo(G.cx + 8 * u, G.divY); ctx.lineTo(G.cx, G.divY + 8 * u); ctx.lineTo(G.cx - 8 * u, G.divY); ctx.closePath(); ctx.fillStyle = P.gold; ctx.fill(); }
   const tokT = k => tokTime(c, L.toks[k]);
+  // optional dark band right behind the text (instead of darkening the whole picture): how dark and how wide are set in step 3
+  const band = (y0, y1, a) => { if (!c.band || all || !(y1 > y0)) return; const bw = W * clamp(c.bandW || 0.92, 0.4, 1), pad = L.fs * 0.6, h = y1 - y0 + pad * 2;
+    ctx.save(); ctx.globalAlpha = clamp(c.bandA == null ? 0.55 : c.bandA) * clamp(a == null ? 1 : a); ctx.fillStyle = '#000'; ctx.shadowColor = '#000'; ctx.shadowBlur = 34 * u;
+    rrect(G.cx - bw / 2, y0 - pad, bw, h, Math.min(28 * u, h / 2)); ctx.fill(); ctx.restore(); };
   const lastEnd = c.spans[c.spans.length - 1].en;
   ctx.font = cardFont(L.fs); ctx.textAlign = 'left';
   if (mode === 'lyric') {
@@ -3701,6 +3720,7 @@ function drawCard(t) {
     // "glow": the whole phrase rises softly into view and each word brightens as it is read. The old phrase drifts up and fades before the new one settles.
     const ph = L.phrases, pst = ph.map(p => tokT(p.toks[0]) - 0.6); let pi = 0; for (let i = 0; i < ph.length; i++) if (t >= pst[i]) pi = i;
     const nextT = k => k + 1 < L.toks.length ? tokT(k + 1) : lastEnd, glow = anim === 'glow', EXIT = 0.6;
+    { const ys = ph[pi].lines.map(l => l.y); band(Math.min(...ys) - L.lh * 0.3, Math.max(...ys) + L.lh * 0.3, inA); }
     ctx.textAlign = 'center';
     for (const j of [pi - 1, pi]) { if (j < 0) continue; const p = ph[j], exiting = j < pi, ex = exiting ? easeInOut(clamp((t - pst[pi]) / EXIT)) : 0; if (ex >= 1) continue;
       const pin = glow ? easeOut(clamp((t - pst[j] - EXIT * 0.55) / 1.1)) : 1; let n = 0;
@@ -3725,6 +3745,7 @@ function drawCard(t) {
     if (all) pi = L.pages.length - 1; else for (let i = 0; i < L.pages.length; i++) if (t >= pageStart[i] - 0.3) pi = i;
     const nextSt = pi + 1 < L.pages.length ? pageStart[pi + 1] - 0.3 : 1e9, pgA = all ? 1 : clamp((nextSt - t) / 0.6), pgIn = all ? 1 : easeOut(clamp((t - pageStart[pi] + 0.9) / 0.8));
     const nextT = k => k + 1 < L.toks.length ? tokT(k + 1) : lastEnd;
+    { const ys = L.pages[pi].map(l => l.y); band(Math.min(...ys) - L.lh * 0.3, Math.max(...ys) + L.lh * 0.3, inA * (all ? 1 : clamp(pgIn + 0.4) * clamp(pgA + 0.4))); }
     ctx.fillStyle = P.ink;
     if (anim === 'karaoke') {
       // the whole page is shown softly; words light up as they are read, the word being read glows gold
@@ -3754,6 +3775,7 @@ function drawCard(t) {
     let f; if (t < lt[0]) f = (t - lt[0]) / avg; else if (t >= lt[n - 1]) f = (n - 1) + (t - lt[n - 1]) / Math.max(avg, (lastEnd - lt[n - 1]) || avg);
     else { let i = 0; while (i < n - 2 && t >= lt[i + 1]) i++; f = i + (t - lt[i]) / Math.max(0.05, lt[i + 1] - lt[i]); }
     const spot = anim === 'spot', yR = G.boxTop + (G.boxBot - G.boxTop) * 0.42, fade = 130 * u;
+    band(Math.max(G.boxTop, yR + (0 - f) * L.lh - L.lh * 0.3), Math.min(G.boxBot, yR + (n - 1 - f) * L.lh + L.lh * 0.3), inA);
     lines.forEach((ln, i) => { const y = yR + (i - f) * L.lh; if (y < G.boxTop - L.lh || y > G.boxBot + L.lh) return;
       let ea = clamp((y - G.boxTop) / fade) * clamp((G.boxBot - y) / fade) * inA; if (ea <= 0) return;
       const near = spot ? clamp(1 - Math.abs(i - f)) : 0, sc = spot ? 1 + 0.07 * easeInOut(near) : 1; if (spot) ea *= 0.32 + 0.68 * easeInOut(near);
@@ -4025,7 +4047,10 @@ $('cardPng').onclick = () => {
 /* ================= background library: built-in 9:16 clips + the user's own ================= */
 /* one built-in clip (already slowed down and made to loop without a seam); the user's own uploads sit beside it */
 const BUILTIN_BGS = [
-  ['morning-view', 'কুয়াশার ভোর']
+  ['morning-view', 'কুয়াশার ভোর'],
+  ['moon-mosque', 'চাঁদনি রাতের মসজিদ'],
+  ['golden-light', 'সোনালি আলো'],
+  ['emerald-pattern', 'সবুজ নকশা']
 ].map(([slug, name]) => ({ id: 'bg-' + slug, name, builtin: true, url: 'backgrounds/' + slug + '.js', thumb: 'backgrounds/' + slug + '.jpg', type: 'video/mp4' }));
 const BGLIB = { p: null, user: [], cur: null };
 /* the background to start with: the last one chosen (often the user's own upload), else the built-in one */
@@ -4321,6 +4346,7 @@ async function ezRebuild() {
   if (P.mus != null) S.audio.tracks[1].vol = clamp(+P.mus, 0, 1);   // the remembered music volume and darkness
   if (P.dark != null) { c.panel = clamp(+P.dark, 0, 1); S.fx.vignette = +(0.5 * c.panel).toFixed(2); }
   if (P.ink) c.ink = P.ink; if (P.hl) c.hl = P.hl;   // the remembered colours
+  if (P.band != null) c.band = !!P.band; if (P.bandA != null) c.bandA = +P.bandA; if (P.bandW != null) c.bandW = +P.bandW;
   cardCompose(c); c.spans = null; c.voiceKey = ''; c.voice = false; c.cover = true; CARD.key = ''; cardSyncUI();
   $('ezLen').textContent = 'তৈরি হচ্ছে…'; pause(); await cardBuild(); ezShowInfo(); ezStyleUI();
 }
@@ -4362,21 +4388,30 @@ async function aiJSON(prompt, o) {
 function ezAiFetch() {
   const c = S.card, key = `${c.s}:${c.a}-${c.b}`; if (c.aiKey === key) return Promise.resolve();
   if (EZ.aiP && EZ.aiP.key === key) return EZ.aiP;
+  const prompt = ezAiPrompt(c);
+  const p = aiJSON(prompt).then(o => {
+    if (S.card.s !== c.s || S.card.a !== c.a || S.card.b !== c.b) return;
+    ezAiApply(c, o, false);
+  }).finally(() => { if (EZ.aiP === p) EZ.aiP = null; });
+  p.key = key; EZ.aiP = p; return p;
+}
+/* the request to the AI: the passage (Arabic + Bangla) and what to write back, as JSON */
+function ezAiPrompt(c) {
   const ay = getAyahs(c.s, c.a, c.b);
-  const prompt = `You help a Bangladeshi Islamic short-video channel named "প্রশান্তির বার্তা". Quran passage: Surah ${LIB.data.surahs[c.s - 1].en} (${c.s}:${c.a}${c.b > c.a ? '-' + c.b : ''}).
+  return `You help a Bangladeshi Islamic short-video channel named "প্রশান্তির বার্তা". Quran passage: Surah ${LIB.data.surahs[c.s - 1].en} (${c.s}:${c.a}${c.b > c.a ? '-' + c.b : ''}).
 Arabic: ${ay.map(x => x.ar).join(' ')}
 Bangla translation (Muhiuddin Khan): ${ay.map(x => x.bn).join(' ')}
 Return ONLY JSON: {"hook": "...", "lessons": ["...", "...", "..."], "nuzul": "...", "nuzul_source": "..."}
 - hook: one short, touching line in standard Bangla (at most 8 words) for the video thumbnail, telling viewers what this passage is about. Faithful to the passage; no exaggeration, no clickbait, no emoji, no quotation marks.
 - lessons: exactly 3 practical lessons from this passage in simple standard Bangla, each one sentence of at most 16 words, faithful to mainstream Sunni tafsir (such as Ibn Kathir). No numbering, no emoji.
 - nuzul: the occasion of revelation (শানে নুযূল) in 2-3 simple Bangla sentences, at most 55 words, ONLY if an authentic, well-known report exists in hadith collections or classical tafsir; put a short source name in Bangla in nuzul_source (for example "সহিহ বুখারি" or "তাফসীরে ইবনে কাসীর"). If there is no well-known specific occasion for this passage, return "" for both. Never invent or guess.`;
-  const p = aiJSON(prompt).then(o => {
-    if (S.card.s !== c.s || S.card.a !== c.a || S.card.b !== c.b) return;
-    c.lessons = (Array.isArray(o.lessons) ? o.lessons : []).map(x => String(x).replace(/^[\d০-৯]+[.।)]\s*/, '').trim()).filter(Boolean).slice(0, 4);
-    c.nuzul = String(o.nuzul || '').trim(); c.nuzulSrc = String(o.nuzul_source || '').trim(); if (!(c.hook || '').trim()) c.hook = String(o.hook || '').replace(/["“”]/g, '').trim();
-    c.aiKey = key;
-  }).finally(() => { if (EZ.aiP === p) EZ.aiP = null; });
-  p.key = key; EZ.aiP = p; return p;
+}
+/* put an AI answer on the card (from the built-in AI, or pasted by hand: then the thumbnail line is taken too) */
+function ezAiApply(c, o, pasted) {
+  c.lessons = (Array.isArray(o.lessons) ? o.lessons : []).map(x => String(x).replace(/^[\d০-৯]+[.।)]\s*/, '').trim()).filter(Boolean).slice(0, 4);
+  c.nuzul = String(o.nuzul || '').trim(); c.nuzulSrc = String(o.nuzul_source || '').trim();
+  const hk = String(o.hook || '').replace(/["“”]/g, '').trim(); if (hk && (pasted || !(c.hook || '').trim())) c.hook = hk;
+  c.aiKey = `${c.s}:${c.a}-${c.b}`;
 }
 async function ezAi(force) {
   const c = S.card; if (!c.verses || !c.verses.length) return;
@@ -4410,7 +4445,9 @@ function ezStyleUI() {
   $('ezDark').value = c.panel; $('ezDarkV').textContent = bnNum(Math.round(c.panel * 100)) + '%';
   const has = c.lessons && c.lessons.length; $('ezLesRow').hidden = !has; $('ezLesOn').checked = !!c.useLessons; $('ezLes').hidden = !(has && c.useLessons);
   if (document.activeElement !== $('ezLes')) $('ezLes').value = (c.lessons || []).join('\n');
-  $('ezAiBtn').textContent = has ? '↻ AI দিয়ে নতুন করে লেখো' : '✨ AI দিয়ে আয়াতের শিক্ষা যোগ করো';
+  $('ezAiBtn').textContent = has ? '↻ AI আবার লেখো' : '✨ AI দিয়ে শিক্ষা';
+  $('ezBand').checked = !!c.band; $('ezBandBox').hidden = !c.band; $('ezBandA').value = c.bandA == null ? 0.55 : c.bandA; $('ezBandW').value = c.bandW || 0.92;
+  $('ezBandAV').textContent = bnNum(Math.round(+$('ezBandA').value * 100)) + '%'; $('ezBandWV').textContent = bnNum(Math.round(+$('ezBandW').value * 100)) + '%';
   $('ezNuz').checked = !!c.useNuzul; $('ezNuzTx').hidden = !(c.useNuzul && c.nuzul);
   if (document.activeElement !== $('ezNuzTx')) $('ezNuzTx').value = c.nuzul || '';
   if (document.activeElement !== $('ezHook')) $('ezHook').value = c.hook || ''; $('ezHook').placeholder = coverHook(Object.assign({}, c, { hook: '' }));
@@ -4440,6 +4477,35 @@ $('ezLes').addEventListener('change', () => { S.card.lessons = $('ezLes').value.
 $('ezNuz').addEventListener('change', async () => { const c = S.card; c.useNuzul = $('ezNuz').checked; ezSetPref('nuzul', c.useNuzul);
   if (c.useNuzul && c.aiKey !== `${c.s}:${c.a}-${c.b}`) await ezAi(true); else { $('ezAiNote').textContent = c.useNuzul && !c.nuzul ? 'এই আয়াতের নির্দিষ্ট কোনো শানে নুযূল প্রসিদ্ধ নয়' : ''; await ezRebuild(); } });
 $('ezNuzTx').addEventListener('change', () => { S.card.nuzul = $('ezNuzTx').value.trim(); ezRebuild(); });
+/* copy a ready prompt for Gemini (or any AI chat), then open Gemini; the answer is pasted back below */
+$('ezPromptBtn').onclick = async () => {
+  const c = S.card; if (!c.verses || !c.verses.length) return;
+  const t = ezAiPrompt(c) + '\n\nReply with the JSON only, nothing else.'; let ok = false;
+  try { if (window.TFAndroid && TFAndroid.copyText) ok = TFAndroid.copyText(t); } catch (e) {}
+  if (!ok) ok = await copyText(t);
+  $('ezAiNote').textContent = ok ? '✓ প্রম্পট কপি হয়েছে · Gemini-তে পেস্ট করুন, উত্তরটা কপি করে “উত্তর পেস্ট”-এ দিন' : 'কপি করা যায়নি';
+  $('ezPaste').hidden = false;
+  if (ok) setTimeout(() => { const u = 'https://gemini.google.com/app'; if (window.TFAndroid) location.href = u; else window.open(u, '_blank'); }, 400);
+};
+$('ezPasteBtn').onclick = async () => {
+  $('ezPaste').hidden = false;
+  try { const t = navigator.clipboard && navigator.clipboard.readText ? await navigator.clipboard.readText() : ''; if (t && /[{]/.test(t)) { $('ezPaste').value = t; return ezPasteApply(); } } catch (e) {}
+  $('ezPaste').focus(); $('ezAiNote').textContent = 'ঘরে চেপে ধরে Gemini-র উত্তর পেস্ট করুন';
+};
+async function ezPasteApply() {
+  const raw = $('ezPaste').value.trim(); if (!raw) return; const c = S.card; let o;
+  try { o = parseAiJSON(raw); } catch (e) { $('ezAiNote').textContent = 'উত্তরটা পড়া যায়নি · Gemini-র পুরো উত্তর (JSON) পেস্ট করুন'; return; }
+  ezAiApply(c, o, true);
+  if (c.lessons.length) { c.useLessons = true; ezSetPref('lessons', true); }
+  if (c.nuzul) { c.useNuzul = true; ezSetPref('nuzul', true); }
+  $('ezPaste').value = ''; $('ezPaste').hidden = true;
+  $('ezAiNote').textContent = `✓ বসানো হয়েছে · ${c.lessons.length ? bnNum(c.lessons.length) + 'টা শিক্ষা' : 'শিক্ষা নেই'}${c.nuzul ? ' · শানে নুযূল' : ''}${c.hook ? ' · থাম্বনেইলের লেখা' : ''}`;
+  await ezRebuild();
+}
+$('ezPaste').addEventListener('input', () => { clearTimeout(EZ.pasteT); EZ.pasteT = setTimeout(ezPasteApply, 300); });
+/* the lighter band behind the text */
+$('ezBand').addEventListener('change', () => { S.card.band = $('ezBand').checked; ezSetPref('band', S.card.band); ezStyleUI(); saveSoon(); });
+for (const [id, k] of [['ezBandA', 'bandA'], ['ezBandW', 'bandW']]) $(id).addEventListener('input', () => { const v = +$(id).value; S.card[k] = v; ezSetPref(k, v); $(id + 'V').textContent = bnNum(Math.round(v * 100)) + '%'; saveSoon(); });
 $('ezHook').addEventListener('input', () => { S.card.hook = $('ezHook').value; saveSoon(); if (!S.playing) setTime(0); });
 $('ezThumb2').onclick = () => saveThumb();
 /* the thumbnail: the cover drawn on the first frame, 1080×1920 */
@@ -4519,7 +4585,7 @@ async function ezShareAct(p) {
   } finally { EZ.shareBusy = false; bs.forEach(b => b.disabled = false); }
 }
 document.querySelectorAll('#ezShareBar button[data-p]').forEach(b => b.onclick = () => ezShareAct(b.dataset.p));
-const ezSig = () => { const c = S.card; return JSON.stringify([c.s, c.a, c.b, c.ayahs, c.hook, c.font, c.color, c.ink, c.hl, c.panel, c.anim, c.cta, BGLIB.cur, S.visAsset, ezPrefs().voice]); };
+const ezSig = () => { const c = S.card; return JSON.stringify([c.s, c.a, c.b, c.ayahs, c.hook, c.font, c.color, c.ink, c.hl, c.band, c.bandA, c.bandW, c.panel, c.anim, c.cta, BGLIB.cur, S.visAsset, ezPrefs().voice]); };
 function ezVoiceUI() {
   const v = ezPrefs().voice; document.querySelectorAll('#ezVoiceOpts button').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === v));
   $('ezVoiceSub').textContent = voiceReady() ? 'আয়াত পড়ে শোনাবে' : 'সেটিংসে Cartesia key লাগবে';
@@ -4529,8 +4595,8 @@ document.querySelectorAll('#ezVoiceOpts button').forEach(b => b.onclick = () => 
 function ezStep4UI(state) {
   state = state || (EZ.doneSig && EZ.doneSig === ezSig() ? 'done' : 'pre'); EZ.s4 = state;
   $('ezPre').hidden = state !== 'pre'; $('ezRun').hidden = state !== 'run'; $('ezDone').hidden = state !== 'done';
-  $('ezNext').style.display = state === 'run' ? 'none' : ''; $('ezBack').textContent = state === 'run' ? 'বাতিল' : '←';
-  $('ezNext').textContent = state === 'pre' ? 'ভিডিও এক্সপোর্ট করো' : 'পরের আয়াত →';
+  $('ezNext').style.display = state === 'run' ? 'none' : ''; $('ezBack').textContent = state === 'run' ? 'বাতিল' : '← পেছনে';
+  $('ezNext').textContent = state === 'pre' ? 'ভিডিও এক্সপোর্ট করো' : '＋ নতুন ভিডিও';
   if (state === 'done') { $('ezCap').hidden = true; $('ezCapArr').textContent = '▾'; $('ezCapBtn').classList.remove('on'); }
   if (state === 'pre') { ezVoiceUI(); const T = Math.round(S.card.total || S.len); $('ezPreNote').textContent = `ভিডিও হবে ${bnNum(T)} সেকেন্ড · 720p` + (T > 90 ? ' · লম্বা ভিডিও, একটু বেশি সময় লাগবে' : ''); }
 }
@@ -4572,7 +4638,7 @@ async function ezGo(n) {
   for (let i = 1; i <= 4; i++) $('ez' + i).classList.toggle('on', i === n);
   document.querySelectorAll('#ezSteps button').forEach(b => { const k = +b.dataset.ez; b.classList.toggle('on', k === n); b.classList.toggle('done', k < n); });
   ezSpeedUI();
-  $('ezBack').style.visibility = n === 1 ? 'hidden' : ''; $('ezBack').textContent = '←'; $('ezNext').style.display = ''; $('ezNext').textContent = EZ_NEXT[n]; $('ezBody').scrollTop = 0;
+  $('ezBack').style.display = n === 1 ? 'none' : ''; $('ezBack').textContent = '← পেছনে'; $('ezNext').style.display = ''; $('ezNext').textContent = EZ_NEXT[n]; $('ezBody').scrollTop = 0;
   ezMoreUI(false);
   if (!(n === 4 && EZ.doneSig && EZ.doneSig === ezSig())) await ezDropVoice();
   if (n === 1) { ezRenderBgs(); if (!S.vis) { await BGLIB.ready; if (!S.vis) await useBg(defaultBg()); if (S.vis) { setTime(0); play(); } }
@@ -4582,7 +4648,7 @@ async function ezGo(n) {
     const c = S.card; if ((c.useLessons || c.useNuzul) && c.aiKey !== `${c.s}:${c.a}-${c.b}` && aiReady()) ezAi(); }
   else { if (!S.card.verses || !S.card.verses.length) await ezFillAyah(); ezStep4UI(); }
 }
-$('ezNext').onclick = () => { if (EZ.step === 4) { if (EZ.s4 === 'pre') ezExport(); else { EZ.next = true; ezGo(2); } } else ezGo(EZ.step + 1); };
+$('ezNext').onclick = () => { if (EZ.step === 4) { if (EZ.s4 === 'pre') ezExport(); else { EZ.next = true; ezGo(1); } } else ezGo(EZ.step + 1); };   // after a video: back to the start, the next ayah is ready at step 2
 $('ezBack').onclick = () => { if (S.exporting) { S.cancelExport = true; if (rec && rec.state === 'recording') { pause(); rec.stop(); } return; } if (!EZ.busy) ezGo(Math.max(1, EZ.step - 1)); };
 document.querySelectorAll('#ezSteps button').forEach(b => b.onclick = () => ezGo(+b.dataset.ez));
 /* no voice is kept: once the video is made (or step 4 is left) the voice is removed; the next video makes a fresh one */
@@ -4592,8 +4658,9 @@ async function ezDropVoice() {
   else S.audio.tracks[0].clips = S.audio.tracks[0].clips.filter(cl => !cl.cardVoice);
 }
 /* step 3: music volume and darkness stay folded away behind a small button; what is set there is remembered */
-function ezMoreUI(open) { $('ezMoreBox').hidden = !open; $('ezMoreBtn').classList.toggle('on', open); $('ezMoreArr').textContent = open ? '▴' : '▾'; }
-$('ezMoreBtn').onclick = () => { const open = $('ezMoreBox').hidden; ezMoreUI(open); if (open) $('ezMoreBox').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+function ezFold(b, open) { const box = $(b.dataset.fold); box.hidden = !open; b.classList.toggle('on', open); b.querySelector('span').textContent = open ? '▴' : '▾'; if (open) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+function ezMoreUI(open) { document.querySelectorAll('#ez3 [data-fold]').forEach(b => ezFold(b, open)); }   // folded every time step 3 opens
+document.querySelectorAll('#ez3 [data-fold]').forEach(b => b.onclick = () => ezFold(b, $(b.dataset.fold).hidden));
 $('stage').addEventListener('click', e => { if (!EZ.on || S.exporting || !S.vis || e.target.closest('.overlay')) return; togglePlay(); });
 /* keyboard open: shrink the preview, hide the step bar and the buttons, keep the field in view */
 (function ezKeyboard() {
@@ -4617,7 +4684,7 @@ function ezSetMode(on) {
 $('btnEasyD').onclick = () => ezSetMode(!EZ.on);
 function ezInit() { ezSetMode(EZ.on); }
 
-const APP_VER = '26';
+const APP_VER = '27';
 (function showVersion() { let t = 'ওয়েব ভার্সন ' + APP_VER;
   try { if (window.TFAndroid && TFAndroid.appVersion) t = 'অ্যাপ ভার্সন ' + TFAndroid.appVersion() + ' · ওয়েব ' + APP_VER; } catch (e) {}
   $('appVer').textContent = $('appVer2').textContent = t; })();
