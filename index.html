@@ -630,12 +630,16 @@ body.easy:not(.has-vis) .ez-seek,body.easy.ez-kb .ez-seek,body.exporting .ez-see
       <div class="ez-steps" id="ezSteps"><button data-ez="1"><i>১</i>পটভূমি</button><button data-ez="2"><i>২</i>আয়াত</button><button data-ez="3"><i>৩</i>সাজানো</button><button data-ez="4"><i>৪</i>ভিডিও</button></div>
       <div class="ez-body" id="ezBody">
         <div class="ez-pg" id="ez1">
+          <div class="ez-h">পটভূমির গতি <b id="ezBSpV"></b></div>
+          <input type="range" id="ezBSp" class="ez-range" min="0.25" max="1.5" step="0.05" aria-label="পটভূমির গতি">
           <div class="ez-bgs" id="ezBgs"></div>
           <input type="file" id="ezBgInput" accept="image/*,video/*" hidden>
         </div>
         <div class="ez-pg" id="ez2">
           <div class="ez-pick"><select id="ezSurah" class="ez-sel" aria-label="সূরা"></select><select id="ezA" class="ez-sel ez-n" aria-label="আয়াত"></select><select id="ezB" class="ez-sel ez-n" aria-label="পর্যন্ত"></select></div>
           <div class="ez-find"><select id="ezTopic" class="ez-sel" aria-label="বিষয়"></select><input type="search" id="ezQ" class="ez-in" placeholder="খুঁজুন: ২:২৫৫ বা শব্দ" autocomplete="off" enterkeyhint="search"></div>
+          <div class="ez-h">লেখার গতি <b id="ezTSpV"></b></div>
+          <input type="range" id="ezTSp" class="ez-range" min="0.4" max="1.6" step="0.05" aria-label="লেখার গতি">
           <p class="ez-note" id="ezLen"></p>
           <div class="ez-res" id="ezRes"></div>
         </div>
@@ -704,7 +708,7 @@ body.easy:not(.has-vis) .ez-seek,body.easy.ez-kb .ez-seek,body.exporting .ez-see
         <div class="field"><label>Crossfade</label><input type="range" id="xfade" min="0.2" max="2" step="0.05"><span class="val" id="xfadeV"></span></div>
         <div class="field"><label>Trim start</label><input type="range" id="trimIn" min="0" max="10" step="0.05"><span class="val" id="trimInV"></span></div>
         <div class="field"><label>Trim end</label><input type="range" id="trimOut" min="0" max="10" step="0.05"><span class="val" id="trimOutV"></span></div>
-        <div class="field"><label>Speed</label><input type="range" id="speed" min="0.5" max="1.25" step="0.05"><span class="val" id="speedV"></span></div>
+        <div class="field"><label>Speed</label><input type="range" id="speed" min="0.25" max="1.5" step="0.05"><span class="val" id="speedV"></span></div>
         <div class="status" id="loopStatus"></div>
         <p class="hint" style="margin-top:8px">Use this clip's own audio:</p>
         <div class="g2"><button class="btn sm" id="btnClipVoice">Add to Voice track</button><button class="btn sm" id="btnClipMusic">Add to Music track</button></div>
@@ -1351,7 +1355,9 @@ async function loadVideo(file, onOpen) {
   V.dur = v0.duration; V.trimIn = 0; V.trimOut = +(V.dur - 0.02).toFixed(2); V.cur = 0; V.old = 1; V.lastU = -1; V.frames = null; V.loopEnd = null;
   // preset from the background library: built-in clips are already slow and loop seamlessly; the user's own clips are slowed down,
   // kept to the first 20 s and looped with a soft crossfade
-  if (V.preset) { const p = V.preset; V.preset = null; if (p.mode) V.mode = p.mode; if (p.speed) V.speed = p.speed; if (p.xfade) V.xfade = p.xfade; if (p.maxLen) V.trimOut = +Math.min(V.trimOut, p.maxLen).toFixed(2); }
+  if (V.preset) { const p = V.preset; V.preset = null; if (p.mode) V.mode = p.mode; if (p.speed) V.speed = p.speed; if (p.xfade) V.xfade = p.xfade; if (p.maxLen) V.trimOut = +Math.min(V.trimOut, p.maxLen).toFixed(2);
+    V.base = V.speed; V.speed = +(V.base * bgMul()).toFixed(3); }   // the "background speed" bar of the easy page
+  else V.base = null;
   for (const id of ['trimIn', 'trimOut']) { $(id).max = V.dur.toFixed(2); }
   syncAll();
   if (!hasClips()) { S.len = Math.max(8, Math.min(30, Math.round(V.dur * 2))); $('videoLen').value = S.len; }
@@ -3544,8 +3550,9 @@ function tokTime(c, tk) {
 function cardTiming(c) {
   if (c.spans && c.spans.length === c.ayahs.length && c.total) return;
   // a calm pace (about how a reciter reads, with breaths at commas and full stops)
-  const T0 = cardT0(c), pace = 0.095 / (c.speed || 1), k = cardKinds(c); let t = T0; c.spans = [];
-  c.ayahs.forEach((a, i) => { if (i && k[i] !== k[i - 1]) t += 0.6; const d = Math.max(1.6, tokWeights(a).tot * pace); c.spans.push({ st: t, en: t + d }); t += d + 0.75; });
+  // the speed setting stretches the words and the breaths between ayahs alike, so the video length follows it
+  const sp = clamp(c.speed || 1, 0.3, 2), T0 = cardT0(c), pace = 0.095 / sp, gap = 0.75 / sp, k = cardKinds(c); let t = T0; c.spans = [];
+  c.ayahs.forEach((a, i) => { if (i && k[i] !== k[i - 1]) t += 0.6 / sp; const d = Math.max(1.6 / sp, tokWeights(a).tot * pace); c.spans.push({ st: t, en: t + d }); t += d + gap; });
   const la = k.lastIndexOf('ayah'), le = la >= 0 ? c.spans[la].en + 0.45 : t;
   c.refSpan = c.showRef ? { st: le - 0.2, en: le + 0.8 } : null;
   cardFinish(c, t);
@@ -4038,7 +4045,7 @@ async function useBg(b, el) {
     // always fill the frame (crop to the chosen shape); built-in clips play as they are, the user's own clips play in slow motion with a soft loop
     S.fit = 'cover'; S.zoom = 1; S.panX = 0; S.panY = 0;
     V.preset = vid ? (b.builtin || b.baked ? { mode: 'cut', speed: 1 } : { mode: 'smart', speed: 0.6, xfade: 1, maxLen: 20 }) : null;
-    if (!vid && S.motion.cam === 'none') { S.motion.cam = 'push'; S.motion.speed = 0.6; }   // a still photo drifts in slowly
+    if (!vid && S.motion.cam === 'none') { S.motion.cam = 'push'; S.motion.base = 0.6; S.motion.speed = +(0.6 * bgMul()).toFixed(3); }   // a still photo drifts in slowly
     if (vid && (b.builtin || b.baked)) S.motion.cam = 'none';
     await loadVisual(new File([blob], b.name + '.' + ext, { type }));
     V.preset = null; BGLIB.cur = b.id; try { localStorage.setItem('tfcm_bg_cur', b.id); } catch (e) {}
@@ -4189,7 +4196,24 @@ async function addDefaultMusic() {
    step 1 picks a built-in background, step 2 takes the next ayah after the last video, step 3 keeps the last look,
    step 4 makes the voice (only if switched on), renders a 720p MP4 with music, and copies the post caption. */
 const EZ = { on: document.body.classList.contains('easy'), step: 1, filled: false, next: false, aiP: null };
-function ezPrefs() { try { return Object.assign({ lessons: false, nuzul: false, voice: false }, JSON.parse(localStorage.getItem('tfcm_ez') || '{}')); } catch (e) { return { lessons: false, nuzul: false, voice: false }; } }
+function ezPrefs() { const d = { lessons: false, nuzul: false, voice: false, tsp: 0.8, bsp: 1 }; try { return Object.assign(d, JSON.parse(localStorage.getItem('tfcm_ez') || '{}')); } catch (e) { return d; } }
+/* the two speed bars: text speed (how fast the words come, so also the video length) and background speed (video playback / photo drift) */
+function bgMul() { return clamp(+ezPrefs().bsp || 1, 0.25, 1.5); }
+const spdName = v => v < 0.6 ? 'খুব ধীর' : v < 0.9 ? 'ধীর' : v <= 1.1 ? 'স্বাভাবিক' : v <= 1.35 ? 'দ্রুত' : 'খুব দ্রুত';
+const spdTxt = v => `${spdName(v)} · ${bnNum((+v).toFixed(2))}×`;
+function ezSpeedUI() {
+  const P = ezPrefs(); $('ezTSp').value = P.tsp; $('ezTSpV').textContent = spdTxt(+P.tsp); $('ezBSp').value = bgMul(); $('ezBSpV').textContent = spdTxt(bgMul());
+}
+function ezSetBgSpeed(m) {
+  if (S.vis === 'video') { if (V.base == null) V.base = V.speed / (bgMul() || 1); V.speed = +(V.base * m).toFixed(3); V.lastU = -1; }
+  else if (S.vis) { if (S.motion.base == null) S.motion.base = S.motion.speed / (bgMul() || 1); S.motion.speed = +(S.motion.base * m).toFixed(3); }
+  ezSetPref('bsp', m); updLoopPill();
+}
+$('ezBSp').addEventListener('input', () => { const m = +$('ezBSp').value; ezSetBgSpeed(m); $('ezBSpV').textContent = spdTxt(m); saveSoon(); });
+$('ezBSp').addEventListener('change', () => { try { syncAll(); } catch (e) {} if (!S.playing && S.vis) play(); });
+let ezTSpT = null;
+$('ezTSp').addEventListener('input', () => { const v = +$('ezTSp').value; $('ezTSpV').textContent = spdTxt(v); ezSetPref('tsp', v);
+  clearTimeout(ezTSpT); ezTSpT = setTimeout(() => { if (S.card.verses && S.card.verses.length) ezRebuild(); }, 350); });
 function ezSetPref(k, v) { const p = ezPrefs(); p[k] = v; try { localStorage.setItem('tfcm_ez', JSON.stringify(p)); } catch (e) {} }
 function gmKeyNow() { const v = ($('gmKey').value || '').trim(); if (v) return v; try { return localStorage.getItem('tfcmm_gmkey') || ''; } catch (e) { return ''; } }
 const voiceReady = () => { const f = ctCfg(); return !!(f.key && f.voice); };
@@ -4268,6 +4292,7 @@ async function ezApply() {
 /* rebuild the reel without voice (the voice is made only when the video is made) */
 async function ezRebuild() {
   const c = S.card; if (!c.verses || !c.verses.length) return;
+  c.speed = clamp(+ezPrefs().tsp || 0.8, 0.4, 1.6);
   cardCompose(c); c.spans = null; c.voiceKey = ''; c.voice = false; c.cover = true; CARD.key = ''; cardSyncUI();
   $('ezLen').textContent = 'তৈরি হচ্ছে…'; pause(); await cardBuild(); ezShowInfo(); ezStyleUI();
 }
@@ -4477,8 +4502,10 @@ async function ezGo(n) {
   window.__ezMuteVoice = EZ.on && n < 4; if (S.playing) resyncAudio();
   for (let i = 1; i <= 4; i++) $('ez' + i).classList.toggle('on', i === n);
   document.querySelectorAll('#ezSteps button').forEach(b => { const k = +b.dataset.ez; b.classList.toggle('on', k === n); b.classList.toggle('done', k < n); });
+  ezSpeedUI();
   $('ezBack').style.visibility = n === 1 ? 'hidden' : ''; $('ezBack').textContent = '←'; $('ezNext').style.display = ''; $('ezNext').textContent = EZ_NEXT[n]; $('ezBody').scrollTop = 0;
-  if (n === 1) { ezRenderBgs(); if (!S.vis) { await BGLIB.ready; if (!S.vis) await useBg(defaultBg()); if (S.vis) { setTime(0); play(); } } }
+  if (n === 1) { ezRenderBgs(); if (!S.vis) { await BGLIB.ready; if (!S.vis) await useBg(defaultBg()); if (S.vis) { setTime(0); play(); } }
+    if (!S.card.on || !S.card.verses || !S.card.verses.length) ezFillAyah().catch(e => console.warn(e)); }   // the ayahs are ready from the start, so the length is the real one
   else if (n === 2) { const nx = EZ.next; EZ.next = false; await ezFillAyah(nx); }
   else if (n === 3) { if (!S.card.verses || !S.card.verses.length) await ezFillAyah(); ezStyleUI(); $('ezAiNote').textContent = '';
     const c = S.card; if ((c.useLessons || c.useNuzul) && c.aiKey !== `${c.s}:${c.a}-${c.b}` && aiReady()) ezAi(); }
@@ -4511,7 +4538,7 @@ function ezSetMode(on) {
 $('btnEasyD').onclick = () => ezSetMode(!EZ.on);
 function ezInit() { ezSetMode(EZ.on); }
 
-const APP_VER = '23';
+const APP_VER = '24';
 (function showVersion() { let t = 'ওয়েব ভার্সন ' + APP_VER;
   try { if (window.TFAndroid && TFAndroid.appVersion) t = 'অ্যাপ ভার্সন ' + TFAndroid.appVersion() + ' · ওয়েব ' + APP_VER; } catch (e) {}
   $('appVer').textContent = $('appVer2').textContent = t; })();
