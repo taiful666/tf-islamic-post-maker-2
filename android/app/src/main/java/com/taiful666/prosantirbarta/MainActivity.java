@@ -477,6 +477,17 @@ public class MainActivity extends Activity {
             } catch (Exception e) { return false; }
         }
 
+        // read the clipboard (the AI answer copied from Gemini), since the web page may not read it inside the app
+        @JavascriptInterface
+        public String readClip() {
+            try {
+                ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                if (cm == null || !cm.hasPrimaryClip() || cm.getPrimaryClip() == null || cm.getPrimaryClip().getItemCount() == 0) return "";
+                CharSequence s = cm.getPrimaryClip().getItemAt(0).coerceToText(MainActivity.this);
+                return s == null ? "" : s.toString();
+            } catch (Exception e) { return ""; }
+        }
+
         // share the last saved video together with its caption (also copied, ready to paste)
         @JavascriptInterface
         public void shareVideo(String text) {

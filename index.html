@@ -476,6 +476,13 @@ body.easy .brand .bname{display:inline}
 .ez-r.used b i{background:rgba(148,163,184,.18);color:#cbd5e1}
 .ez-sec{display:flex;justify-content:space-between;align-items:center;margin:10px 2px 6px;font:700 13.5px "Hind Siliguri",sans-serif;color:#e9e3ff}
 .ez-sec.used{width:100%;border:1px solid var(--line2);background:transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:#cbd5e1}
+.ez-aibox{border:1px solid rgba(167,139,250,.35);background:linear-gradient(160deg,rgba(139,92,246,.14),rgba(139,92,246,.04));border-radius:14px;padding:10px;margin-bottom:8px}
+.ez-aibig{width:100%;min-height:50px;border:0;border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font:700 15.5px "Hind Siliguri",sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(109,40,217,.35)}
+.ez-aibig:disabled{opacity:.75}.ez-aibig.busy{background:linear-gradient(90deg,#6d28d9,#8b5cf6,#6d28d9);background-size:200% 100%;animation:ezAiRun 1.2s linear infinite}
+@keyframes ezAiRun{to{background-position:-200% 0}}
+.ez-aialt{display:grid;gap:6px;margin-top:6px}.ez-aialt .ez-chip{margin:0;min-height:42px;text-align:left}
+.ez-aialt-t{margin-top:6px}
+.ez-note.warn{color:#fcd34d}
 .ez-rnd{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
 .ez-rnd .ez-chip{margin:0;height:40px;justify-content:center}
 .ez-rnd #ezMode.on{border-color:#a78bfa;color:#ede9fe;background:rgba(139,92,246,.22)}
@@ -680,7 +687,11 @@ body.easy:not(.has-vis) .ez-seek,body.easy.ez-kb .ez-seek,body.exporting .ez-see
           <div class="ez-res" id="ezRes"></div>
         </div>
         <div class="ez-pg" id="ez3">
-          <div class="ez-aib"><button type="button" class="ez-chip" id="ezAiBtn">✨ AI দিয়ে শিক্ষা</button><button type="button" class="ez-chip" id="ezPromptBtn">📋 প্রম্পট কপি</button><button type="button" class="ez-chip" id="ezPasteBtn">📥 উত্তর পেস্ট</button></div>
+          <div class="ez-aibox">
+            <button type="button" class="ez-aibig" id="ezAiBtn">✨ AI দিয়ে শানে নুযূল · শিক্ষা · দোয়া</button>
+            <button type="button" class="ez-more ez-aialt-t" data-fold="ezAiAlt">AI key নেই? key ছাড়া Gemini অ্যাপ দিয়ে করুন <span>▾</span></button>
+            <div class="ez-aialt" id="ezAiAlt" hidden><button type="button" class="ez-chip" id="ezPromptBtn">১ · প্রশ্ন কপি করে Gemini খুলুন</button><button type="button" class="ez-chip" id="ezPasteBtn">২ · Gemini-র উত্তর এখানে বসান</button></div>
+          </div>
           <textarea id="ezPaste" class="ez-ta" rows="3" hidden placeholder="Gemini-র উত্তর (JSON) এখানে পেস্ট করুন"></textarea>
           <p class="ez-note" id="ezAiNote"></p>
           <label class="sw" id="ezLesRow" hidden>শিক্ষা ভিডিওতে দেখাও<input type="checkbox" id="ezLesOn"></label>
@@ -3562,9 +3573,12 @@ const REEL_COLORS = { white: ['#ffffff', '#f8dc92', 'সাদা'], gold: ['#ff
 /* how the text comes in: [name, layout it uses] */
 /* the "lyric" layout always shows one whole sentence at a time (never half a sentence), so any frame of the video can be read on its own */
 const CARD_ANIMS = { calm: ['পূর্ণ বাক্য · কোমল ভেসে ওঠা', 'lyric'], zoom: ['পূর্ণ বাক্য · ধীরে কাছে আসা', 'lyric'], slide: ['পূর্ণ বাক্য · পাশ থেকে আসা', 'lyric'],
-  bloom: ['পূর্ণ বাক্য · আলোয় ফুটে ওঠা', 'lyric'], lyric: ['লিরিক্স · পড়া শব্দ রঙিন', 'lyric'], glow: ['শান্ত ভাসমান', 'lyric'],
+  bloom: ['পূর্ণ বাক্য · আলোয় ফুটে ওঠা', 'lyric'],
+  pop: ['ছোট লিরিক্স · লাফিয়ে আসা', 'lyric', 'short'], wave: ['ছোট লিরিক্স · ঢেউয়ের মতো', 'lyric', 'short'], drop: ['ছোট লিরিক্স · উপর থেকে নামা', 'lyric', 'short'],
+  burst: ['ছোট লিরিক্স · বড় হয়ে ঝলক', 'lyric', 'short'], swing: ['ছোট লিরিক্স · দুলে আসা', 'lyric', 'short'], lyric: ['লিরিক্স · পড়া শব্দ রঙিন', 'lyric'], glow: ['শান্ত ভাসমান', 'lyric'],
   scroll: ['নিচ থেকে উপরে', 'scroll'], rise: ['শব্দে শব্দে', 'rise'], fade: ['লাইনে লাইনে', 'rise'], karaoke: ['কারাওকে', 'rise'], type: ['টাইপরাইটার', 'rise'], spot: ['আলো পড়া লাইন', 'scroll'] };
 const isLyricAnim = a => CARD_ANIMS[a] && CARD_ANIMS[a][1] === 'lyric';
+const isShortAnim = a => !!(CARD_ANIMS[a] && CARD_ANIMS[a][2] === 'short');   // short lively phrases (a few words, big), cut only where a phrase ends
 $('cardAnim').innerHTML = Object.entries(CARD_ANIMS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
 const reelFont = f => REEL_FONTS.find(x => x[0] === f) || REEL_FONTS[0];
 const cardFont = fs => { const f = reelFont(S.card.font); return `${f[1]} ${fs}px ${fontStack(f[0])}`; };
@@ -3643,7 +3657,7 @@ function cardGeom(W, H) {
   return { u, r, x0, x1, cx, logoR, logoY, hasT, titleY, divY, refY, footY, boxTop: divY + 46 * u, boxBot: refY - 52 * u, maxW: x1 - x0 };
 }
 function cardLayout(W, H, mode) {
-  const c = S.card, key = [W, H, mode, c.logo, c.showRef, c.showArabic, c.title, c.font, cardKinds(c).join(''), c.ayahs.join('¦'), CARD.force].join('|');
+  const c = S.card, short = mode === 'lyric' && isShortAnim(c.anim), key = [W, H, mode, short, c.logo, c.showRef, c.showArabic, c.title, c.font, cardKinds(c).join(''), c.ayahs.join('¦'), CARD.force].join('|');
   if (CARD.key === key && CARD.L) return CARD.L;
   const G = cardGeom(W, H), u = G.u;
   const kd = cardKinds(c), fA = kd.indexOf('ayah'), lA = kd.lastIndexOf('ayah');
@@ -3654,7 +3668,7 @@ function cardLayout(W, H, mode) {
   if (mode === 'rise' && c.showArabic && c.arabic.length) { ctx.save(); ctx.font = `${40 * u}px "Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif`; ctx.direction = 'rtl';
     arLines = wrapWords(c.arabic.join(' ۝ ').split(/\s+/), G.maxW).slice(0, 3); arH = arLines.length * 40 * u * 1.75 + 20 * u; ctx.restore(); }
   const boxH = G.boxBot - G.boxTop - arH; let fs, lines, pages, lh;
-  if (mode === 'lyric') return (CARD.L = lyricLayout(G, toks, F), CARD.key = key, CARD.L);
+  if (mode === 'lyric') return (CARD.L = lyricLayout(G, toks, F, short), CARD.key = key, CARD.L);
   if (mode === 'scroll') { fs = (G.r > 1.5 ? 60 : G.r > 1.1 ? 54 : 50) * u; ctx.font = F(fs); lines = wrapBlocks(toks, G.maxW); lh = fs * 1.7; pages = [lines]; }
   else { const minF = CARD.force ? 26 : 40; let k;
     for (k = 70; k >= minF; k -= 2) { ctx.font = F(k * u); lines = wrapBlocks(toks, G.maxW); if (lines.length * k * u * 1.62 <= boxH) break; }
@@ -3672,18 +3686,23 @@ function cardLayout(W, H, mode) {
    nearest its middle, so every piece is still a complete clause that can be read on its own. */
 const SENT_END = /[।!?](["”“'’)]*)$/, CLAUSE_END = /[,;:—–](["”“'’)]*)$/;
 const bare = w => w.replace(/[”“"]/g, '');
-function lyricLayout(G, toks, F) {
+function lyricLayout(G, toks, F, short) {
   const u = G.u, sent = []; let cur = [];
   toks.forEach((t, i) => { cur.push(i); const nx = toks[i + 1], w = bare(t.w);
     if (!nx || nx.ai !== t.ai || (SENT_END.test(w) && !/^[০-৯\d]+[।.]$/.test(w))) { sent.push(cur); cur = []; } });
-  const boxH = (G.boxBot - G.boxTop) * 0.96, maxW = G.maxW * 0.96, K0 = G.r > 1.5 ? 80 : G.r > 1.1 ? 70 : 62, KMIN = G.r > 1.1 ? 42 : 36;
+  const boxH = (G.boxBot - G.boxTop) * 0.96, maxW = G.maxW * (short ? 0.9 : 0.96), K0 = short ? (G.r > 1.5 ? 104 : G.r > 1.1 ? 90 : 78) : G.r > 1.5 ? 80 : G.r > 1.1 ? 70 : 62, KMIN = G.r > 1.1 ? 42 : 36;
+  // short phrases: each sentence is cut at its commas, then into pieces of about 3-6 words (never a lone word at the end)
+  if (short) { const out = []; for (const p of sent) { let cur = [];
+      p.forEach((i, j) => { cur.push(i); const end = j === p.length - 1, w = bare(toks[i].w), left = p.length - 1 - j;
+        if (end || (cur.length >= 2 && left >= 2 && (CLAUSE_END.test(w) ? true : cur.length >= 5 || (cur.length >= 4 && gLen(cur.map(k => toks[k].w).join(' ')) > 22)))) { out.push(cur); cur = []; } });
+      if (cur.length) out.push(cur); } sent.length = 0; sent.push(...out); }
   // wrap, then even the lines out (no single word left alone on the last line)
   const wrapP = p => { const tk = p.map(i => toks[i]); let ls = wrapToks(tk, maxW); if (ls.length > 1) { let lo = maxW * 0.4, hi = maxW;
       for (let it = 0; it < 12; it++) { const mid = (lo + hi) / 2; if (wrapToks(tk, mid).length <= ls.length) hi = mid; else lo = mid; } ls = wrapToks(tk, hi); }
     return ls.map(ln => ln.map(j => p[j])); };
   // the biggest size at which the sentence fits: up to 4 lines when big, up to 7 when small
   const fit = p => { for (let k = K0; k >= KMIN; k -= 2) { ctx.font = F(k * u); const ls = wrapP(p), lh = k * u * 1.42;
-      if (ls.length <= (k >= 56 ? 4 : 7) && ls.length * lh <= boxH) return { k, ls }; } return null; };
+      if (ls.length <= (short ? 3 : k >= 56 ? 4 : 7) && ls.length * lh <= boxH) return { k, ls }; } return null; };
   // a sentence that does not fit even small: cut at the comma nearest its middle (or, with no comma, at the middle word)
   const pieces = []; const place = p => { const f = fit(p); if (f || p.length < 4) { pieces.push(p); return; }
     const gl = p.map(i => gLen(toks[i].w)), tot = gl.reduce((a, b) => a + b, 0); let acc = 0, best = -1, bd = 1e9, mid = Math.floor(p.length / 2);
@@ -3768,29 +3787,43 @@ function drawCard(t) {
     // calm: rises softly · zoom: slowly comes closer while it is shown · slide: comes in from the side · bloom: opens out of a soft light
     // lyric: like calm, the word being read glows · glow: like calm, each word brightens as it is read
     const ph = L.phrases, pst = ph.map(p => tokT(p.toks[0]) - 0.6); let pi = 0; for (let i = 0; i < ph.length; i++) if (t >= pst[i]) pi = i;
-    const nextT = k => k + 1 < L.toks.length ? tokT(k + 1) : lastEnd, EXIT = 0.6, hlOn = anim === 'lyric' || anim === 'glow', endT = (c.ctaSt || lastEnd + 2);
+    const nextT = k => k + 1 < L.toks.length ? tokT(k + 1) : lastEnd, EXIT = isShortAnim(anim) ? 0.32 : 0.6, INF = isShortAnim(anim) ? 0.95 : 0.55, hlOn = anim === 'lyric' || anim === 'glow', endT = (c.ctaSt || lastEnd + 2);
     { const p = ph[pi], ys = p.lines.map(l => l.y); band(Math.min(...ys) - p.lh * 0.3, Math.max(...ys) + p.lh * 0.3, inA); }
     ctx.textAlign = 'center';
     for (const j of [pi - 1, pi]) { if (j < 0) continue; const p = ph[j], exiting = j < pi, ex = exiting ? easeInOut(clamp((t - pst[pi]) / EXIT)) : 0; if (ex >= 1) continue;
-      const ain = exiting ? 1 : clamp((t - pst[j] - EXIT * 0.55) / (anim === 'bloom' ? 1.3 : 1.0)); if (ain <= 0) continue;
+      const SH = isShortAnim(anim), t0 = pst[j] + EXIT * INF;
+      const ain = exiting ? 1 : clamp((t - t0) / (SH ? (anim === 'burst' ? 0.55 : 0.25) : anim === 'bloom' ? 1.3 : 1.0)); if (ain <= 0) continue;
       const ea = easeOut(ain), fs = p.fs, y0 = p.lines[0].y, y1 = p.lines[p.lines.length - 1].y, pcY = (y0 + y1) / 2;
       let dx = 0, dy = 0, sc = 1, glowB = 0;
-      if (anim === 'zoom') { const until = j + 1 < ph.length ? pst[j + 1] : endT, pr = clamp((t - pst[j]) / Math.max(1, until - pst[j])); sc = 0.94 + 0.08 * easeInOut(pr) + 0.03 * ex; }
+      if (SH) { // short lively phrases: the words come in one after another (below); burst: the whole phrase jumps in big and settles
+        if (anim === 'burst') { sc = 1 + 0.42 * (1 - easeOutBack(ain)) + 0.22 * ex; glowB = (1 - ea) * 40; } else { dy = -ex * fs * 0.5; sc = 1 + 0.04 * ex; } }
+      else if (anim === 'zoom') { const until = j + 1 < ph.length ? pst[j + 1] : endT, pr = clamp((t - pst[j]) / Math.max(1, until - pst[j])); sc = 0.94 + 0.08 * easeInOut(pr) + 0.03 * ex; }
       else if (anim === 'slide') { dx = (1 - ea) * W * 0.16 - ex * W * 0.16; }
       else if (anim === 'bloom') { sc = 1.07 - 0.07 * ea + 0.02 * ex; glowB = (1 - ea) * 46; }
       else { dy = (1 - ea) * fs * (anim === 'glow' ? 0.25 : 0.35) - ex * fs * 0.45; sc = anim === 'lyric' ? 0.94 + 0.06 * easeOutBack(ain) : 0.97 + 0.03 * ea; }
       const A0 = ea * (1 - ex) * inA; if (A0 <= 0.003) continue;
       ctx.save(); ctx.translate(G.cx + dx, pcY + dy); ctx.scale(sc, sc); ctx.translate(-G.cx, -pcY); ctx.font = cardFont(fs); curFs = fs;
+      let wi = -1;
       for (const ln of p.lines) ln.ks.forEach((k, m) => {
-        const wt = tokT(k), nt = nextT(k), cx = ln.xs[m] + ln.wd[m] / 2;
+        const wt = tokT(k), nt = nextT(k), cx = ln.xs[m] + ln.wd[m] / 2; wi++;
+        // per word, for the short lively styles: when this word comes in (0 → 1) and how it moves
+        let wIn = 1, wdy = 0, wsc = 1, wrot = 0;
+        if (SH && anim !== 'burst') { wIn = exiting ? 1 : clamp((t - t0 - wi * 0.09) / 0.5); if (wIn <= 0) return; const b = easeOutBack(wIn), e = easeOut(wIn);
+          if (anim === 'pop') wsc = 0.35 + 0.65 * b;
+          else if (anim === 'wave') { wdy = (1 - b) * fs * 0.9 + Math.sin(t * 2.6 - wi * 0.75) * fs * 0.045; }
+          else if (anim === 'drop') wdy = -(1 - b) * fs * 1.3;
+          else if (anim === 'swing') { wrot = (1 - b) * -0.6; wdy = (1 - e) * fs * 0.25; }
+          if (wsc !== 1 || wrot || wdy) { ctx.save(); ctx.translate(cx, ln.y + wdy); ctx.rotate(wrot); ctx.scale(wsc, wsc); ctx.translate(-cx, -ln.y); } }
+        const wA = easeOut(wIn);
         const rd = !hlOn || exiting ? 1 : clamp((t - wt + 0.1) / 0.45), hlA = !hlOn || exiting ? 0 : t < wt - 0.1 ? 0 : t < nt ? clamp((t - wt + 0.1) / 0.3) : clamp(1 - (t - nt) / 0.6);
         sh(true, 18); if (glowB > 0.5) { ctx.shadowColor = light ? 'rgba(255,255,255,.95)' : hexA(col[1], 0.9); ctx.shadowBlur = (18 + glowB) * u; ctx.shadowOffsetY = 0; }
-        ctx.fillStyle = P.ink; ctx.globalAlpha = A0 * (hlOn ? 0.62 + 0.38 * rd : 1); word(L.toks[k].w, cx, ln.y);
-        if (hlA > 0.01) { ctx.globalAlpha = A0 * hlA * (anim === 'glow' ? 0.75 : 1); ctx.shadowColor = light ? 'rgba(255,255,255,.9)' : 'rgba(248,200,100,.7)'; ctx.shadowBlur = 26 * u; ctx.shadowOffsetY = 0; ctx.fillStyle = P.gold; ctx.fillText(L.toks[k].w, cx, ln.y); } });
+        ctx.fillStyle = P.ink; ctx.globalAlpha = A0 * wA * (hlOn ? 0.62 + 0.38 * rd : 1); word(L.toks[k].w, cx, ln.y);
+        if (hlA > 0.01) { ctx.globalAlpha = A0 * hlA * (anim === 'glow' ? 0.75 : 1); ctx.shadowColor = light ? 'rgba(255,255,255,.9)' : 'rgba(248,200,100,.7)'; ctx.shadowBlur = 26 * u; ctx.shadowOffsetY = 0; ctx.fillStyle = P.gold; ctx.fillText(L.toks[k].w, cx, ln.y); }
+        if (SH && anim !== 'burst' && (wsc !== 1 || wrot || wdy)) ctx.restore(); });
       ctx.restore(); curFs = 0; }
     // a thin line under the sentence grows with the reading
     const cp = ph[pi], last = cp.lines[cp.lines.length - 1], pr = clamp((t - tokT(cp.toks[0])) / Math.max(0.3, nextT(cp.toks[cp.toks.length - 1]) - tokT(cp.toks[0])));
-    if (anim !== 'slide' && t >= pst[pi] + EXIT * 0.55) { const hw = 110 * u * easeInOut(pr), y = last.y + cp.lh * 0.62; ctx.globalAlpha = 0.8 * inA * clamp((t - pst[pi] - EXIT * 0.55) / 0.6); ctx.strokeStyle = P.gold; ctx.lineWidth = 2.4 * u; ctx.lineCap = 'round';
+    if (anim !== 'slide' && t >= pst[pi] + EXIT * INF) { const hw = 110 * u * easeInOut(pr), y = last.y + cp.lh * 0.62; ctx.globalAlpha = 0.8 * inA * clamp((t - pst[pi] - EXIT * INF) / 0.6); ctx.strokeStyle = P.gold; ctx.lineWidth = 2.4 * u; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(G.cx - hw, y); ctx.lineTo(G.cx + hw, y); ctx.stroke(); }
     ctx.textAlign = 'left';
   } else if (mode === 'rise') {
@@ -4567,18 +4600,26 @@ async function aiJSON(prompt, o) {
   const gk = o.key && prov === 'gemini' ? o.key : gmKeyNow(), ck = o.key && prov === 'claude' ? o.key : A.clKey;
   if (!o.provider) { if (prov === 'claude' && !ck && gk) prov = 'gemini'; if (prov === 'gemini' && !gk && ck) prov = 'claude'; }
   if (prov === 'claude' ? !ck : !gk) { openSettings(); throw new Error('সেটিংসে AI-এর API key দিন'); }
-  let r, j;
-  try {
-    if (prov === 'gemini') { const model = (o.model || A.gmModel || $('gmModel').value.trim() || AI_DEF.gmModel).replace(/^models\//, '');
-      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': gk },
-        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.55, response_mime_type: 'application/json' } }) }); }
-    else r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': ck, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-      body: JSON.stringify({ model: o.model || A.clModel || AI_DEF.clModel, max_tokens: 1500, messages: [{ role: 'user', content: prompt + '\n\nReply with the JSON only, nothing else.' }] }) });
-  } catch (e) { throw new Error('AI-তে পৌঁছানো যায়নি, ইন্টারনেট দেখুন'); }
-  j = await r.json().catch(() => ({}));
   const who = prov === 'gemini' ? 'Gemini' : 'Claude';
-  if (!r.ok) throw new Error(r.status === 400 && prov === 'gemini' || r.status === 401 || r.status === 403 ? `${who} key ঠিক নেই` : r.status === 404 ? `${who} মডেলের নাম ঠিক নেই` : r.status === 429 ? 'একটু পরে আবার চেষ্টা করুন' : `${who} ত্রুটি ${r.status}`);
-  return parseAiJSON(prov === 'gemini' ? ((j.candidates || [])[0]?.content?.parts || []).map(p => p.text || '').join('') : (j.content || []).filter(p => p.type === 'text').map(p => p.text).join(''));
+  // Gemini: if the chosen model is missing or busy, the next one is tried (a preview name can disappear)
+  const models = prov === 'gemini' ? [...new Set([(o.model || A.gmModel || $('gmModel').value.trim() || AI_DEF.gmModel).replace(/^models\//, ''), 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'])] : [o.model || A.clModel || AI_DEF.clModel];
+  let lastErr = null;
+  for (const model of (o.model ? models.slice(0, 1) : models)) {
+    let r, j; const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 60000);
+    try {
+      if (prov === 'gemini') r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': gk },
+          body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.55, response_mime_type: 'application/json' } }) });
+      else r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', signal: ac.signal, headers: { 'content-type': 'application/json', 'x-api-key': ck, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+          body: JSON.stringify({ model, max_tokens: 2000, messages: [{ role: 'user', content: prompt + '\n\nReply with the JSON only, nothing else.' }] }) });
+    } catch (e) { clearTimeout(tm); lastErr = new Error(e && e.name === 'AbortError' ? 'AI উত্তর দিতে বেশি সময় নিচ্ছে, আবার চাপুন' : 'AI-তে পৌঁছানো যায়নি, ইন্টারনেট দেখুন'); continue; }
+    clearTimeout(tm); j = await r.json().catch(() => ({}));
+    if (!r.ok) { const msg = ((j.error || {}).message || '') + ''; console.warn(who, r.status, msg);
+      if (r.status === 401 || r.status === 403 || /api key|API_KEY|permission/i.test(msg)) throw new Error(`${who} key ঠিক নেই · ⚙ সেটিংসে নতুন key দিন`);
+      lastErr = new Error(r.status === 429 ? `${who}-এর আজকের সীমা শেষ বা ব্যস্ত, একটু পরে চাপুন` : r.status === 404 ? `${who} মডেলের নাম ঠিক নেই` : `${who} ত্রুটি ${r.status}`); continue; }
+    const txt = prov === 'gemini' ? ((j.candidates || [])[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('') : (j.content || []).filter(p => p.type === 'text').map(p => p.text).join('');
+    try { return parseAiJSON(txt); } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error('AI উত্তর দেয়নি');
 }
 function ezAiFetch() {
   const c = S.card, key = `${c.s}:${c.a}-${c.b}`; if (c.aiKey === key) return Promise.resolve();
@@ -4587,6 +4628,7 @@ function ezAiFetch() {
   const p = aiJSON(prompt).then(o => {
     if (S.card.s !== c.s || S.card.a !== c.a || S.card.b !== c.b) return;
     ezAiApply(c, o, false);
+    if (!c.lessons.length) { c.aiKey = ''; throw new Error('AI শিক্ষা লেখেনি, আবার চাপুন'); }
   }).finally(() => { if (EZ.aiP === p) EZ.aiP = null; });
   p.key = key; EZ.aiP = p; return p;
 }
@@ -4615,11 +4657,12 @@ function ezAiApply(c, o, pasted) {
 }
 async function ezAi(force) {
   const c = S.card; if (!c.verses || !c.verses.length) return;
-  if (!aiReady()) { $('ezAiNote').textContent = 'উপরের ⚙ সেটিংসে Gemini বা Claude-এর API key দিন'; if (force) openSettings(); return; }
-  $('ezAiNote').textContent = 'AI লিখছে…'; $('ezAiBtn').disabled = true;
-  try { await ezAiFetch(); $('ezAiNote').textContent = c.useNuzul && !c.nuzul ? 'এই আয়াতের নির্দিষ্ট কোনো শানে নুযূল প্রসিদ্ধ নয়' : 'AI-এর লেখা একবার পড়ে দেখে নিন'; }
-  catch (e) { $('ezAiNote').textContent = e.message; }
-  finally { $('ezAiBtn').disabled = false; }
+  if (!aiReady()) { $('ezAiNote').innerHTML = 'AI key দেওয়া নেই। <b>key ছাড়াই</b> করতে নিচের ১ আর ২ নম্বর বোতাম চাপুন, অথবা ⚙ সেটিংসে Gemini key দিন (aistudio.google.com থেকে বিনামূল্যে)।'; $('ezAiNote').className = 'ez-note warn'; ezFold(document.querySelector('[data-fold="ezAiAlt"]'), true); return; }
+  $('ezAiNote').className = 'ez-note'; $('ezAiNote').textContent = '⏳ AI লিখছে… (১০-৩০ সেকেন্ড)'; $('ezAiBtn').disabled = true; $('ezAiBtn').classList.add('busy');
+  try { await ezAiFetch(); if (c.lessons.length) { c.useLessons = true; ezSetPref('lessons', true); }
+    $('ezAiNote').textContent = `✓ এসেছে: ${bnNum(c.lessons.length)}টা শিক্ষা${c.dua ? ' · দোয়া' : ''}${c.question ? ' · প্রশ্ন' : ''} · ${c.nuzul ? 'শানে নুযূল' : 'এই আয়াতের নির্দিষ্ট শানে নুযূল প্রসিদ্ধ নয়'} · একবার পড়ে দেখে নিন`; }
+  catch (e) { $('ezAiNote').className = 'ez-note warn'; $('ezAiNote').textContent = e.message + ' · অথবা key ছাড়া নিচের ১ আর ২ নম্বর বোতাম দিয়ে করুন'; ezFold(document.querySelector('[data-fold="ezAiAlt"]'), true); }
+  finally { $('ezAiBtn').disabled = false; $('ezAiBtn').classList.remove('busy'); }
   await ezRebuild();
 }
 async function ezAiSearch(q, btn) {
@@ -4645,7 +4688,7 @@ function ezStyleUI() {
   $('ezDark').value = c.panel; $('ezDarkV').textContent = bnNum(Math.round(c.panel * 100)) + '%';
   const has = c.lessons && c.lessons.length; $('ezLesRow').hidden = !has; $('ezLesOn').checked = !!c.useLessons; $('ezLes').hidden = !(has && c.useLessons);
   if (document.activeElement !== $('ezLes')) $('ezLes').value = (c.lessons || []).join('\n');
-  $('ezAiBtn').textContent = has ? '↻ AI আবার লেখো' : '✨ AI দিয়ে শিক্ষা';
+  $('ezAiBtn').textContent = has ? '↻ AI দিয়ে আবার লিখুন' : '✨ AI দিয়ে শানে নুযূল · শিক্ষা · দোয়া';
   $('ezBand').checked = !!c.band; $('ezBandBox').hidden = !c.band; $('ezBandA').value = c.bandA == null ? 0.55 : c.bandA; $('ezBandW').value = c.bandW || 0.92;
   $('ezBandAV').textContent = bnNum(Math.round(+$('ezBandA').value * 100)) + '%'; $('ezBandWV').textContent = bnNum(Math.round(+$('ezBandW').value * 100)) + '%';
   $('ezNuz').checked = !!c.useNuzul; $('ezNuzTx').hidden = !(c.useNuzul && c.nuzul);
@@ -4671,7 +4714,7 @@ function ezStyleUI() {
 $('ezDark').addEventListener('input', () => { const v = +$('ezDark').value; S.card.panel = v; ezSetPref('dark', v); $('cardPanel').value = v; S.fx.vignette = +(0.5 * v).toFixed(2); $('ezDarkV').textContent = bnNum(Math.round(v * 100)) + '%'; saveSoon(); });
 $('ezDark').addEventListener('change', syncAll);
 $('ezCta').addEventListener('change', () => { S.card.cta = $('ezCta').checked; ezSetPref('cta', S.card.cta); ezRebuild(); });
-$('ezAiBtn').onclick = () => { S.card.useLessons = true; ezSetPref('lessons', true); S.card.aiKey = ''; S.card.hook = ''; ezAi(true); };
+$('ezAiBtn').onclick = () => { const c = S.card; c.useLessons = true; ezSetPref('lessons', true); c.useNuzul = true; ezSetPref('nuzul', true); c.aiKey = ''; c.hook = ''; ezAi(true); };
 $('ezLesOn').addEventListener('change', () => { S.card.useLessons = $('ezLesOn').checked; ezSetPref('lessons', S.card.useLessons); ezRebuild(); });
 $('ezLes').addEventListener('change', () => { S.card.lessons = $('ezLes').value.split('\n').map(x => x.trim()).filter(Boolean); ezRebuild(); });
 $('ezNuz').addEventListener('change', async () => { const c = S.card; c.useNuzul = $('ezNuz').checked; ezSetPref('nuzul', c.useNuzul);
@@ -4683,13 +4726,15 @@ $('ezPromptBtn').onclick = async () => {
   const t = ezAiPrompt(c) + '\n\nReply with the JSON only, nothing else.'; let ok = false;
   try { if (window.TFAndroid && TFAndroid.copyText) ok = TFAndroid.copyText(t); } catch (e) {}
   if (!ok) ok = await copyText(t);
-  $('ezAiNote').textContent = ok ? '✓ প্রম্পট কপি হয়েছে · Gemini-তে পেস্ট করুন, উত্তরটা কপি করে “উত্তর পেস্ট”-এ দিন' : 'কপি করা যায়নি';
+  $('ezAiNote').className = 'ez-note'; $('ezAiNote').textContent = ok ? '✓ প্রশ্ন কপি হয়েছে · Gemini খুলছে → সেখানে পেস্ট করে পাঠান → উত্তরের নিচের কপি বোতাম চাপুন → এখানে ফিরে ২ নম্বর বোতাম চাপুন' : 'কপি করা যায়নি';
   $('ezPaste').hidden = false;
   if (ok) setTimeout(() => { const u = 'https://gemini.google.com/app'; if (window.TFAndroid) location.href = u; else window.open(u, '_blank'); }, 400);
 };
 $('ezPasteBtn').onclick = async () => {
   $('ezPaste').hidden = false;
-  try { const t = navigator.clipboard && navigator.clipboard.readText ? await navigator.clipboard.readText() : ''; if (t && /[{]/.test(t)) { $('ezPaste').value = t; return ezPasteApply(); } } catch (e) {}
+  let t = ''; try { if (window.TFAndroid && TFAndroid.readClip) t = TFAndroid.readClip() || ''; } catch (e) {}
+  try { if (!t && navigator.clipboard && navigator.clipboard.readText) t = await navigator.clipboard.readText(); } catch (e) {}
+  if (t && /[{]/.test(t)) { $('ezPaste').value = t; return ezPasteApply(); }
   $('ezPaste').focus(); $('ezAiNote').textContent = 'ঘরে চেপে ধরে Gemini-র উত্তর পেস্ট করুন';
 };
 async function ezPasteApply() {
@@ -4901,7 +4946,7 @@ function ezSetMode(on) {
 $('btnEasyD').onclick = () => ezSetMode(!EZ.on);
 function ezInit() { ezSetMode(EZ.on); }
 
-const APP_VER = '31';
+const APP_VER = '32';
 (function showVersion() { let t = 'ওয়েব ভার্সন ' + APP_VER;
   try { if (window.TFAndroid && TFAndroid.appVersion) t = 'অ্যাপ ভার্সন ' + TFAndroid.appVersion() + ' · ওয়েব ' + APP_VER; } catch (e) {}
   $('appVer').textContent = $('appVer2').textContent = t; })();
