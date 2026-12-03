@@ -78,6 +78,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!ExportService.running) ExportService.clear(this);   // a notification left from before (nothing is being made now)
         web = new WebView(this);
         web.setBackgroundColor(0xFF000000);
         web.setLayerType(View.LAYER_TYPE_HARDWARE, null);
@@ -187,6 +188,11 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        // the app is closed: no "ভিডিও তৈরি হচ্ছে…" may stay behind
+        exporting = false;
+        try { stopService(new Intent(this, ExportService.class)); } catch (Exception ignored) { }
+        ExportService.running = false;
+        ExportService.clear(this);
         if (web != null) { web.destroy(); web = null; }
         super.onDestroy();
     }
@@ -395,7 +401,13 @@ public class MainActivity extends Activity {
                             requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 8);
                         Intent i = new Intent(MainActivity.this, ExportService.class);
                         if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
-                    } else stopService(new Intent(MainActivity.this, ExportService.class));
+                    } else {
+                        ExportService.running = false;
+                        stopService(new Intent(MainActivity.this, ExportService.class));
+                        ExportService.clear(MainActivity.this);
+                        // once more a moment later, in case a last progress update was still on its way
+                        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> { if (!exporting) ExportService.clear(MainActivity.this); }, 1500);
+                    }
                 } catch (Exception ignored) { }
             });
         }
