@@ -3672,8 +3672,8 @@ function bnHonor(t) {
 function cardCompose(c) {
   if (!c.verses || !c.verses.length) c.verses = (c.kinds && c.kinds.length === c.ayahs.length) ? c.ayahs.filter((_, i) => c.kinds[i] === 'ayah') : c.ayahs.slice();
   const items = [], kinds = [];
+  c.verses.forEach(v => { items.push(v); kinds.push('ayah'); });   // order: ayah → shane nuzul (if on) → lessons → dua
   if (c.useNuzul && (c.nuzul || '').trim()) { items.push(c.nuzul.trim()); kinds.push('nuzul'); }
-  c.verses.forEach(v => { items.push(v); kinds.push('ayah'); });
   if (c.useLessons) c.lessons.filter(l => l.trim()).forEach(l => { items.push(l.trim().replace(/^[০-৯\d]+[।.)]\s*/, '')); kinds.push('lesson'); });   // whole sentences only, no ১। ২।
   if (c.useLessons && (c.dua || '').trim()) { items.push(c.dua.trim().replace(/[।.!]+$/, '') + ' — আমিন।'); kinds.push('dua'); }   // a short dua at the end, so viewers answer "আমিন"
 
@@ -4212,7 +4212,7 @@ function ctaMain(c) {
 const isCardVoice = cl => !!cl && (cl.cardVoice || /^ভয়েস · /.test(((ASSETS.get(cl.asset) || {}).name) || ''));
 async function cardMakeVoice(c) {
   const cfg = ctCfg(); if (!cfg.key || !cfg.voice) { openSettings(); throw new Error('সেটিংসে API key আর ভয়েস দিন'); }
-  // what is read: the occasion, the ayahs, the reference (right after the ayahs), the lessons; each part is announced once
+  // what is read: the ayahs, the reference (right after the ayahs), the occasion, the lessons; each part is announced once
   const kd = cardKinds(c), lA = kd.lastIndexOf('ayah'), parts = [], idx = [];
   c.ayahs.forEach((a, i) => { let tx = a; if (i === 0 || kd[i] !== kd[i - 1]) { if (kd[i] === 'nuzul') tx = 'শানে নুযূল। ' + tx; else if (kd[i] === 'lesson') tx = 'এই আয়াতের শিক্ষা। ' + tx; }
     parts.push(tx); idx.push(i);
@@ -5248,7 +5248,7 @@ function ezSetMode(on) {
 $('btnEasyD').onclick = () => ezSetMode(!EZ.on);
 function ezInit() { ezSetMode(EZ.on); }
 
-const APP_VER = '36';
+const APP_VER = '37';
 (function showVersion() { let t = 'ওয়েব ভার্সন ' + APP_VER;
   try { if (window.TFAndroid && TFAndroid.appVersion) t = 'অ্যাপ ভার্সন ' + TFAndroid.appVersion() + ' · ওয়েব ' + APP_VER; } catch (e) {}
   $('appVer').textContent = $('appVer2').textContent = t; })();
