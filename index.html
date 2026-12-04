@@ -551,7 +551,21 @@ body.easy.ez-kb .ez-body{padding-bottom:40px}
 .ez-more{display:flex;align-items:center;gap:6px;height:32px;padding:0 14px;margin:14px 0 4px;border-radius:16px;border:1.5px solid var(--line2);background:var(--field);color:#c3c6d0;font:600 12.5px "Hind Siliguri","Noto Sans Bengali",sans-serif;cursor:pointer}
 .ez-more.on{border-color:var(--accent);color:#fff}
 .ez-opts .ez-own{grid-column:1/-1;min-height:60px}
-.ez-ownbox[hidden],#ezLongNote[hidden],#ezVaryNote[hidden]{display:none !important}
+.ez-ownbox[hidden],#ezLongNote[hidden],#ezVaryNote[hidden],#ezOneBox[hidden],#ezSerBox[hidden],#ezSerCur[hidden],#ezSerLib[hidden],.ez-rnd[hidden],#ezRes[hidden]{display:none !important}
+.ez-kind{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 10px}
+.ez-kind button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:12px;border:2px solid var(--line2);background:var(--field);color:#e8eaef;cursor:pointer;padding:4px;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif}
+.ez-kind button b{font-size:13px}.ez-kind button small{font-size:10.5px;color:var(--muted)}
+.ez-kind button.on{border-color:var(--accent);background:rgba(139,92,246,.2)}
+.ez-longtip{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.35);color:#ddd6fe}
+.ez-sercard{display:block;width:100%;text-align:left;border:1px solid var(--line2);background:var(--panel2);border-radius:12px;padding:10px 12px;margin-bottom:7px;cursor:pointer;color:var(--text);font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif}
+.ez-sercard b{display:flex;justify-content:space-between;font-size:14.5px}.ez-sercard b i{font-style:normal;font-size:12px;color:#c4b5fd;font-weight:600}
+.ez-sercard small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.ez-sercard .bar{height:4px;border-radius:2px;background:var(--line2);margin-top:7px;overflow:hidden}.ez-sercard .bar i{display:block;height:100%;background:var(--accent)}
+.ez-sercard.done{opacity:.6}
+.ez-serhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.ez-serhead b{font-size:16px}.ez-serhead .ez-chip{height:32px;flex:none;padding:0 12px}
+.ez-serban{padding:9px 11px;border-radius:10px;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);color:#a7f3d0;font:600 13px/1.5 "Hind Siliguri","Noto Sans Bengali",sans-serif;margin-bottom:8px}
+.ez-serban.warn{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.4);color:#fde68a}
+.ez-r.now{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .ez-ownbox{margin-top:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2)}
 #ezOwnRec.rec{border-color:#f87171;background:rgba(248,113,113,.2);color:#fff}
 .ez-capbox[hidden],#ezCapYt[hidden],#ezCapFb[hidden]{display:none !important}
@@ -698,16 +712,24 @@ body.easy:not(.has-vis) .ez-seek,body.easy.ez-kb .ez-seek,body.exporting .ez-see
           <input type="file" id="ezBgInput" accept="image/*,video/*" hidden>
         </div>
         <div class="ez-pg" id="ez2">
-          <div class="ez-pick"><select id="ezSurah" class="ez-sel" aria-label="সূরা"></select><select id="ezA" class="ez-sel ez-n" aria-label="আয়াত"></select><select id="ezB" class="ez-sel ez-n" aria-label="পর্যন্ত"></select></div>
-          <div class="ez-find"><select id="ezTopic" class="ez-sel" aria-label="বিষয়"></select><input type="search" id="ezQ" class="ez-in" placeholder="খুঁজুন: ২:২৫৫ বা শব্দ" autocomplete="off" enterkeyhint="search"></div>
-          <div class="ez-rnd"><button type="button" class="ez-chip" id="ezRnd">🎲 র‍্যান্ডম আয়াত</button><button type="button" class="ez-chip" id="ezMode"></button></div>
-          <button type="button" class="ez-more" data-fold="ezMonBox" id="ezMonBtn">📈 মনিটাইজেশন: সিরিজ · বড় ভিডিও <span>▾</span></button>
-          <div class="ez-fold" id="ezMonBox" hidden>
-            <div class="ez-h">সিরিজ <small>পর্ব নম্বরসহ, প্লেলিস্ট বানানোর জন্য</small></div>
-            <select id="ezSeries" class="ez-sel ez-wide" aria-label="সিরিজ"></select>
-            <p class="ez-note" id="ezSerNote"></p>
-            <label class="sw">বড় ভিডিও · ৩০ আয়াত পর্যন্ত (ওয়াচ আওয়ারের জন্য)<input type="checkbox" id="ezLong"></label>
-            <p class="ez-note" id="ezLongNote" hidden>৩ মিনিটের বেশি হলে ইউটিউবে সাধারণ ভিডিও হিসেবে যাবে, ওয়াচ আওয়ার গোনা হবে। "পর্যন্ত" থেকে শেষ আয়াত বাছুন। বানাতে বেশি সময় লাগবে।</p>
+          <div class="ez-kind" id="ezKind">
+            <button type="button" data-k="one"><b>📖 একক আয়াত</b><small>শর্টস</small></button>
+            <button type="button" data-k="series"><b>📚 সিরিজ</b><small>শর্টস · পর্বে পর্বে</small></button>
+            <button type="button" data-k="long"><b>🎬 বড় ভিডিও</b><small>৩ মিনিটের বেশি</small></button>
+          </div>
+          <div id="ezOneBox">
+            <p class="ez-note ez-longtip" id="ezLongNote" hidden>🎬 বড় ভিডিও: সূরা আর শুরুর আয়াত বাছুন, ১৫টা আয়াত নিজে থেকে নেওয়া হবে (৩০টা পর্যন্ত বাড়াতে পারবেন)। মাপ ১৬:৯ হয়ে যাবে। ইউটিউবে সাধারণ ভিডিও হিসেবে যাবে, ওয়াচ আওয়ার গোনা হবে।</p>
+            <div class="ez-pick"><select id="ezSurah" class="ez-sel" aria-label="সূরা"></select><select id="ezA" class="ez-sel ez-n" aria-label="আয়াত"></select><select id="ezB" class="ez-sel ez-n" aria-label="পর্যন্ত"></select></div>
+            <div class="ez-find"><select id="ezTopic" class="ez-sel" aria-label="বিষয়"></select><input type="search" id="ezQ" class="ez-in" placeholder="খুঁজুন: ২:২৫৫ বা শব্দ" autocomplete="off" enterkeyhint="search"></div>
+            <div class="ez-rnd"><button type="button" class="ez-chip" id="ezRnd">🎲 র‍্যান্ডম আয়াত</button><button type="button" class="ez-chip" id="ezMode"></button></div>
+          </div>
+          <div id="ezSerBox" hidden>
+            <div id="ezSerLib"></div>
+            <div id="ezSerCur" hidden>
+              <div class="ez-serhead"><b id="ezSerName"></b><button type="button" class="ez-chip" id="ezSerChange">সিরিজ বদলান</button></div>
+              <div class="ez-serban" id="ezSerBan"></div>
+              <div class="ez-res" id="ezSerEps"></div>
+            </div>
           </div>
           <div class="ez-h">লেখার গতি <b id="ezTSpV"></b></div>
           <input type="range" id="ezTSp" class="ez-range" min="0.4" max="1.6" step="0.05" aria-label="লেখার গতি">
@@ -4540,40 +4562,91 @@ const EZ_TOPICS = [['ধৈর্য', ['ধৈর্য', 'সবর']], ['দ�
   ['মৃত্যু', ['মৃত্যু']], ['পরকাল', ['পরকাল', 'আখেরাত', 'কেয়ামত', 'কিয়ামত']], ['আল্লাহর স্মরণ', ['স্মরণ']], ['এতীম', ['এতীম', 'ইয়াতীম']]];
 /* ---- monetization helpers (all off by default) ----
    series: a fixed list of episodes; the episode number goes on the cover, the title and the description */
-const ezMaxN = () => ezPrefs().long ? 30 : 10;
+/* what is being made: one ayah (a Short), a series of Shorts, or a long video; each keeps to its own choices */
+const ezKind = () => { const k = ezPrefs().kind; return k === 'series' || k === 'long' ? k : 'one'; };
+const ezMaxN = () => ezKind() === 'long' ? 30 : 10;
+const LONG_N = 15;   // a long video starts with 15 ayahs (3–5 minutes)
 const EZ_DUAS = [[2,127,127],[2,128,128],[2,201,201],[2,250,250],[2,286,286],[3,8,8],[3,9,9],[3,16,16],[3,53,53],[3,147,147],[3,191,194],[5,83,83],[7,23,23],[7,47,47],[7,89,89],[7,126,126],
   [10,85,86],[14,40,41],[17,24,24],[17,80,80],[18,10,10],[20,25,28],[20,114,114],[21,83,83],[21,87,87],[21,89,89],[23,29,29],[23,97,98],[23,109,109],[23,118,118],[25,65,66],[25,74,74],
   [26,83,85],[27,19,19],[28,16,16],[28,21,21],[28,24,24],[29,30,30],[40,7,9],[46,15,15],[59,10,10],[60,4,5],[66,8,8],[66,11,11],[71,28,28]];
+/* surah series: the surah read in order, a few ayahs per episode (short enough for a Short) */
+const EZ_SURAH_SER = [36, 55, 67, 18, 1, 112];
+function ezSurahEps(n) { const su = LIB.data.surahs[n - 1], ay = LIB.data.ayat[n - 1], out = []; let a = 1;
+  while (a <= su.count) { let b = a, len = ay[a - 1][1].length; while (b < su.count && b - a < 4 && len + ay[b][1].length <= 330) { len += ay[b][1].length; b++; } out.push({ s: n, a, b }); a = b + 1; }
+  return out; }
 function ezSeriesList(k) {
   if (!k || !LIB.data) return null;
-  if (k === 'dua') return { name: 'কুরআনের দোয়া', eps: EZ_DUAS.map(([s, a, b]) => ({ s, a, b })) };
+  if (k === 'dua') return { key: k, name: 'কুরআনের দোয়া', icon: '📿', eps: EZ_DUAS.map(([s, a, b]) => ({ s, a, b })) };
+  if (/^s:\d+$/.test(k)) { const n = +k.slice(2), su = LIB.data.surahs[n - 1]; if (!su) return null; return { key: k, name: 'সূরা ' + su.bn.normalize('NFC') + ' ধারাবাহিক', icon: '📖', eps: ezSurahEps(n) }; }
   const tp = EZ_TOPICS.find(x => 't:' + x[0] === k); if (!tp) return null;
-  return { name: 'কুরআনে ' + tp[0], eps: ezTopicRefs(tp[1].map(w => w.normalize('NFD')), 400) };
+  return { key: k, name: 'কুরআনে ' + tp[0], icon: '📚', eps: ezTopicRefs(tp[1].map(w => w.normalize('NFD')), 400) };
 }
+const EZ_SER_KEYS = () => ['dua', ...EZ_SURAH_SER.map(n => 's:' + n), ...EZ_TOPICS.map(t => 't:' + t[0])];
 const ezSerKey = () => ezPrefs().series || '';
-function ezSeriesInfo(s, a, b) { const L = ezSeriesList(ezSerKey()); if (!L) return null; const i = L.eps.findIndex(e => e.s === s && e.a === a && e.b === b); return i < 0 ? null : { name: L.name, ep: i + 1, total: L.eps.length }; }
-/* the next episode: after the current one, skipping ones already made; else the first not made yet */
-function ezSeriesNext(fromCur) {
-  const L = ezSeriesList(ezSerKey()); if (!L || !L.eps.length) return null; const U = ezUsed(), c = S.card;
-  const cur = fromCur ? L.eps.findIndex(e => e.s === c.s && e.a === c.a && e.b === c.b) : -1;
-  for (let k = 1; k <= L.eps.length; k++) { const e = L.eps[(cur + k + L.eps.length) % L.eps.length]; if (!ezIsUsed(e.s, e.a, e.b, U)) return e; }
-  return L.eps[(cur + 1) % L.eps.length];
+const ezNextEpOf = (k, T) => { const D = ezSerDone(k); for (let i = 1; i <= T; i++) if (!D.includes(i)) return i; return T; };
+/* which episodes of each series are made: remembered per series (made = after the video is exported) */
+function ezSerDone(k) { try { const o = JSON.parse(localStorage.getItem('tfcm_ser') || '{}') || {}; return k ? (o[k] || []) : o; } catch (e) { return k ? [] : {}; } }
+function ezSerMark(k, ep) { const o = ezSerDone(); const L = o[k] || []; if (!L.includes(ep)) L.push(ep); o[k] = L; try { localStorage.setItem('tfcm_ser', JSON.stringify(o)); } catch (e) {} }
+function ezSeriesInfo(s, a, b) { if (ezKind() !== 'series') return null; const L = ezSeriesList(ezSerKey()); if (!L) return null;
+  const i = L.eps.findIndex(e => e.s === s && e.a === a && e.b === b); return i < 0 ? null : { key: L.key, name: L.name, ep: i + 1, total: L.eps.length, made: ezSerDone(L.key).includes(i + 1) }; }
+/* the episode to make now: the first one not made yet */
+function ezSeriesNext() { const L = ezSeriesList(ezSerKey()); if (!L || !L.eps.length) return null; const D = ezSerDone(L.key);
+  const i = L.eps.findIndex((e, j) => !D.includes(j + 1)); return i < 0 ? null : Object.assign({ ep: i + 1 }, L.eps[i]); }
+function ezSerRow(L, e, i, now, made) {
+  const r = document.createElement('button'); r.type = 'button'; r.className = 'ez-r' + (made ? ' used' : '') + (now ? ' now' : '');
+  const tx = getAyahs(e.s, e.a, e.b).map(x => x.bn).join(' ');
+  r.innerHTML = `<b>পর্ব ${bnNum(i + 1)} · ${esc(refText(e.s, e.a, e.b))}<i>${made ? '✓ তৈরি হয়েছে' : now ? 'এখন এটা' : 'বাকি'}</i></b><span>${esc(tx.length > 160 ? tx.slice(0, 160) + '…' : tx)}</span>`;
+  r.onclick = async () => { if (made) toast(`পর্ব ${bnNum(i + 1)} আগেই তৈরি হয়েছে · আবার বানালে একই পর্ব দুবার হবে`, 3500);
+    ezSetSel(e.s, e.a, e.b); $('ezBody').scrollTop = 0; await ezApply(); };
+  return r;
 }
+/* the series page: a library of series, or the open series with the next episode chosen */
 function ezSeriesUI() {
-  const k = ezSerKey(), L = ezSeriesList(k), c = S.card; $('ezSeries').value = L ? k : '';
-  const info = L && c.s ? ezSeriesInfo(c.s, c.a, c.b) : null;
-  $('ezSerNote').textContent = !L ? 'সিরিজ চালু করলে “নতুন ভিডিও” চাপলে পরের পর্ব নিজে থেকে আসবে।'
-    : info ? `${L.name} · পর্ব ${bnNum(info.ep)} / ${bnNum(info.total)} · ভিডিও, টাইটেল ও ডেসক্রিপশনে পর্ব নম্বর থাকবে` : `${L.name} · মোট ${bnNum(L.eps.length)} পর্ব · এই আয়াতটা সিরিজে নেই`;
-  $('ezLong').checked = !!ezPrefs().long; $('ezLongNote').hidden = !ezPrefs().long;
+  const kind = ezKind(); document.querySelectorAll('#ezKind button').forEach(b => b.classList.toggle('on', b.dataset.k === kind));
+  $('ezOneBox').hidden = kind === 'series'; $('ezSerBox').hidden = kind !== 'series'; $('ezLongNote').hidden = kind !== 'long';
+  const rnd = document.querySelector('#ez2 .ez-rnd'); if (rnd) rnd.hidden = kind === 'long'; $('ezRes').hidden = kind === 'series';
+  if (kind !== 'series' || !LIB.data) return;
+  const L = ezSeriesList(ezSerKey());
+  $('ezSerLib').hidden = !!L; $('ezSerCur').hidden = !L;
+  if (!L) { const box = $('ezSerLib'); box.innerHTML = '<div class="ez-sec"><span>একটা সিরিজ বাছুন</span><span>পরের পর্ব নিজে থেকে আসবে</span></div>';
+    for (const k of EZ_SER_KEYS()) { const S2 = ezSeriesList(k); if (!S2 || !S2.eps.length) continue; const n = ezSerDone(k).length, T = S2.eps.length, d = document.createElement('button');
+      d.type = 'button'; d.className = 'ez-sercard' + (n >= T ? ' done' : '');
+      d.innerHTML = `<b><span>${S2.icon} ${esc(S2.name)}</span><i>${n >= T ? '✓ সব তৈরি' : `তৈরি ${bnNum(n)} / ${bnNum(T)}`}</i></b><small>${n ? `শেষ তৈরি: পর্ব ${bnNum(Math.max(...ezSerDone(k)))} · এখন পর্ব ${bnNum(ezNextEpOf(k, T))}` : `মোট ${bnNum(T)} পর্ব · শুরু করুন পর্ব ১ দিয়ে`}</small><div class="bar"><i style="width:${Math.round(n / T * 100)}%"></i></div>`;
+      d.onclick = () => ezSerOpen(k); box.appendChild(d); }
+    return; }
+  const D = ezSerDone(L.key), c = S.card, info = c.series, nx = ezSeriesNext();
+  $('ezSerName').textContent = `${L.icon} ${L.name}`;
+  const last = D.length ? Math.max(...D) : 0, ban = $('ezSerBan');
+  ban.className = 'ez-serban' + (info && info.made ? ' warn' : '');
+  ban.innerHTML = !nx ? `✓ এই সিরিজের সব ${bnNum(L.eps.length)} পর্ব তৈরি হয়ে গেছে। অন্য সিরিজ বাছুন।`
+    : info && info.made ? `⚠ পর্ব ${bnNum(info.ep)} আগেই তৈরি হয়েছে। এখন বানানোর কথা পর্ব ${bnNum(nx.ep)}।`
+    : (last ? `আপনি এই সিরিজের ${bnNum(D.length)}টা পর্ব তৈরি করেছেন (শেষ: পর্ব ${bnNum(last)})।<br>` : 'নতুন সিরিজ।<br>') + `এখন <b>পর্ব ${bnNum(info ? info.ep : nx.ep)}</b> তৈরি করুন · বাকি ${bnNum(L.eps.length - D.length)}টা`;
+  const R = $('ezSerEps'); R.innerHTML = '';
+  const left = L.eps.map((e, i) => [e, i]).filter(([e, i]) => !D.includes(i + 1)), made = L.eps.map((e, i) => [e, i]).filter(([e, i]) => D.includes(i + 1));
+  if (left.length) { const h = document.createElement('div'); h.className = 'ez-sec'; h.innerHTML = `<span>বাকি পর্ব</span><span>${bnNum(left.length)}টা</span>`; R.appendChild(h); }
+  const cur = info ? info.ep - 1 : -1, show = left.slice(0, EZ.serMore ? left.length : 12);
+  show.forEach(([e, i]) => R.appendChild(ezSerRow(L, e, i, i === cur, false)));
+  if (left.length > show.length) { const m = document.createElement('button'); m.type = 'button'; m.className = 'ez-sec used'; m.innerHTML = `<span>আরও ${bnNum(left.length - show.length)}টা পর্ব দেখুন</span><span>▾</span>`; m.onclick = () => { EZ.serMore = true; ezSeriesUI(); }; R.appendChild(m); }
+  if (made.length) { const t = document.createElement('button'); t.type = 'button'; t.className = 'ez-sec used'; const box = document.createElement('div'); box.className = 'ez-res'; box.hidden = true;
+    t.innerHTML = `<span>✓ তৈরি হয়ে গেছে (${bnNum(made.length)})</span><span>▾</span>`; t.onclick = () => { box.hidden = !box.hidden; t.lastChild.textContent = box.hidden ? '▾' : '▴'; };
+    made.forEach(([e, i]) => box.appendChild(ezSerRow(L, e, i, i === cur, true))); R.appendChild(t); R.appendChild(box); }
 }
-(function ezSeriesSetup() {
-  $('ezSeries').innerHTML = '<option value="">সিরিজ বন্ধ</option><option value="dua">📿 কুরআনের দোয়া (রাব্বানা)</option>' + EZ_TOPICS.map(([lab]) => `<option value="t:${esc(lab)}">📚 কুরআনে ${esc(lab)}</option>`).join('');
-  $('ezSeries').onchange = async () => { ezSetPref('series', $('ezSeries').value); await libLoad(); const e = ezSeriesNext(false); if (e) { ezSetSel(e.s, e.a, e.b); await ezApply(); } ezSeriesUI(); };
-  $('ezLong').onchange = async () => { const on = $('ezLong').checked; ezSetPref('long', on); if (!LIB.data) return ezSeriesUI();
-    const s0 = +$('ezSurah').value, a0 = +$('ezA').value, su = LIB.data.surahs[s0 - 1];
-    ezSetSel(s0, a0, on ? Math.min(su.count, a0 + 14) : Math.min(+$('ezB').value, a0 + 9)); await ezApply(); ezSeriesUI(); };
-  document.querySelectorAll('#ez2 [data-fold]').forEach(b => b.onclick = () => { ezFold(b, $(b.dataset.fold).hidden); ezSeriesUI(); });
-})();
+/* open a series: its next episode is chosen and the reel is made at once */
+async function ezSerOpen(k) {
+  await libLoad(); ezSetPref('series', k); EZ.serMore = false; const nx = ezSeriesNext();
+  if (nx) { ezSetSel(nx.s, nx.a, nx.b); await ezApply(); toast(`${ezSeriesList(k).name} · এখন পর্ব ${bnNum(nx.ep)}`, 2500); } else ezSeriesUI();
+}
+/* switch between one ayah, a series and a long video */
+async function ezSetKind(k) {
+  const was = ezKind(); if (k === was && k !== 'series') return; ezSetPref('kind', k); EZ.serMore = false; await libLoad();
+  if (k === 'long' && S.aspect !== '16:9') { setAspect('16:9'); CARD.key = ''; toast('বড় ভিডিওর জন্য মাপ ১৬:৯ করা হলো · কোণের বোতামে বদলানো যায়', 3000); }
+  if (was === 'long' && k !== 'long' && S.aspect === '16:9') { setAspect('9:16'); CARD.key = ''; }
+  const s0 = +$('ezSurah').value || S.card.s || 1, a0 = +$('ezA').value || S.card.a || 1, su = LIB.data.surahs[s0 - 1];
+  if (k === 'series') { if (was === 'series') ezSetPref('series', ''); const nx = ezSerKey() && ezSeriesNext(); if (nx) { ezSetSel(nx.s, nx.a, nx.b); await ezApply(); } else ezSeriesUI(); return; }
+  ezSetSel(s0, a0, k === 'long' ? Math.min(su.count, a0 + LONG_N - 1) : a0); await ezApply();
+}
+document.querySelectorAll('#ezKind button').forEach(b => b.onclick = () => ezSetKind(b.dataset.k));
+$('ezSerChange').onclick = () => { ezSetPref('series', ''); EZ.serMore = false; ezSeriesUI(); $('ezBody').scrollTop = 0; };
 /* the three dropdowns: surah · from ayah · to ayah (at most 10 together, 30 for a long video) */
 function ezOpts(el, from, to, pre, val) { const k = from + ':' + to + ':' + pre; if (el._k !== k) { el._k = k; let h = ''; for (let i = from; i <= to; i++) h += `<option value="${i}">${pre}${bnNum(i)}</option>`; el.innerHTML = h; } el.value = val; }
 function ezSetSel(s, a, b) {
@@ -4654,7 +4727,7 @@ async function ezApply() {
   Object.assign(c, { s, a, b, sname: su.bn.normalize('NFC'), verses: ay.map(x => x.bn.normalize('NFC').replace(/\s+/g, ' ').trim()), arabic: ay.map(x => x.ar) });
   if (!same) { const P = ezPrefs(); Object.assign(c, { lessons: [], nuzul: '', nuzulSrc: '', hook: '', aiKey: '', question: '', dua: '', tags: [], title: '', useLessons: P.lessons, useNuzul: P.nuzul });
     if (P.vary) await ezVaryLook(); }
-  c.series = ezSeriesInfo(s, a, b); if ($('ezSerNote')) ezSeriesUI();
+  c.series = ezSeriesInfo(s, a, b); ezSeriesUI();
   await ezRebuild();
 }
 /* "new look each time": a different background, font, text style and colours for each new ayah */
@@ -4689,14 +4762,16 @@ async function ezFillAyah(next) {
   if (!EZ.filled) { $('ezSurah').innerHTML = LIB.data.surahs.map(x => `<option value="${x.n}">${bnNum(x.n)}. ${esc(x.bn)}</option>`).join(''); EZ.filled = true; }
   const c = S.card; let r;
   if (!next && c.verses && c.verses.length && c.s) r = { s: c.s, a: c.a, b: c.b };
-  else if (ezSerKey() && ezSeriesNext(true)) r = ezSeriesNext(true);
+  else if (ezKind() === 'series' && ezSerKey() && ezSeriesNext()) r = ezSeriesNext();
   else if (ezRandOn()) { r = ezRandomRef(); $('ezTopic').value = r.topic || ''; if (r.topic) ezSearch(r.topic); }
   else { const n = libNextRef(); r = { s: n.s, a: n.a, b: n.a }; }
-  ezSetSel(r.s, r.a, r.b); ezModeUI();
+  if (ezKind() === 'long' && r.b === r.a) r.b = Math.min(LIB.data.surahs[r.s - 1].count, r.a + LONG_N - 1);
+  ezSetSel(r.s, r.a, r.b); ezModeUI(); ezSeriesUI();
+  if (ezKind() === 'series' && next) { const nx = ezSeriesNext(), L = ezSeriesList(ezSerKey()); if (nx && L) toast(`${L.name}: ${bnNum(ezSerDone(L.key).length)}টা পর্ব তৈরি হয়েছে · এখন পর্ব ${bnNum(nx.ep)}`, 3500); }
   if (next || !c.on || !c.verses || !c.verses.length) await ezApply(); else { ezShowInfo(); setTime(0); play(); }
 }
-$('ezSurah').addEventListener('change', () => { ezSetSel(+$('ezSurah').value, 1, 1); ezApply(); });
-$('ezA').addEventListener('change', () => { const a = +$('ezA').value, b = +$('ezB').value; ezSetSel(+$('ezSurah').value, a, b < a || b > a + ezMaxN() - 1 ? a : b); ezApply(); });   // a new start: the end follows it
+$('ezSurah').addEventListener('change', () => { ezSetSel(+$('ezSurah').value, 1, ezKind() === 'long' ? LONG_N : 1); ezApply(); });
+$('ezA').addEventListener('change', () => { const a = +$('ezA').value, b = +$('ezB').value; ezSetSel(+$('ezSurah').value, a, ezKind() === 'long' ? a + LONG_N - 1 : (b < a || b > a + ezMaxN() - 1 ? a : b)); ezApply(); });   // a new start: the end follows it
 $('ezB').addEventListener('change', () => ezApply());
 
 /* ---- AI (Gemini): lessons, occasion of revelation, thumbnail line, topic search ---- */
@@ -5014,7 +5089,7 @@ function ezVoiceUI() {
   $('ezMusSub').textContent = m ? 'চালু' : 'বন্ধ';
   $('ezVoiceSub').textContent = !v ? 'বন্ধ' : voiceReady() ? 'চালু · আয়াত পড়ে শোনাবে' : 'সেটিংসে Cartesia key লাগবে';
   document.querySelector('#ezAudOpts [data-k="own"]').classList.toggle('on', ezOwnOn()); ezOwnUI();
-  if (EZ.s4 === 'pre') { const T = Math.round(S.card.total || S.len); $('ezPreNote').textContent = `ভিডিও হবে ${bnNum(T)} সেকেন্ড · ${ezOwnOn() ? (m ? 'নিজের কণ্ঠ + মিউজিক' : 'শুধু নিজের কণ্ঠ') : ezAudTxt(P)}` + (T > 90 ? ' · লম্বা ভিডিও, একটু বেশি সময় লাগবে' : ''); }
+  if (EZ.s4 === 'pre') { const T = Math.round(S.card.total || S.len); $('ezPreNote').textContent = `ভিডিও হবে ${bnNum(T)} সেকেন্ড · ${ezOwnOn() ? (m ? 'নিজের কণ্ঠ + মিউজিক' : 'শুধু নিজের কণ্ঠ') : ezAudTxt(P)}` + (T > 90 ? ' · লম্বা ভিডিও, একটু বেশি সময় লাগবে' : '');  const sr = S.card.series; if (sr) $('ezPreNote').textContent += sr.made ? ` · ⚠ ${sr.name} পর্ব ${bnNum(sr.ep)} আগেই তৈরি হয়েছে` : ` · ${sr.name} পর্ব ${bnNum(sr.ep)}`; }
 }
 document.querySelectorAll('#ezAudOpts button').forEach(b => b.onclick = () => { const P = ezPrefs();
   if (b.dataset.k === 'voice') { ezSetPref('voice', !P.voice); if (!P.voice) ezSetPref('own', false); if (!P.voice && !voiceReady()) openSettings(); }
@@ -5100,6 +5175,7 @@ async function ezExport() {
     while (S.exporting) await new Promise(r => setTimeout(r, 300));   // the real-time fallback finishes on its own
     if (S.lastExport && !S.cancelExport) {
       libSetLast(c.s, c.b); ezMarkUsed(c.s, c.a, c.b); EZ.doneSig = ezSig();
+      if (c.series) { ezSerMark(c.series.key, c.series.ep); c.series.made = true; const nx = ezSeriesNext(); toast(`✓ ${c.series.name} পর্ব ${bnNum(c.series.ep)} তৈরি হলো` + (nx ? ` · পরেরবার পর্ব ${bnNum(nx.ep)}` : ' · সিরিজ শেষ!'), 4000); }
       $('ezSaved').textContent = 'শেয়ার বা সেভ করলে ক্যাপশন কপি হবে';
       ezCapReset(); ezStep4UI('done'); $('ezBody').scrollTop = 0;
     } else ezFail(S.cancelExport ? 'বাতিল করা হয়েছে' : 'ভিডিও বানানো যায়নি, আবার চেষ্টা করুন');
@@ -5172,7 +5248,7 @@ function ezSetMode(on) {
 $('btnEasyD').onclick = () => ezSetMode(!EZ.on);
 function ezInit() { ezSetMode(EZ.on); }
 
-const APP_VER = '35';
+const APP_VER = '36';
 (function showVersion() { let t = 'ওয়েব ভার্সন ' + APP_VER;
   try { if (window.TFAndroid && TFAndroid.appVersion) t = 'অ্যাপ ভার্সন ' + TFAndroid.appVersion() + ' · ওয়েব ' + APP_VER; } catch (e) {}
   $('appVer').textContent = $('appVer2').textContent = t; })();
