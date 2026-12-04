@@ -25,6 +25,7 @@ import android.util.Base64;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -54,6 +55,19 @@ import java.util.Map;
  * It works fully offline; internet is only needed for the Cartesia voice and the update check.
  */
 public class MainActivity extends Activity {
+    private static final int MIC_PERM = 9;
+    private PermissionRequest micRequest;
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
+        super.onRequestPermissionsResult(code, perms, res);
+        if (code == MIC_PERM && micRequest != null) {
+            if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) micRequest.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+            else micRequest.deny();
+            micRequest = null;
+        }
+    }
+
     private static final String REPO = "taiful666/tf-islamic-post-maker-2";
     private static final String APK_URL = "https://github.com/" + REPO + "/releases/latest/download/prosantir-barta.apk";
     private static final int PICK_FILES = 41;
@@ -128,6 +142,23 @@ public class MainActivity extends Activity {
                     return false;
                 }
                 return true;
+            }
+
+            // "own voice": the page asks for the microphone; ask Android once, then let the page use it
+            @Override
+            public void onPermissionRequest(final PermissionRequest request) {
+                runOnUiThread(() -> {
+                    boolean mic = false;
+                    for (String r : request.getResources()) if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)) mic = true;
+                    if (!mic) { request.deny(); return; }
+                    if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                        request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                    } else {
+                        if (micRequest != null) micRequest.deny();
+                        micRequest = request;
+                        requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MIC_PERM);
+                    }
+                });
             }
         });
         web.addJavascriptInterface(new Bridge(), "TFAndroid");
@@ -423,9 +454,11 @@ public class MainActivity extends Activity {
         public void shareTo(String pkg, String text, String subject) {
             final Uri u = lastVideo != null ? lastVideo : lastSaved;
             if (u == null) return;
-            copyText(text);
+            // YouTube: the title goes to the clipboard (paste it in the title box); others: the caption
+            final boolean hasTitle = subject != null && !subject.isEmpty();
+            copyText(hasTitle ? subject : text);
             runOnUiThread(() -> {
-                Toast.makeText(MainActivity.this, "ক্যাপশন কপি হয়েছে, পোস্টে পেস্ট করুন", Toast.LENGTH_LONG).show();
+                Toast.makeText(MainActivity.this, hasTitle ? "টাইটেল কপি হয়েছে, টাইটেলের ঘরে পেস্ট করুন" : "ক্যাপশন কপি হয়েছে, পোস্টে পেস্ট করুন", Toast.LENGTH_LONG).show();
                 Intent i = new Intent(Intent.ACTION_SEND);
                 i.setType("video/mp4");
                 i.putExtra(Intent.EXTRA_STREAM, u);
