@@ -568,6 +568,12 @@ body.easy.ez-kb .ez-body{padding-bottom:40px}
 .ez-play{display:none;position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;align-items:center;justify-content:center;pointer-events:none;z-index:3}
 .ez-play svg{width:28px;height:28px;fill:#fff;stroke:none;margin-left:4px}
 body.easy.ez-paused .ez-play{display:flex}
+/* video shape, in the preview's corner (easy page) */
+.ez-ar{display:none}
+body.easy .ez-ar{display:flex;position:absolute;top:8px;right:8px;z-index:4;gap:2px;padding:3px;border-radius:14px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+body.easy.exporting .ez-ar{display:none}
+.ez-ar button{height:26px;min-width:40px;padding:0 7px;border:0;border-radius:11px;background:transparent;color:#cfd2da;font:700 11.5px "Hind Siliguri","Noto Sans Bengali",sans-serif;cursor:pointer}
+.ez-ar button.on{background:var(--accent);color:#fff}
 /* thin seek bar under the preview (easy page): drag or tap anywhere to see that moment */
 .ez-seek{display:none}
 body.easy .ez-seek{display:flex;flex:none;align-items:center;gap:10px;padding:6px 14px 8px;background:var(--bg)}
@@ -1089,6 +1095,7 @@ body.easy:not(.has-vis) .ez-seek,body.easy.ez-kb .ez-seek,body.exporting .ez-see
         <button class="zb zl" id="zbReset" title="Reset to 100% (0)">100%</button>
         <button class="zb" id="zbIn" title="Zoom in (+) · mouse wheel zooms at the cursor">+</button>
       </div>
+      <div class="ez-ar" id="ezAr" role="group" aria-label="ভিডিওর মাপ"><button type="button" data-ar="9:16">৯:১৬</button><button type="button" data-ar="1:1">১:১</button><button type="button" data-ar="16:9">১৬:৯</button></div>
       <div class="ez-play" id="ezPlay"><svg class="i" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4"/></svg></div>
       <div class="overlay" id="exOverlay"><div class="box"><b id="exOverlayTitle">ভিডিও তৈরি হচ্ছে…</b><div class="hint" id="exOverlayText">ফোনটা খোলা রাখুন</div><div class="prog"><i id="exBar2"></i></div><button class="btn sm" id="btnCancelEx2" style="margin-top:12px">বাতিল</button></div></div>
     </div>
@@ -3237,7 +3244,7 @@ function setOutputSize() {
   if (out.width !== nw || out.height !== nh) { out.width = nw; out.height = nh; vigKey = ''; buildBg(); }
   $('fmtPill').textContent = `${Math.round(w * k / 2) * 2} × ${Math.round(h * k / 2) * 2}`;
   $('tbQuality').textContent = PV.scale < 1 ? 'Preview: Fast' : 'Preview: Full';
-  document.querySelectorAll('#aspectSeg button').forEach(b => b.classList.toggle('on', b.dataset.ar === S.aspect)); $('aspect').value = S.aspect;
+  document.querySelectorAll('#aspectSeg button').forEach(b => b.classList.toggle('on', b.dataset.ar === S.aspect)); $('aspect').value = S.aspect; document.querySelectorAll('#ezAr button').forEach(b => b.classList.toggle('on', b.dataset.ar === S.aspect));
 }
 function setAspect(ar) { if (!ASPECTS[ar]) return; S.aspect = ar; setOutputSize(); saveSoon(); }
 document.querySelectorAll('#aspectSeg button').forEach(b => b.onclick = () => setAspect(b.dataset.ar));
@@ -3931,6 +3938,7 @@ function drawCard(t) {
 function coverHook(c) { if ((c.hook || '').trim()) return c.hook.trim(); const ws = (c.verses[0] || c.ayahs[0] || '').split(/\s+/); return ws.slice(0, 7).join(' ').replace(/[,;।]+$/, '') + (ws.length > 7 ? '…' : ''); }
 function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 function drawCover(t, c, W, H, u, col) {
+  u = Math.min(u, H / 1500);
   const A = t < CV.dur - 0.45 ? 1 : clamp((CV.dur - t) / 0.45); if (A <= 0) return;
   const cx = W / 2, maxW = W * 0.84, k = Math.max(0.45, clamp(c.panel));
   ctx.save(); ctx.globalAlpha = A; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -3971,6 +3979,7 @@ function ctaIcon(kind, x, y, r) {
   ctx.restore();
 }
 function drawCta(dt, c, W, H, u, col) {
+  u = Math.min(u, H / 1500);   // square and wide videos: everything smaller, so the card fits the height
   const A = easeOut(clamp(dt / 0.5)), cx = W / 2; ctx.save(); ctx.textBaseline = 'middle';
   ctx.globalAlpha = 0.42 * A; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   ctx.globalAlpha = A; ctx.textAlign = 'center'; ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 18 * u;
@@ -3983,7 +3992,7 @@ function drawCta(dt, c, W, H, u, col) {
     ql.forEach((ln, i) => ctx.fillText(ln, cx, qy + 90 * u + i * fq * u * 1.45)); rowsY = Math.max(H * 0.39, qy + 90 * u + ql.length * fq * u * 1.45 + 40 * u); ctx.globalAlpha = A; }
   ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
   const rows = [['heart', 'ভালো লাগলে লাইক দিন', '#ff4f74'], ['chat', q ? 'উত্তর লিখুন কমেন্টে' : 'কমেন্টে লিখুন “আমিন”', '#3fa9f5'], ['share', 'যার কথা মনে পড়ছে, তাকে শেয়ার করুন', '#2fbf71'], ['plus', 'ফেসবুকে ফলো · ইউটিউবে সাবস্ক্রাইব', '#e0a526', (c.footer || 'প্রশান্তির বার্তা').trim()]];
-  const rw = W * 0.8, rh = 112 * u, gap = 30 * u, y0 = rowsY;
+  const rw = Math.min(W * 0.8, 920 * u), rh = 112 * u, gap = 30 * u, y0 = rowsY;
   rows.forEach(([ic, tx, cl, sub], i) => {
     const a = clamp((dt - 0.3 - i * 0.22) / 0.45); if (a <= 0) return; const e = easeOutBack(a), y = y0 + i * (rh + gap), x = cx - rw / 2 + (1 - e) * 60 * u;
     ctx.globalAlpha = A * clamp(a * 1.4); rrect(x, y, rw, rh, rh / 2); ctx.fillStyle = 'rgba(10,12,16,.62)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 2 * u; ctx.stroke();
@@ -5134,7 +5143,13 @@ async function ezDropVoice() {
 function ezFold(b, open) { const box = $(b.dataset.fold); box.hidden = !open; b.classList.toggle('on', open); b.querySelector('span').textContent = open ? '▴' : '▾'; if (open) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
 function ezMoreUI(open) { document.querySelectorAll('#ez3 [data-fold]').forEach(b => ezFold(b, open)); }   // folded every time step 3 opens
 document.querySelectorAll('#ez3 [data-fold]').forEach(b => b.onclick = () => ezFold(b, $(b.dataset.fold).hidden));
-$('stage').addEventListener('click', e => { if (!EZ.on || S.exporting || !S.vis || e.target.closest('.overlay')) return; togglePlay(); });
+$('stage').addEventListener('click', e => { if (!EZ.on || S.exporting || !S.vis || e.target.closest('.overlay, .ez-ar')) return; togglePlay(); });
+/* the shape can change any time: the text, cover and closing card are laid out again for the new size */
+function ezArUI() { document.querySelectorAll('#ezAr button').forEach(b => b.classList.toggle('on', b.dataset.ar === S.aspect)); }
+document.querySelectorAll('#ezAr button').forEach(b => b.onclick = e => { e.stopPropagation(); if (S.exporting || EZ.busy || EZ.rec || b.dataset.ar === S.aspect) return;
+  setAspect(b.dataset.ar); CARD.key = ''; V.lastU = -1; ezArUI(); if (!S.playing) render(S.t);
+  toast(`ভিডিওর মাপ: ${b.textContent}` + (b.dataset.ar === '16:9' ? ' · ইউটিউবের বড় ভিডিওর জন্য' : b.dataset.ar === '1:1' ? ' · ফেসবুক ফিডের জন্য' : ' · রিল ও শর্টসের জন্য'), 2200); });
+ezArUI();
 /* keyboard open: shrink the preview, hide the step bar and the buttons, keep the field in view */
 (function ezKeyboard() {
   const typing = el => el && el.closest && el.closest('#pane-easy') && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && /^(text|search|number)$/i.test(el.type)));
@@ -5157,7 +5172,7 @@ function ezSetMode(on) {
 $('btnEasyD').onclick = () => ezSetMode(!EZ.on);
 function ezInit() { ezSetMode(EZ.on); }
 
-const APP_VER = '34';
+const APP_VER = '35';
 (function showVersion() { let t = 'ওয়েব ভার্সন ' + APP_VER;
   try { if (window.TFAndroid && TFAndroid.appVersion) t = 'অ্যাপ ভার্সন ' + TFAndroid.appVersion() + ' · ওয়েব ' + APP_VER; } catch (e) {}
   $('appVer').textContent = $('appVer2').textContent = t; })();
